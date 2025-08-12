@@ -1,0 +1,717 @@
+ARM GAS  C:\Users\FASCIN~1\AppData\Local\Temp\ccG5gPLD.s 			page 1
+
+
+   1              		.cpu cortex-m3
+   2              		.eabi_attribute 20, 1
+   3              		.eabi_attribute 21, 1
+   4              		.eabi_attribute 23, 3
+   5              		.eabi_attribute 24, 1
+   6              		.eabi_attribute 25, 1
+   7              		.eabi_attribute 26, 1
+   8              		.eabi_attribute 30, 1
+   9              		.eabi_attribute 34, 1
+  10              		.eabi_attribute 18, 4
+  11              		.file	"stm32f1xx_hal_flash.c"
+  12              		.text
+  13              		.section	.text.FLASH_Program_HalfWord,"ax",%progbits
+  14              		.align	1
+  15              		.arch armv7-m
+  16              		.syntax unified
+  17              		.thumb
+  18              		.thumb_func
+  19              		.fpu softvfp
+  21              	FLASH_Program_HalfWord:
+  22              		@ args = 0, pretend = 0, frame = 0
+  23              		@ frame_needed = 0, uses_anonymous_args = 0
+  24              		@ link register save eliminated.
+  25 0000 044B     		ldr	r3, .L2
+  26 0002 0022     		movs	r2, #0
+  27 0004 DA61     		str	r2, [r3, #28]
+  28 0006 044A     		ldr	r2, .L2+4
+  29 0008 1369     		ldr	r3, [r2, #16]
+  30 000a 43F00103 		orr	r3, r3, #1
+  31 000e 1361     		str	r3, [r2, #16]
+  32 0010 0180     		strh	r1, [r0]	@ movhi
+  33 0012 7047     		bx	lr
+  34              	.L3:
+  35              		.align	2
+  36              	.L2:
+  37 0014 00000000 		.word	.LANCHOR0
+  38 0018 00200240 		.word	1073881088
+  40              		.section	.text.FLASH_SetErrorCode,"ax",%progbits
+  41              		.align	1
+  42              		.syntax unified
+  43              		.thumb
+  44              		.thumb_func
+  45              		.fpu softvfp
+  47              	FLASH_SetErrorCode:
+  48              		@ args = 0, pretend = 0, frame = 0
+  49              		@ frame_needed = 0, uses_anonymous_args = 0
+  50              		@ link register save eliminated.
+  51 0000 194B     		ldr	r3, .L11
+  52 0002 DB68     		ldr	r3, [r3, #12]
+  53 0004 13F01003 		ands	r3, r3, #16
+  54 0008 05D0     		beq	.L5
+  55 000a 184A     		ldr	r2, .L11+4
+  56 000c D369     		ldr	r3, [r2, #28]
+  57 000e 43F00203 		orr	r3, r3, #2
+  58 0012 D361     		str	r3, [r2, #28]
+  59 0014 1023     		movs	r3, #16
+  60              	.L5:
+ARM GAS  C:\Users\FASCIN~1\AppData\Local\Temp\ccG5gPLD.s 			page 2
+
+
+  61 0016 144A     		ldr	r2, .L11
+  62 0018 D268     		ldr	r2, [r2, #12]
+  63 001a 12F0040F 		tst	r2, #4
+  64 001e 06D0     		beq	.L6
+  65 0020 1249     		ldr	r1, .L11+4
+  66 0022 CA69     		ldr	r2, [r1, #28]
+  67 0024 42F00102 		orr	r2, r2, #1
+  68 0028 CA61     		str	r2, [r1, #28]
+  69 002a 43F00403 		orr	r3, r3, #4
+  70              	.L6:
+  71 002e 0E4A     		ldr	r2, .L11
+  72 0030 D269     		ldr	r2, [r2, #28]
+  73 0032 12F0010F 		tst	r2, #1
+  74 0036 09D0     		beq	.L7
+  75 0038 0C49     		ldr	r1, .L11+4
+  76 003a CA69     		ldr	r2, [r1, #28]
+  77 003c 42F00402 		orr	r2, r2, #4
+  78 0040 CA61     		str	r2, [r1, #28]
+  79 0042 0949     		ldr	r1, .L11
+  80 0044 CA69     		ldr	r2, [r1, #28]
+  81 0046 22F00102 		bic	r2, r2, #1
+  82 004a CA61     		str	r2, [r1, #28]
+  83              	.L7:
+  84 004c 40F20112 		movw	r2, #257
+  85 0050 9342     		cmp	r3, r2
+  86 0052 02D0     		beq	.L10
+  87 0054 044A     		ldr	r2, .L11
+  88 0056 D360     		str	r3, [r2, #12]
+  89 0058 7047     		bx	lr
+  90              	.L10:
+  91 005a 034A     		ldr	r2, .L11
+  92 005c D369     		ldr	r3, [r2, #28]
+  93 005e 23F00103 		bic	r3, r3, #1
+  94 0062 D361     		str	r3, [r2, #28]
+  95 0064 7047     		bx	lr
+  96              	.L12:
+  97 0066 00BF     		.align	2
+  98              	.L11:
+  99 0068 00200240 		.word	1073881088
+ 100 006c 00000000 		.word	.LANCHOR0
+ 102              		.section	.text.HAL_FLASH_Program_IT,"ax",%progbits
+ 103              		.align	1
+ 104              		.global	HAL_FLASH_Program_IT
+ 105              		.syntax unified
+ 106              		.thumb
+ 107              		.thumb_func
+ 108              		.fpu softvfp
+ 110              	HAL_FLASH_Program_IT:
+ 111              		@ args = 0, pretend = 0, frame = 0
+ 112              		@ frame_needed = 0, uses_anonymous_args = 0
+ 113 0000 38B5     		push	{r3, r4, r5, lr}
+ 114 0002 8446     		mov	ip, r0
+ 115 0004 0846     		mov	r0, r1
+ 116 0006 1446     		mov	r4, r2
+ 117 0008 1D46     		mov	r5, r3
+ 118 000a 124A     		ldr	r2, .L20
+ 119 000c 1369     		ldr	r3, [r2, #16]
+ARM GAS  C:\Users\FASCIN~1\AppData\Local\Temp\ccG5gPLD.s 			page 3
+
+
+ 120 000e 43F4A053 		orr	r3, r3, #5120
+ 121 0012 1361     		str	r3, [r2, #16]
+ 122 0014 104B     		ldr	r3, .L20+4
+ 123 0016 9960     		str	r1, [r3, #8]
+ 124 0018 C3E90445 		strd	r4, [r3, #16]
+ 125 001c BCF1010F 		cmp	ip, #1
+ 126 0020 0CD0     		beq	.L18
+ 127 0022 BCF1020F 		cmp	ip, #2
+ 128 0026 0ED0     		beq	.L19
+ 129 0028 0B4B     		ldr	r3, .L20+4
+ 130 002a 0522     		movs	r2, #5
+ 131 002c 1A70     		strb	r2, [r3]
+ 132 002e 0422     		movs	r2, #4
+ 133 0030 5A60     		str	r2, [r3, #4]
+ 134              	.L15:
+ 135 0032 A1B2     		uxth	r1, r4
+ 136 0034 FFF7FEFF 		bl	FLASH_Program_HalfWord
+ 137 0038 0020     		movs	r0, #0
+ 138 003a 38BD     		pop	{r3, r4, r5, pc}
+ 139              	.L18:
+ 140 003c 0322     		movs	r2, #3
+ 141 003e 1A70     		strb	r2, [r3]
+ 142 0040 0122     		movs	r2, #1
+ 143 0042 5A60     		str	r2, [r3, #4]
+ 144 0044 F5E7     		b	.L15
+ 145              	.L19:
+ 146 0046 044B     		ldr	r3, .L20+4
+ 147 0048 0422     		movs	r2, #4
+ 148 004a 1A70     		strb	r2, [r3]
+ 149 004c 0222     		movs	r2, #2
+ 150 004e 5A60     		str	r2, [r3, #4]
+ 151 0050 EFE7     		b	.L15
+ 152              	.L21:
+ 153 0052 00BF     		.align	2
+ 154              	.L20:
+ 155 0054 00200240 		.word	1073881088
+ 156 0058 00000000 		.word	.LANCHOR0
+ 158              		.section	.text.HAL_FLASH_EndOfOperationCallback,"ax",%progbits
+ 159              		.align	1
+ 160              		.weak	HAL_FLASH_EndOfOperationCallback
+ 161              		.syntax unified
+ 162              		.thumb
+ 163              		.thumb_func
+ 164              		.fpu softvfp
+ 166              	HAL_FLASH_EndOfOperationCallback:
+ 167              		@ args = 0, pretend = 0, frame = 0
+ 168              		@ frame_needed = 0, uses_anonymous_args = 0
+ 169              		@ link register save eliminated.
+ 170 0000 7047     		bx	lr
+ 172              		.section	.text.HAL_FLASH_OperationErrorCallback,"ax",%progbits
+ 173              		.align	1
+ 174              		.weak	HAL_FLASH_OperationErrorCallback
+ 175              		.syntax unified
+ 176              		.thumb
+ 177              		.thumb_func
+ 178              		.fpu softvfp
+ 180              	HAL_FLASH_OperationErrorCallback:
+ARM GAS  C:\Users\FASCIN~1\AppData\Local\Temp\ccG5gPLD.s 			page 4
+
+
+ 181              		@ args = 0, pretend = 0, frame = 0
+ 182              		@ frame_needed = 0, uses_anonymous_args = 0
+ 183              		@ link register save eliminated.
+ 184 0000 7047     		bx	lr
+ 186              		.section	.text.HAL_FLASH_IRQHandler,"ax",%progbits
+ 187              		.align	1
+ 188              		.global	HAL_FLASH_IRQHandler
+ 189              		.syntax unified
+ 190              		.thumb
+ 191              		.thumb_func
+ 192              		.fpu softvfp
+ 194              	HAL_FLASH_IRQHandler:
+ 195              		@ args = 0, pretend = 0, frame = 0
+ 196              		@ frame_needed = 0, uses_anonymous_args = 0
+ 197 0000 F8B5     		push	{r3, r4, r5, r6, r7, lr}
+ 198 0002 514B     		ldr	r3, .L42
+ 199 0004 DB68     		ldr	r3, [r3, #12]
+ 200 0006 13F0100F 		tst	r3, #16
+ 201 000a 04D1     		bne	.L25
+ 202 000c 4E4B     		ldr	r3, .L42
+ 203 000e DB68     		ldr	r3, [r3, #12]
+ 204 0010 13F0040F 		tst	r3, #4
+ 205 0014 0BD0     		beq	.L26
+ 206              	.L25:
+ 207 0016 4D4C     		ldr	r4, .L42+4
+ 208 0018 A568     		ldr	r5, [r4, #8]
+ 209 001a 4FF0FF33 		mov	r3, #-1
+ 210 001e A360     		str	r3, [r4, #8]
+ 211 0020 FFF7FEFF 		bl	FLASH_SetErrorCode
+ 212 0024 2846     		mov	r0, r5
+ 213 0026 FFF7FEFF 		bl	HAL_FLASH_OperationErrorCallback
+ 214 002a 0023     		movs	r3, #0
+ 215 002c 2370     		strb	r3, [r4]
+ 216              	.L26:
+ 217 002e 464B     		ldr	r3, .L42
+ 218 0030 DB68     		ldr	r3, [r3, #12]
+ 219 0032 13F0200F 		tst	r3, #32
+ 220 0036 2BD0     		beq	.L27
+ 221 0038 434B     		ldr	r3, .L42
+ 222 003a 2022     		movs	r2, #32
+ 223 003c DA60     		str	r2, [r3, #12]
+ 224 003e 434B     		ldr	r3, .L42+4
+ 225 0040 1B78     		ldrb	r3, [r3]	@ zero_extendqisi2
+ 226 0042 2BB3     		cbz	r3, .L27
+ 227 0044 414B     		ldr	r3, .L42+4
+ 228 0046 1B78     		ldrb	r3, [r3]	@ zero_extendqisi2
+ 229 0048 DBB2     		uxtb	r3, r3
+ 230 004a 012B     		cmp	r3, #1
+ 231 004c 2DD0     		beq	.L37
+ 232 004e 3F4B     		ldr	r3, .L42+4
+ 233 0050 1B78     		ldrb	r3, [r3]	@ zero_extendqisi2
+ 234 0052 DBB2     		uxtb	r3, r3
+ 235 0054 022B     		cmp	r3, #2
+ 236 0056 47D0     		beq	.L38
+ 237 0058 3C4B     		ldr	r3, .L42+4
+ 238 005a 5A68     		ldr	r2, [r3, #4]
+ 239 005c 013A     		subs	r2, r2, #1
+ARM GAS  C:\Users\FASCIN~1\AppData\Local\Temp\ccG5gPLD.s 			page 5
+
+
+ 240 005e 5A60     		str	r2, [r3, #4]
+ 241 0060 5B68     		ldr	r3, [r3, #4]
+ 242 0062 002B     		cmp	r3, #0
+ 243 0064 4CD1     		bne	.L39
+ 244 0066 394B     		ldr	r3, .L42+4
+ 245 0068 1B78     		ldrb	r3, [r3]	@ zero_extendqisi2
+ 246 006a DBB2     		uxtb	r3, r3
+ 247 006c 032B     		cmp	r3, #3
+ 248 006e 5FD0     		beq	.L40
+ 249 0070 364B     		ldr	r3, .L42+4
+ 250 0072 1B78     		ldrb	r3, [r3]	@ zero_extendqisi2
+ 251 0074 DBB2     		uxtb	r3, r3
+ 252 0076 042B     		cmp	r3, #4
+ 253 0078 5FD0     		beq	.L41
+ 254 007a 344B     		ldr	r3, .L42+4
+ 255 007c 9868     		ldr	r0, [r3, #8]
+ 256 007e 0638     		subs	r0, r0, #6
+ 257 0080 FFF7FEFF 		bl	HAL_FLASH_EndOfOperationCallback
+ 258              	.L33:
+ 259 0084 314B     		ldr	r3, .L42+4
+ 260 0086 4FF0FF32 		mov	r2, #-1
+ 261 008a 9A60     		str	r2, [r3, #8]
+ 262 008c 0022     		movs	r2, #0
+ 263 008e 1A70     		strb	r2, [r3]
+ 264              	.L27:
+ 265 0090 2E4B     		ldr	r3, .L42+4
+ 266 0092 1B78     		ldrb	r3, [r3]	@ zero_extendqisi2
+ 267 0094 43B9     		cbnz	r3, .L24
+ 268 0096 2C4B     		ldr	r3, .L42
+ 269 0098 1A69     		ldr	r2, [r3, #16]
+ 270 009a 22F00702 		bic	r2, r2, #7
+ 271 009e 1A61     		str	r2, [r3, #16]
+ 272 00a0 1A69     		ldr	r2, [r3, #16]
+ 273 00a2 22F4A052 		bic	r2, r2, #5120
+ 274 00a6 1A61     		str	r2, [r3, #16]
+ 275              	.L24:
+ 276 00a8 F8BD     		pop	{r3, r4, r5, r6, r7, pc}
+ 277              	.L37:
+ 278 00aa 284B     		ldr	r3, .L42+4
+ 279 00ac 5A68     		ldr	r2, [r3, #4]
+ 280 00ae 013A     		subs	r2, r2, #1
+ 281 00b0 5A60     		str	r2, [r3, #4]
+ 282 00b2 5B68     		ldr	r3, [r3, #4]
+ 283 00b4 7BB1     		cbz	r3, .L29
+ 284 00b6 254C     		ldr	r4, .L42+4
+ 285 00b8 A068     		ldr	r0, [r4, #8]
+ 286 00ba FFF7FEFF 		bl	HAL_FLASH_EndOfOperationCallback
+ 287 00be A068     		ldr	r0, [r4, #8]
+ 288 00c0 00F58060 		add	r0, r0, #1024
+ 289 00c4 A060     		str	r0, [r4, #8]
+ 290 00c6 204A     		ldr	r2, .L42
+ 291 00c8 1369     		ldr	r3, [r2, #16]
+ 292 00ca 23F00203 		bic	r3, r3, #2
+ 293 00ce 1361     		str	r3, [r2, #16]
+ 294 00d0 FFF7FEFF 		bl	FLASH_PageErase
+ 295 00d4 DCE7     		b	.L27
+ 296              	.L29:
+ARM GAS  C:\Users\FASCIN~1\AppData\Local\Temp\ccG5gPLD.s 			page 6
+
+
+ 297 00d6 1D4B     		ldr	r3, .L42+4
+ 298 00d8 4FF0FF30 		mov	r0, #-1
+ 299 00dc 9860     		str	r0, [r3, #8]
+ 300 00de 0022     		movs	r2, #0
+ 301 00e0 1A70     		strb	r2, [r3]
+ 302 00e2 FFF7FEFF 		bl	HAL_FLASH_EndOfOperationCallback
+ 303 00e6 D3E7     		b	.L27
+ 304              	.L38:
+ 305 00e8 174A     		ldr	r2, .L42
+ 306 00ea 1369     		ldr	r3, [r2, #16]
+ 307 00ec 23F00403 		bic	r3, r3, #4
+ 308 00f0 1361     		str	r3, [r2, #16]
+ 309 00f2 0020     		movs	r0, #0
+ 310 00f4 FFF7FEFF 		bl	HAL_FLASH_EndOfOperationCallback
+ 311 00f8 144B     		ldr	r3, .L42+4
+ 312 00fa 0022     		movs	r2, #0
+ 313 00fc 1A70     		strb	r2, [r3]
+ 314 00fe C7E7     		b	.L27
+ 315              	.L39:
+ 316 0100 124B     		ldr	r3, .L42+4
+ 317 0102 9A68     		ldr	r2, [r3, #8]
+ 318 0104 0232     		adds	r2, r2, #2
+ 319 0106 9A60     		str	r2, [r3, #8]
+ 320 0108 9868     		ldr	r0, [r3, #8]
+ 321 010a D3E90467 		ldrd	r6, [r3, #16]
+ 322 010e 340C     		lsrs	r4, r6, #16
+ 323 0110 44EA0744 		orr	r4, r4, r7, lsl #16
+ 324 0114 3D0C     		lsrs	r5, r7, #16
+ 325 0116 C3E90445 		strd	r4, [r3, #16]
+ 326 011a 0B49     		ldr	r1, .L42
+ 327 011c 0A69     		ldr	r2, [r1, #16]
+ 328 011e 22F00102 		bic	r2, r2, #1
+ 329 0122 0A61     		str	r2, [r1, #16]
+ 330 0124 D3E90423 		ldrd	r2, [r3, #16]
+ 331 0128 91B2     		uxth	r1, r2
+ 332 012a FFF7FEFF 		bl	FLASH_Program_HalfWord
+ 333 012e AFE7     		b	.L27
+ 334              	.L40:
+ 335 0130 064B     		ldr	r3, .L42+4
+ 336 0132 9868     		ldr	r0, [r3, #8]
+ 337 0134 FFF7FEFF 		bl	HAL_FLASH_EndOfOperationCallback
+ 338 0138 A4E7     		b	.L33
+ 339              	.L41:
+ 340 013a 044B     		ldr	r3, .L42+4
+ 341 013c 9868     		ldr	r0, [r3, #8]
+ 342 013e 0238     		subs	r0, r0, #2
+ 343 0140 FFF7FEFF 		bl	HAL_FLASH_EndOfOperationCallback
+ 344 0144 9EE7     		b	.L33
+ 345              	.L43:
+ 346 0146 00BF     		.align	2
+ 347              	.L42:
+ 348 0148 00200240 		.word	1073881088
+ 349 014c 00000000 		.word	.LANCHOR0
+ 351              		.section	.text.HAL_FLASH_Unlock,"ax",%progbits
+ 352              		.align	1
+ 353              		.global	HAL_FLASH_Unlock
+ 354              		.syntax unified
+ARM GAS  C:\Users\FASCIN~1\AppData\Local\Temp\ccG5gPLD.s 			page 7
+
+
+ 355              		.thumb
+ 356              		.thumb_func
+ 357              		.fpu softvfp
+ 359              	HAL_FLASH_Unlock:
+ 360              		@ args = 0, pretend = 0, frame = 0
+ 361              		@ frame_needed = 0, uses_anonymous_args = 0
+ 362              		@ link register save eliminated.
+ 363 0000 0A4B     		ldr	r3, .L48
+ 364 0002 1B69     		ldr	r3, [r3, #16]
+ 365 0004 13F0800F 		tst	r3, #128
+ 366 0008 0BD0     		beq	.L46
+ 367 000a 084B     		ldr	r3, .L48
+ 368 000c 084A     		ldr	r2, .L48+4
+ 369 000e 5A60     		str	r2, [r3, #4]
+ 370 0010 02F18832 		add	r2, r2, #-2004318072
+ 371 0014 5A60     		str	r2, [r3, #4]
+ 372 0016 1B69     		ldr	r3, [r3, #16]
+ 373 0018 13F0800F 		tst	r3, #128
+ 374 001c 03D1     		bne	.L47
+ 375 001e 0020     		movs	r0, #0
+ 376 0020 7047     		bx	lr
+ 377              	.L46:
+ 378 0022 0020     		movs	r0, #0
+ 379 0024 7047     		bx	lr
+ 380              	.L47:
+ 381 0026 0120     		movs	r0, #1
+ 382 0028 7047     		bx	lr
+ 383              	.L49:
+ 384 002a 00BF     		.align	2
+ 385              	.L48:
+ 386 002c 00200240 		.word	1073881088
+ 387 0030 23016745 		.word	1164378403
+ 389              		.section	.text.HAL_FLASH_Lock,"ax",%progbits
+ 390              		.align	1
+ 391              		.global	HAL_FLASH_Lock
+ 392              		.syntax unified
+ 393              		.thumb
+ 394              		.thumb_func
+ 395              		.fpu softvfp
+ 397              	HAL_FLASH_Lock:
+ 398              		@ args = 0, pretend = 0, frame = 0
+ 399              		@ frame_needed = 0, uses_anonymous_args = 0
+ 400              		@ link register save eliminated.
+ 401 0000 034A     		ldr	r2, .L51
+ 402 0002 1369     		ldr	r3, [r2, #16]
+ 403 0004 43F08003 		orr	r3, r3, #128
+ 404 0008 1361     		str	r3, [r2, #16]
+ 405 000a 0020     		movs	r0, #0
+ 406 000c 7047     		bx	lr
+ 407              	.L52:
+ 408 000e 00BF     		.align	2
+ 409              	.L51:
+ 410 0010 00200240 		.word	1073881088
+ 412              		.section	.text.HAL_FLASH_OB_Unlock,"ax",%progbits
+ 413              		.align	1
+ 414              		.global	HAL_FLASH_OB_Unlock
+ 415              		.syntax unified
+ARM GAS  C:\Users\FASCIN~1\AppData\Local\Temp\ccG5gPLD.s 			page 8
+
+
+ 416              		.thumb
+ 417              		.thumb_func
+ 418              		.fpu softvfp
+ 420              	HAL_FLASH_OB_Unlock:
+ 421              		@ args = 0, pretend = 0, frame = 0
+ 422              		@ frame_needed = 0, uses_anonymous_args = 0
+ 423              		@ link register save eliminated.
+ 424 0000 074B     		ldr	r3, .L56
+ 425 0002 1B69     		ldr	r3, [r3, #16]
+ 426 0004 13F4007F 		tst	r3, #512
+ 427 0008 07D1     		bne	.L55
+ 428 000a 054B     		ldr	r3, .L56
+ 429 000c 054A     		ldr	r2, .L56+4
+ 430 000e 9A60     		str	r2, [r3, #8]
+ 431 0010 02F18832 		add	r2, r2, #-2004318072
+ 432 0014 9A60     		str	r2, [r3, #8]
+ 433 0016 0020     		movs	r0, #0
+ 434 0018 7047     		bx	lr
+ 435              	.L55:
+ 436 001a 0120     		movs	r0, #1
+ 437 001c 7047     		bx	lr
+ 438              	.L57:
+ 439 001e 00BF     		.align	2
+ 440              	.L56:
+ 441 0020 00200240 		.word	1073881088
+ 442 0024 23016745 		.word	1164378403
+ 444              		.section	.text.HAL_FLASH_OB_Lock,"ax",%progbits
+ 445              		.align	1
+ 446              		.global	HAL_FLASH_OB_Lock
+ 447              		.syntax unified
+ 448              		.thumb
+ 449              		.thumb_func
+ 450              		.fpu softvfp
+ 452              	HAL_FLASH_OB_Lock:
+ 453              		@ args = 0, pretend = 0, frame = 0
+ 454              		@ frame_needed = 0, uses_anonymous_args = 0
+ 455              		@ link register save eliminated.
+ 456 0000 034A     		ldr	r2, .L59
+ 457 0002 1369     		ldr	r3, [r2, #16]
+ 458 0004 23F40073 		bic	r3, r3, #512
+ 459 0008 1361     		str	r3, [r2, #16]
+ 460 000a 0020     		movs	r0, #0
+ 461 000c 7047     		bx	lr
+ 462              	.L60:
+ 463 000e 00BF     		.align	2
+ 464              	.L59:
+ 465 0010 00200240 		.word	1073881088
+ 467              		.section	.text.HAL_FLASH_OB_Launch,"ax",%progbits
+ 468              		.align	1
+ 469              		.global	HAL_FLASH_OB_Launch
+ 470              		.syntax unified
+ 471              		.thumb
+ 472              		.thumb_func
+ 473              		.fpu softvfp
+ 475              	HAL_FLASH_OB_Launch:
+ 476              		@ args = 0, pretend = 0, frame = 0
+ 477              		@ frame_needed = 0, uses_anonymous_args = 0
+ARM GAS  C:\Users\FASCIN~1\AppData\Local\Temp\ccG5gPLD.s 			page 9
+
+
+ 478 0000 08B5     		push	{r3, lr}
+ 479 0002 FFF7FEFF 		bl	HAL_NVIC_SystemReset
+ 480 0006 08BD     		pop	{r3, pc}
+ 482              		.section	.text.HAL_FLASH_GetError,"ax",%progbits
+ 483              		.align	1
+ 484              		.global	HAL_FLASH_GetError
+ 485              		.syntax unified
+ 486              		.thumb
+ 487              		.thumb_func
+ 488              		.fpu softvfp
+ 490              	HAL_FLASH_GetError:
+ 491              		@ args = 0, pretend = 0, frame = 0
+ 492              		@ frame_needed = 0, uses_anonymous_args = 0
+ 493              		@ link register save eliminated.
+ 494 0000 014B     		ldr	r3, .L64
+ 495 0002 D869     		ldr	r0, [r3, #28]
+ 496 0004 7047     		bx	lr
+ 497              	.L65:
+ 498 0006 00BF     		.align	2
+ 499              	.L64:
+ 500 0008 00000000 		.word	.LANCHOR0
+ 502              		.section	.text.FLASH_WaitForLastOperation,"ax",%progbits
+ 503              		.align	1
+ 504              		.global	FLASH_WaitForLastOperation
+ 505              		.syntax unified
+ 506              		.thumb
+ 507              		.thumb_func
+ 508              		.fpu softvfp
+ 510              	FLASH_WaitForLastOperation:
+ 511              		@ args = 0, pretend = 0, frame = 0
+ 512              		@ frame_needed = 0, uses_anonymous_args = 0
+ 513 0000 38B5     		push	{r3, r4, r5, lr}
+ 514 0002 0446     		mov	r4, r0
+ 515 0004 FFF7FEFF 		bl	HAL_GetTick
+ 516 0008 0546     		mov	r5, r0
+ 517              	.L68:
+ 518 000a 164B     		ldr	r3, .L77
+ 519 000c DB68     		ldr	r3, [r3, #12]
+ 520 000e 13F0010F 		tst	r3, #1
+ 521 0012 0AD0     		beq	.L76
+ 522 0014 B4F1FF3F 		cmp	r4, #-1
+ 523 0018 F7D0     		beq	.L68
+ 524 001a 24B1     		cbz	r4, .L69
+ 525 001c FFF7FEFF 		bl	HAL_GetTick
+ 526 0020 401B     		subs	r0, r0, r5
+ 527 0022 A042     		cmp	r0, r4
+ 528 0024 F1D9     		bls	.L68
+ 529              	.L69:
+ 530 0026 0320     		movs	r0, #3
+ 531 0028 1BE0     		b	.L70
+ 532              	.L76:
+ 533 002a 0E4B     		ldr	r3, .L77
+ 534 002c DB68     		ldr	r3, [r3, #12]
+ 535 002e 13F0200F 		tst	r3, #32
+ 536 0032 02D0     		beq	.L72
+ 537 0034 0B4B     		ldr	r3, .L77
+ 538 0036 2022     		movs	r2, #32
+ARM GAS  C:\Users\FASCIN~1\AppData\Local\Temp\ccG5gPLD.s 			page 10
+
+
+ 539 0038 DA60     		str	r2, [r3, #12]
+ 540              	.L72:
+ 541 003a 0A4B     		ldr	r3, .L77
+ 542 003c DB68     		ldr	r3, [r3, #12]
+ 543 003e 13F0100F 		tst	r3, #16
+ 544 0042 0BD1     		bne	.L73
+ 545 0044 074B     		ldr	r3, .L77
+ 546 0046 DB69     		ldr	r3, [r3, #28]
+ 547 0048 13F0010F 		tst	r3, #1
+ 548 004c 06D1     		bne	.L73
+ 549 004e 054B     		ldr	r3, .L77
+ 550 0050 DB68     		ldr	r3, [r3, #12]
+ 551 0052 13F0040F 		tst	r3, #4
+ 552 0056 01D1     		bne	.L73
+ 553 0058 0020     		movs	r0, #0
+ 554 005a 02E0     		b	.L70
+ 555              	.L73:
+ 556 005c FFF7FEFF 		bl	FLASH_SetErrorCode
+ 557 0060 0120     		movs	r0, #1
+ 558              	.L70:
+ 559 0062 38BD     		pop	{r3, r4, r5, pc}
+ 560              	.L78:
+ 561              		.align	2
+ 562              	.L77:
+ 563 0064 00200240 		.word	1073881088
+ 565              		.section	.text.HAL_FLASH_Program,"ax",%progbits
+ 566              		.align	1
+ 567              		.global	HAL_FLASH_Program
+ 568              		.syntax unified
+ 569              		.thumb
+ 570              		.thumb_func
+ 571              		.fpu softvfp
+ 573              	HAL_FLASH_Program:
+ 574              		@ args = 0, pretend = 0, frame = 0
+ 575              		@ frame_needed = 0, uses_anonymous_args = 0
+ 576 0000 2DE9F843 		push	{r3, r4, r5, r6, r7, r8, r9, lr}
+ 577 0004 1E46     		mov	r6, r3
+ 578 0006 244B     		ldr	r3, .L91
+ 579 0008 1B7E     		ldrb	r3, [r3, #24]	@ zero_extendqisi2
+ 580 000a 012B     		cmp	r3, #1
+ 581 000c 41D0     		beq	.L85
+ 582 000e 0446     		mov	r4, r0
+ 583 0010 0F46     		mov	r7, r1
+ 584 0012 9046     		mov	r8, r2
+ 585 0014 204B     		ldr	r3, .L91
+ 586 0016 0122     		movs	r2, #1
+ 587 0018 1A76     		strb	r2, [r3, #24]
+ 588 001a 4CF25030 		movw	r0, #50000
+ 589 001e FFF7FEFF 		bl	FLASH_WaitForLastOperation
+ 590 0022 0346     		mov	r3, r0
+ 591 0024 78BB     		cbnz	r0, .L81
+ 592 0026 012C     		cmp	r4, #1
+ 593 0028 08D0     		beq	.L86
+ 594 002a 022C     		cmp	r4, #2
+ 595 002c 03D0     		beq	.L89
+ 596 002e 4FF00409 		mov	r9, #4
+ 597              	.L82:
+ARM GAS  C:\Users\FASCIN~1\AppData\Local\Temp\ccG5gPLD.s 			page 11
+
+
+ 598 0032 1C46     		mov	r4, r3
+ 599 0034 07E0     		b	.L83
+ 600              	.L89:
+ 601 0036 4FF00209 		mov	r9, #2
+ 602 003a FAE7     		b	.L82
+ 603              	.L86:
+ 604 003c 4FF00109 		mov	r9, #1
+ 605 0040 F7E7     		b	.L82
+ 606              	.L90:
+ 607 0042 0134     		adds	r4, r4, #1
+ 608 0044 E4B2     		uxtb	r4, r4
+ 609              	.L83:
+ 610 0046 4C45     		cmp	r4, r9
+ 611 0048 1DD2     		bcs	.L81
+ 612 004a 2101     		lsls	r1, r4, #4
+ 613 004c C1F12002 		rsb	r2, r1, #32
+ 614 0050 A1F12003 		sub	r3, r1, #32
+ 615 0054 28FA01F1 		lsr	r1, r8, r1
+ 616 0058 06FA02F2 		lsl	r2, r6, r2
+ 617 005c 1143     		orrs	r1, r1, r2
+ 618 005e 26FA03F3 		lsr	r3, r6, r3
+ 619 0062 1943     		orrs	r1, r1, r3
+ 620 0064 89B2     		uxth	r1, r1
+ 621 0066 07EB4400 		add	r0, r7, r4, lsl #1
+ 622 006a FFF7FEFF 		bl	FLASH_Program_HalfWord
+ 623 006e 4CF25030 		movw	r0, #50000
+ 624 0072 FFF7FEFF 		bl	FLASH_WaitForLastOperation
+ 625 0076 094B     		ldr	r3, .L91+4
+ 626 0078 1D69     		ldr	r5, [r3, #16]
+ 627 007a 25F00105 		bic	r5, r5, #1
+ 628 007e 1D61     		str	r5, [r3, #16]
+ 629 0080 0346     		mov	r3, r0
+ 630 0082 0028     		cmp	r0, #0
+ 631 0084 DDD0     		beq	.L90
+ 632              	.L81:
+ 633 0086 044A     		ldr	r2, .L91
+ 634 0088 0021     		movs	r1, #0
+ 635 008a 1176     		strb	r1, [r2, #24]
+ 636              	.L80:
+ 637 008c 1846     		mov	r0, r3
+ 638 008e BDE8F883 		pop	{r3, r4, r5, r6, r7, r8, r9, pc}
+ 639              	.L85:
+ 640 0092 0223     		movs	r3, #2
+ 641 0094 FAE7     		b	.L80
+ 642              	.L92:
+ 643 0096 00BF     		.align	2
+ 644              	.L91:
+ 645 0098 00000000 		.word	.LANCHOR0
+ 646 009c 00200240 		.word	1073881088
+ 648              		.global	pFlash
+ 649              		.section	.bss.pFlash,"aw",%nobits
+ 650              		.align	3
+ 651              		.set	.LANCHOR0,. + 0
+ 654              	pFlash:
+ 655 0000 00000000 		.space	32
+ 655      00000000 
+ 655      00000000 
+ARM GAS  C:\Users\FASCIN~1\AppData\Local\Temp\ccG5gPLD.s 			page 12
+
+
+ 655      00000000 
+ 655      00000000 
+ 656              		.ident	"GCC: (GNU Arm Embedded Toolchain 10-2020-q4-major) 10.2.1 20201103 (release)"
+ARM GAS  C:\Users\FASCIN~1\AppData\Local\Temp\ccG5gPLD.s 			page 13
+
+
+DEFINED SYMBOLS
+                            *ABS*:00000000 stm32f1xx_hal_flash.c
+C:\Users\FASCIN~1\AppData\Local\Temp\ccG5gPLD.s:14     .text.FLASH_Program_HalfWord:00000000 $t
+C:\Users\FASCIN~1\AppData\Local\Temp\ccG5gPLD.s:21     .text.FLASH_Program_HalfWord:00000000 FLASH_Program_HalfWord
+C:\Users\FASCIN~1\AppData\Local\Temp\ccG5gPLD.s:37     .text.FLASH_Program_HalfWord:00000014 $d
+C:\Users\FASCIN~1\AppData\Local\Temp\ccG5gPLD.s:41     .text.FLASH_SetErrorCode:00000000 $t
+C:\Users\FASCIN~1\AppData\Local\Temp\ccG5gPLD.s:47     .text.FLASH_SetErrorCode:00000000 FLASH_SetErrorCode
+C:\Users\FASCIN~1\AppData\Local\Temp\ccG5gPLD.s:99     .text.FLASH_SetErrorCode:00000068 $d
+C:\Users\FASCIN~1\AppData\Local\Temp\ccG5gPLD.s:103    .text.HAL_FLASH_Program_IT:00000000 $t
+C:\Users\FASCIN~1\AppData\Local\Temp\ccG5gPLD.s:110    .text.HAL_FLASH_Program_IT:00000000 HAL_FLASH_Program_IT
+C:\Users\FASCIN~1\AppData\Local\Temp\ccG5gPLD.s:155    .text.HAL_FLASH_Program_IT:00000054 $d
+C:\Users\FASCIN~1\AppData\Local\Temp\ccG5gPLD.s:159    .text.HAL_FLASH_EndOfOperationCallback:00000000 $t
+C:\Users\FASCIN~1\AppData\Local\Temp\ccG5gPLD.s:166    .text.HAL_FLASH_EndOfOperationCallback:00000000 HAL_FLASH_EndOfOperationCallback
+C:\Users\FASCIN~1\AppData\Local\Temp\ccG5gPLD.s:173    .text.HAL_FLASH_OperationErrorCallback:00000000 $t
+C:\Users\FASCIN~1\AppData\Local\Temp\ccG5gPLD.s:180    .text.HAL_FLASH_OperationErrorCallback:00000000 HAL_FLASH_OperationErrorCallback
+C:\Users\FASCIN~1\AppData\Local\Temp\ccG5gPLD.s:187    .text.HAL_FLASH_IRQHandler:00000000 $t
+C:\Users\FASCIN~1\AppData\Local\Temp\ccG5gPLD.s:194    .text.HAL_FLASH_IRQHandler:00000000 HAL_FLASH_IRQHandler
+C:\Users\FASCIN~1\AppData\Local\Temp\ccG5gPLD.s:348    .text.HAL_FLASH_IRQHandler:00000148 $d
+C:\Users\FASCIN~1\AppData\Local\Temp\ccG5gPLD.s:352    .text.HAL_FLASH_Unlock:00000000 $t
+C:\Users\FASCIN~1\AppData\Local\Temp\ccG5gPLD.s:359    .text.HAL_FLASH_Unlock:00000000 HAL_FLASH_Unlock
+C:\Users\FASCIN~1\AppData\Local\Temp\ccG5gPLD.s:386    .text.HAL_FLASH_Unlock:0000002c $d
+C:\Users\FASCIN~1\AppData\Local\Temp\ccG5gPLD.s:390    .text.HAL_FLASH_Lock:00000000 $t
+C:\Users\FASCIN~1\AppData\Local\Temp\ccG5gPLD.s:397    .text.HAL_FLASH_Lock:00000000 HAL_FLASH_Lock
+C:\Users\FASCIN~1\AppData\Local\Temp\ccG5gPLD.s:410    .text.HAL_FLASH_Lock:00000010 $d
+C:\Users\FASCIN~1\AppData\Local\Temp\ccG5gPLD.s:413    .text.HAL_FLASH_OB_Unlock:00000000 $t
+C:\Users\FASCIN~1\AppData\Local\Temp\ccG5gPLD.s:420    .text.HAL_FLASH_OB_Unlock:00000000 HAL_FLASH_OB_Unlock
+C:\Users\FASCIN~1\AppData\Local\Temp\ccG5gPLD.s:441    .text.HAL_FLASH_OB_Unlock:00000020 $d
+C:\Users\FASCIN~1\AppData\Local\Temp\ccG5gPLD.s:445    .text.HAL_FLASH_OB_Lock:00000000 $t
+C:\Users\FASCIN~1\AppData\Local\Temp\ccG5gPLD.s:452    .text.HAL_FLASH_OB_Lock:00000000 HAL_FLASH_OB_Lock
+C:\Users\FASCIN~1\AppData\Local\Temp\ccG5gPLD.s:465    .text.HAL_FLASH_OB_Lock:00000010 $d
+C:\Users\FASCIN~1\AppData\Local\Temp\ccG5gPLD.s:468    .text.HAL_FLASH_OB_Launch:00000000 $t
+C:\Users\FASCIN~1\AppData\Local\Temp\ccG5gPLD.s:475    .text.HAL_FLASH_OB_Launch:00000000 HAL_FLASH_OB_Launch
+C:\Users\FASCIN~1\AppData\Local\Temp\ccG5gPLD.s:483    .text.HAL_FLASH_GetError:00000000 $t
+C:\Users\FASCIN~1\AppData\Local\Temp\ccG5gPLD.s:490    .text.HAL_FLASH_GetError:00000000 HAL_FLASH_GetError
+C:\Users\FASCIN~1\AppData\Local\Temp\ccG5gPLD.s:500    .text.HAL_FLASH_GetError:00000008 $d
+C:\Users\FASCIN~1\AppData\Local\Temp\ccG5gPLD.s:503    .text.FLASH_WaitForLastOperation:00000000 $t
+C:\Users\FASCIN~1\AppData\Local\Temp\ccG5gPLD.s:510    .text.FLASH_WaitForLastOperation:00000000 FLASH_WaitForLastOperation
+C:\Users\FASCIN~1\AppData\Local\Temp\ccG5gPLD.s:563    .text.FLASH_WaitForLastOperation:00000064 $d
+C:\Users\FASCIN~1\AppData\Local\Temp\ccG5gPLD.s:566    .text.HAL_FLASH_Program:00000000 $t
+C:\Users\FASCIN~1\AppData\Local\Temp\ccG5gPLD.s:573    .text.HAL_FLASH_Program:00000000 HAL_FLASH_Program
+C:\Users\FASCIN~1\AppData\Local\Temp\ccG5gPLD.s:645    .text.HAL_FLASH_Program:00000098 $d
+C:\Users\FASCIN~1\AppData\Local\Temp\ccG5gPLD.s:654    .bss.pFlash:00000000 pFlash
+C:\Users\FASCIN~1\AppData\Local\Temp\ccG5gPLD.s:650    .bss.pFlash:00000000 $d
+
+UNDEFINED SYMBOLS
+FLASH_PageErase
+HAL_NVIC_SystemReset
+HAL_GetTick

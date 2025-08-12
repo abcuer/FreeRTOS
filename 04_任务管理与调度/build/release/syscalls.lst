@@ -1,0 +1,378 @@
+ARM GAS  C:\Users\FASCIN~1\AppData\Local\Temp\ccTpwHsh.s 			page 1
+
+
+   1              		.cpu cortex-m3
+   2              		.eabi_attribute 20, 1
+   3              		.eabi_attribute 21, 1
+   4              		.eabi_attribute 23, 3
+   5              		.eabi_attribute 24, 1
+   6              		.eabi_attribute 25, 1
+   7              		.eabi_attribute 26, 1
+   8              		.eabi_attribute 30, 1
+   9              		.eabi_attribute 34, 1
+  10              		.eabi_attribute 18, 4
+  11              		.file	"syscalls.c"
+  12              		.text
+  13              		.section	.text.initialise_monitor_handles,"ax",%progbits
+  14              		.align	1
+  15              		.global	initialise_monitor_handles
+  16              		.arch armv7-m
+  17              		.syntax unified
+  18              		.thumb
+  19              		.thumb_func
+  20              		.fpu softvfp
+  22              	initialise_monitor_handles:
+  23              		@ args = 0, pretend = 0, frame = 0
+  24              		@ frame_needed = 0, uses_anonymous_args = 0
+  25              		@ link register save eliminated.
+  26 0000 7047     		bx	lr
+  28              		.section	.text._getpid,"ax",%progbits
+  29              		.align	1
+  30              		.global	_getpid
+  31              		.syntax unified
+  32              		.thumb
+  33              		.thumb_func
+  34              		.fpu softvfp
+  36              	_getpid:
+  37              		@ args = 0, pretend = 0, frame = 0
+  38              		@ frame_needed = 0, uses_anonymous_args = 0
+  39              		@ link register save eliminated.
+  40 0000 0120     		movs	r0, #1
+  41 0002 7047     		bx	lr
+  43              		.section	.text._kill,"ax",%progbits
+  44              		.align	1
+  45              		.global	_kill
+  46              		.syntax unified
+  47              		.thumb
+  48              		.thumb_func
+  49              		.fpu softvfp
+  51              	_kill:
+  52              		@ args = 0, pretend = 0, frame = 0
+  53              		@ frame_needed = 0, uses_anonymous_args = 0
+  54 0000 08B5     		push	{r3, lr}
+  55 0002 FFF7FEFF 		bl	__errno
+  56 0006 1623     		movs	r3, #22
+  57 0008 0360     		str	r3, [r0]
+  58 000a 4FF0FF30 		mov	r0, #-1
+  59 000e 08BD     		pop	{r3, pc}
+  61              		.section	.text._exit,"ax",%progbits
+  62              		.align	1
+  63              		.global	_exit
+ARM GAS  C:\Users\FASCIN~1\AppData\Local\Temp\ccTpwHsh.s 			page 2
+
+
+  64              		.syntax unified
+  65              		.thumb
+  66              		.thumb_func
+  67              		.fpu softvfp
+  69              	_exit:
+  70              		@ Volatile: function does not return.
+  71              		@ args = 0, pretend = 0, frame = 0
+  72              		@ frame_needed = 0, uses_anonymous_args = 0
+  73 0000 08B5     		push	{r3, lr}
+  74 0002 4FF0FF31 		mov	r1, #-1
+  75 0006 FFF7FEFF 		bl	_kill
+  76              	.L6:
+  77 000a FEE7     		b	.L6
+  79              		.section	.text._read,"ax",%progbits
+  80              		.align	1
+  81              		.weak	_read
+  82              		.syntax unified
+  83              		.thumb
+  84              		.thumb_func
+  85              		.fpu softvfp
+  87              	_read:
+  88              		@ args = 0, pretend = 0, frame = 0
+  89              		@ frame_needed = 0, uses_anonymous_args = 0
+  90 0000 70B5     		push	{r4, r5, r6, lr}
+  91 0002 0C46     		mov	r4, r1
+  92 0004 1646     		mov	r6, r2
+  93 0006 0025     		movs	r5, #0
+  94 0008 06E0     		b	.L9
+  95              	.L10:
+  96 000a FFF7FEFF 		bl	__io_getchar
+  97 000e 2146     		mov	r1, r4
+  98 0010 01F8010B 		strb	r0, [r1], #1
+  99 0014 0135     		adds	r5, r5, #1
+ 100 0016 0C46     		mov	r4, r1
+ 101              	.L9:
+ 102 0018 B542     		cmp	r5, r6
+ 103 001a F6DB     		blt	.L10
+ 104 001c 3046     		mov	r0, r6
+ 105 001e 70BD     		pop	{r4, r5, r6, pc}
+ 107              		.section	.text._write,"ax",%progbits
+ 108              		.align	1
+ 109              		.weak	_write
+ 110              		.syntax unified
+ 111              		.thumb
+ 112              		.thumb_func
+ 113              		.fpu softvfp
+ 115              	_write:
+ 116              		@ args = 0, pretend = 0, frame = 0
+ 117              		@ frame_needed = 0, uses_anonymous_args = 0
+ 118 0000 70B5     		push	{r4, r5, r6, lr}
+ 119 0002 0C46     		mov	r4, r1
+ 120 0004 1646     		mov	r6, r2
+ 121 0006 0025     		movs	r5, #0
+ 122 0008 04E0     		b	.L13
+ 123              	.L14:
+ 124 000a 14F8010B 		ldrb	r0, [r4], #1	@ zero_extendqisi2
+ 125 000e FFF7FEFF 		bl	__io_putchar
+ARM GAS  C:\Users\FASCIN~1\AppData\Local\Temp\ccTpwHsh.s 			page 3
+
+
+ 126 0012 0135     		adds	r5, r5, #1
+ 127              	.L13:
+ 128 0014 B542     		cmp	r5, r6
+ 129 0016 F8DB     		blt	.L14
+ 130 0018 3046     		mov	r0, r6
+ 131 001a 70BD     		pop	{r4, r5, r6, pc}
+ 133              		.section	.text._close,"ax",%progbits
+ 134              		.align	1
+ 135              		.global	_close
+ 136              		.syntax unified
+ 137              		.thumb
+ 138              		.thumb_func
+ 139              		.fpu softvfp
+ 141              	_close:
+ 142              		@ args = 0, pretend = 0, frame = 0
+ 143              		@ frame_needed = 0, uses_anonymous_args = 0
+ 144              		@ link register save eliminated.
+ 145 0000 4FF0FF30 		mov	r0, #-1
+ 146 0004 7047     		bx	lr
+ 148              		.section	.text._fstat,"ax",%progbits
+ 149              		.align	1
+ 150              		.global	_fstat
+ 151              		.syntax unified
+ 152              		.thumb
+ 153              		.thumb_func
+ 154              		.fpu softvfp
+ 156              	_fstat:
+ 157              		@ args = 0, pretend = 0, frame = 0
+ 158              		@ frame_needed = 0, uses_anonymous_args = 0
+ 159              		@ link register save eliminated.
+ 160 0000 4FF40053 		mov	r3, #8192
+ 161 0004 4B60     		str	r3, [r1, #4]
+ 162 0006 0020     		movs	r0, #0
+ 163 0008 7047     		bx	lr
+ 165              		.section	.text._isatty,"ax",%progbits
+ 166              		.align	1
+ 167              		.global	_isatty
+ 168              		.syntax unified
+ 169              		.thumb
+ 170              		.thumb_func
+ 171              		.fpu softvfp
+ 173              	_isatty:
+ 174              		@ args = 0, pretend = 0, frame = 0
+ 175              		@ frame_needed = 0, uses_anonymous_args = 0
+ 176              		@ link register save eliminated.
+ 177 0000 0120     		movs	r0, #1
+ 178 0002 7047     		bx	lr
+ 180              		.section	.text._lseek,"ax",%progbits
+ 181              		.align	1
+ 182              		.global	_lseek
+ 183              		.syntax unified
+ 184              		.thumb
+ 185              		.thumb_func
+ 186              		.fpu softvfp
+ 188              	_lseek:
+ 189              		@ args = 0, pretend = 0, frame = 0
+ 190              		@ frame_needed = 0, uses_anonymous_args = 0
+ARM GAS  C:\Users\FASCIN~1\AppData\Local\Temp\ccTpwHsh.s 			page 4
+
+
+ 191              		@ link register save eliminated.
+ 192 0000 0020     		movs	r0, #0
+ 193 0002 7047     		bx	lr
+ 195              		.section	.text._open,"ax",%progbits
+ 196              		.align	1
+ 197              		.global	_open
+ 198              		.syntax unified
+ 199              		.thumb
+ 200              		.thumb_func
+ 201              		.fpu softvfp
+ 203              	_open:
+ 204              		@ args = 4, pretend = 12, frame = 0
+ 205              		@ frame_needed = 0, uses_anonymous_args = 1
+ 206              		@ link register save eliminated.
+ 207 0000 0EB4     		push	{r1, r2, r3}
+ 208 0002 4FF0FF30 		mov	r0, #-1
+ 209 0006 03B0     		add	sp, sp, #12
+ 210 0008 7047     		bx	lr
+ 212              		.section	.text._wait,"ax",%progbits
+ 213              		.align	1
+ 214              		.global	_wait
+ 215              		.syntax unified
+ 216              		.thumb
+ 217              		.thumb_func
+ 218              		.fpu softvfp
+ 220              	_wait:
+ 221              		@ args = 0, pretend = 0, frame = 0
+ 222              		@ frame_needed = 0, uses_anonymous_args = 0
+ 223 0000 08B5     		push	{r3, lr}
+ 224 0002 FFF7FEFF 		bl	__errno
+ 225 0006 0A23     		movs	r3, #10
+ 226 0008 0360     		str	r3, [r0]
+ 227 000a 4FF0FF30 		mov	r0, #-1
+ 228 000e 08BD     		pop	{r3, pc}
+ 230              		.section	.text._unlink,"ax",%progbits
+ 231              		.align	1
+ 232              		.global	_unlink
+ 233              		.syntax unified
+ 234              		.thumb
+ 235              		.thumb_func
+ 236              		.fpu softvfp
+ 238              	_unlink:
+ 239              		@ args = 0, pretend = 0, frame = 0
+ 240              		@ frame_needed = 0, uses_anonymous_args = 0
+ 241 0000 08B5     		push	{r3, lr}
+ 242 0002 FFF7FEFF 		bl	__errno
+ 243 0006 0223     		movs	r3, #2
+ 244 0008 0360     		str	r3, [r0]
+ 245 000a 4FF0FF30 		mov	r0, #-1
+ 246 000e 08BD     		pop	{r3, pc}
+ 248              		.section	.text._times,"ax",%progbits
+ 249              		.align	1
+ 250              		.global	_times
+ 251              		.syntax unified
+ 252              		.thumb
+ 253              		.thumb_func
+ 254              		.fpu softvfp
+ARM GAS  C:\Users\FASCIN~1\AppData\Local\Temp\ccTpwHsh.s 			page 5
+
+
+ 256              	_times:
+ 257              		@ args = 0, pretend = 0, frame = 0
+ 258              		@ frame_needed = 0, uses_anonymous_args = 0
+ 259              		@ link register save eliminated.
+ 260 0000 4FF0FF30 		mov	r0, #-1
+ 261 0004 7047     		bx	lr
+ 263              		.section	.text._stat,"ax",%progbits
+ 264              		.align	1
+ 265              		.global	_stat
+ 266              		.syntax unified
+ 267              		.thumb
+ 268              		.thumb_func
+ 269              		.fpu softvfp
+ 271              	_stat:
+ 272              		@ args = 0, pretend = 0, frame = 0
+ 273              		@ frame_needed = 0, uses_anonymous_args = 0
+ 274              		@ link register save eliminated.
+ 275 0000 4FF40053 		mov	r3, #8192
+ 276 0004 4B60     		str	r3, [r1, #4]
+ 277 0006 0020     		movs	r0, #0
+ 278 0008 7047     		bx	lr
+ 280              		.section	.text._link,"ax",%progbits
+ 281              		.align	1
+ 282              		.global	_link
+ 283              		.syntax unified
+ 284              		.thumb
+ 285              		.thumb_func
+ 286              		.fpu softvfp
+ 288              	_link:
+ 289              		@ args = 0, pretend = 0, frame = 0
+ 290              		@ frame_needed = 0, uses_anonymous_args = 0
+ 291 0000 08B5     		push	{r3, lr}
+ 292 0002 FFF7FEFF 		bl	__errno
+ 293 0006 1F23     		movs	r3, #31
+ 294 0008 0360     		str	r3, [r0]
+ 295 000a 4FF0FF30 		mov	r0, #-1
+ 296 000e 08BD     		pop	{r3, pc}
+ 298              		.section	.text._fork,"ax",%progbits
+ 299              		.align	1
+ 300              		.global	_fork
+ 301              		.syntax unified
+ 302              		.thumb
+ 303              		.thumb_func
+ 304              		.fpu softvfp
+ 306              	_fork:
+ 307              		@ args = 0, pretend = 0, frame = 0
+ 308              		@ frame_needed = 0, uses_anonymous_args = 0
+ 309 0000 08B5     		push	{r3, lr}
+ 310 0002 FFF7FEFF 		bl	__errno
+ 311 0006 0B23     		movs	r3, #11
+ 312 0008 0360     		str	r3, [r0]
+ 313 000a 4FF0FF30 		mov	r0, #-1
+ 314 000e 08BD     		pop	{r3, pc}
+ 316              		.section	.text._execve,"ax",%progbits
+ 317              		.align	1
+ 318              		.global	_execve
+ 319              		.syntax unified
+ARM GAS  C:\Users\FASCIN~1\AppData\Local\Temp\ccTpwHsh.s 			page 6
+
+
+ 320              		.thumb
+ 321              		.thumb_func
+ 322              		.fpu softvfp
+ 324              	_execve:
+ 325              		@ args = 0, pretend = 0, frame = 0
+ 326              		@ frame_needed = 0, uses_anonymous_args = 0
+ 327 0000 08B5     		push	{r3, lr}
+ 328 0002 FFF7FEFF 		bl	__errno
+ 329 0006 0C23     		movs	r3, #12
+ 330 0008 0360     		str	r3, [r0]
+ 331 000a 4FF0FF30 		mov	r0, #-1
+ 332 000e 08BD     		pop	{r3, pc}
+ 334              		.global	environ
+ 335              		.global	__env
+ 336              		.section	.bss.__env,"aw",%nobits
+ 337              		.align	2
+ 340              	__env:
+ 341 0000 00000000 		.space	4
+ 342              		.section	.data.environ,"aw"
+ 343              		.align	2
+ 346              	environ:
+ 347 0000 00000000 		.word	__env
+ 348              		.weak	__io_putchar
+ 349              		.weak	__io_getchar
+ 350              		.ident	"GCC: (GNU Arm Embedded Toolchain 10-2020-q4-major) 10.2.1 20201103 (release)"
+ARM GAS  C:\Users\FASCIN~1\AppData\Local\Temp\ccTpwHsh.s 			page 7
+
+
+DEFINED SYMBOLS
+                            *ABS*:00000000 syscalls.c
+C:\Users\FASCIN~1\AppData\Local\Temp\ccTpwHsh.s:14     .text.initialise_monitor_handles:00000000 $t
+C:\Users\FASCIN~1\AppData\Local\Temp\ccTpwHsh.s:22     .text.initialise_monitor_handles:00000000 initialise_monitor_handles
+C:\Users\FASCIN~1\AppData\Local\Temp\ccTpwHsh.s:29     .text._getpid:00000000 $t
+C:\Users\FASCIN~1\AppData\Local\Temp\ccTpwHsh.s:36     .text._getpid:00000000 _getpid
+C:\Users\FASCIN~1\AppData\Local\Temp\ccTpwHsh.s:44     .text._kill:00000000 $t
+C:\Users\FASCIN~1\AppData\Local\Temp\ccTpwHsh.s:51     .text._kill:00000000 _kill
+C:\Users\FASCIN~1\AppData\Local\Temp\ccTpwHsh.s:62     .text._exit:00000000 $t
+C:\Users\FASCIN~1\AppData\Local\Temp\ccTpwHsh.s:69     .text._exit:00000000 _exit
+C:\Users\FASCIN~1\AppData\Local\Temp\ccTpwHsh.s:80     .text._read:00000000 $t
+C:\Users\FASCIN~1\AppData\Local\Temp\ccTpwHsh.s:87     .text._read:00000000 _read
+C:\Users\FASCIN~1\AppData\Local\Temp\ccTpwHsh.s:108    .text._write:00000000 $t
+C:\Users\FASCIN~1\AppData\Local\Temp\ccTpwHsh.s:115    .text._write:00000000 _write
+C:\Users\FASCIN~1\AppData\Local\Temp\ccTpwHsh.s:134    .text._close:00000000 $t
+C:\Users\FASCIN~1\AppData\Local\Temp\ccTpwHsh.s:141    .text._close:00000000 _close
+C:\Users\FASCIN~1\AppData\Local\Temp\ccTpwHsh.s:149    .text._fstat:00000000 $t
+C:\Users\FASCIN~1\AppData\Local\Temp\ccTpwHsh.s:156    .text._fstat:00000000 _fstat
+C:\Users\FASCIN~1\AppData\Local\Temp\ccTpwHsh.s:166    .text._isatty:00000000 $t
+C:\Users\FASCIN~1\AppData\Local\Temp\ccTpwHsh.s:173    .text._isatty:00000000 _isatty
+C:\Users\FASCIN~1\AppData\Local\Temp\ccTpwHsh.s:181    .text._lseek:00000000 $t
+C:\Users\FASCIN~1\AppData\Local\Temp\ccTpwHsh.s:188    .text._lseek:00000000 _lseek
+C:\Users\FASCIN~1\AppData\Local\Temp\ccTpwHsh.s:196    .text._open:00000000 $t
+C:\Users\FASCIN~1\AppData\Local\Temp\ccTpwHsh.s:203    .text._open:00000000 _open
+C:\Users\FASCIN~1\AppData\Local\Temp\ccTpwHsh.s:213    .text._wait:00000000 $t
+C:\Users\FASCIN~1\AppData\Local\Temp\ccTpwHsh.s:220    .text._wait:00000000 _wait
+C:\Users\FASCIN~1\AppData\Local\Temp\ccTpwHsh.s:231    .text._unlink:00000000 $t
+C:\Users\FASCIN~1\AppData\Local\Temp\ccTpwHsh.s:238    .text._unlink:00000000 _unlink
+C:\Users\FASCIN~1\AppData\Local\Temp\ccTpwHsh.s:249    .text._times:00000000 $t
+C:\Users\FASCIN~1\AppData\Local\Temp\ccTpwHsh.s:256    .text._times:00000000 _times
+C:\Users\FASCIN~1\AppData\Local\Temp\ccTpwHsh.s:264    .text._stat:00000000 $t
+C:\Users\FASCIN~1\AppData\Local\Temp\ccTpwHsh.s:271    .text._stat:00000000 _stat
+C:\Users\FASCIN~1\AppData\Local\Temp\ccTpwHsh.s:281    .text._link:00000000 $t
+C:\Users\FASCIN~1\AppData\Local\Temp\ccTpwHsh.s:288    .text._link:00000000 _link
+C:\Users\FASCIN~1\AppData\Local\Temp\ccTpwHsh.s:299    .text._fork:00000000 $t
+C:\Users\FASCIN~1\AppData\Local\Temp\ccTpwHsh.s:306    .text._fork:00000000 _fork
+C:\Users\FASCIN~1\AppData\Local\Temp\ccTpwHsh.s:317    .text._execve:00000000 $t
+C:\Users\FASCIN~1\AppData\Local\Temp\ccTpwHsh.s:324    .text._execve:00000000 _execve
+C:\Users\FASCIN~1\AppData\Local\Temp\ccTpwHsh.s:346    .data.environ:00000000 environ
+C:\Users\FASCIN~1\AppData\Local\Temp\ccTpwHsh.s:340    .bss.__env:00000000 __env
+C:\Users\FASCIN~1\AppData\Local\Temp\ccTpwHsh.s:337    .bss.__env:00000000 $d
+C:\Users\FASCIN~1\AppData\Local\Temp\ccTpwHsh.s:343    .data.environ:00000000 $d
+
+UNDEFINED SYMBOLS
+__errno
+__io_getchar
+__io_putchar

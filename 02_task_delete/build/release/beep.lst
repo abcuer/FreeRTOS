@@ -1,0 +1,56 @@
+ARM GAS  C:\Users\FASCIN~1\AppData\Local\Temp\ccHxJaUC.s 			page 1
+
+
+   1              		.cpu cortex-m3
+   2              		.eabi_attribute 20, 1
+   3              		.eabi_attribute 21, 1
+   4              		.eabi_attribute 23, 3
+   5              		.eabi_attribute 24, 1
+   6              		.eabi_attribute 25, 1
+   7              		.eabi_attribute 26, 1
+   8              		.eabi_attribute 30, 1
+   9              		.eabi_attribute 34, 1
+  10              		.eabi_attribute 18, 4
+  11              		.file	"beep.c"
+  12              		.text
+  13              		.section	.text.beep,"ax",%progbits
+  14              		.align	1
+  15              		.global	beep
+  16              		.arch armv7-m
+  17              		.syntax unified
+  18              		.thumb
+  19              		.thumb_func
+  20              		.fpu softvfp
+  22              	beep:
+  23              		@ args = 0, pretend = 0, frame = 0
+  24              		@ frame_needed = 0, uses_anonymous_args = 0
+  25 0000 08B5     		push	{r3, lr}
+  26 0002 28B1     		cbz	r0, .L2
+  27 0004 0122     		movs	r2, #1
+  28 0006 0221     		movs	r1, #2
+  29 0008 0448     		ldr	r0, .L5
+  30 000a FFF7FEFF 		bl	HAL_GPIO_WritePin
+  31              	.L1:
+  32 000e 08BD     		pop	{r3, pc}
+  33              	.L2:
+  34 0010 0022     		movs	r2, #0
+  35 0012 0221     		movs	r1, #2
+  36 0014 0148     		ldr	r0, .L5
+  37 0016 FFF7FEFF 		bl	HAL_GPIO_WritePin
+  38 001a F8E7     		b	.L1
+  39              	.L6:
+  40              		.align	2
+  41              	.L5:
+  42 001c 000C0140 		.word	1073810432
+  44              		.ident	"GCC: (GNU Arm Embedded Toolchain 10-2020-q4-major) 10.2.1 20201103 (release)"
+ARM GAS  C:\Users\FASCIN~1\AppData\Local\Temp\ccHxJaUC.s 			page 2
+
+
+DEFINED SYMBOLS
+                            *ABS*:00000000 beep.c
+C:\Users\FASCIN~1\AppData\Local\Temp\ccHxJaUC.s:14     .text.beep:00000000 $t
+C:\Users\FASCIN~1\AppData\Local\Temp\ccHxJaUC.s:22     .text.beep:00000000 beep
+C:\Users\FASCIN~1\AppData\Local\Temp\ccHxJaUC.s:42     .text.beep:0000001c $d
+
+UNDEFINED SYMBOLS
+HAL_GPIO_WritePin

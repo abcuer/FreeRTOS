@@ -1,0 +1,2016 @@
+ARM GAS  C:\Users\FASCIN~1\AppData\Local\Temp\cc7Xxl9H.s 			page 1
+
+
+   1              		.cpu cortex-m3
+   2              		.eabi_attribute 20, 1
+   3              		.eabi_attribute 21, 1
+   4              		.eabi_attribute 23, 3
+   5              		.eabi_attribute 24, 1
+   6              		.eabi_attribute 25, 1
+   7              		.eabi_attribute 26, 1
+   8              		.eabi_attribute 30, 1
+   9              		.eabi_attribute 34, 1
+  10              		.eabi_attribute 18, 4
+  11              		.file	"cmsis_os.c"
+  12              		.text
+  13              		.section	.text.makeFreeRtosPriority,"ax",%progbits
+  14              		.align	1
+  15              		.arch armv7-m
+  16              		.syntax unified
+  17              		.thumb
+  18              		.thumb_func
+  19              		.fpu softvfp
+  21              	makeFreeRtosPriority:
+  22              		@ args = 0, pretend = 0, frame = 0
+  23              		@ frame_needed = 0, uses_anonymous_args = 0
+  24              		@ link register save eliminated.
+  25 0000 8428     		cmp	r0, #132
+  26 0002 01D0     		beq	.L3
+  27 0004 0330     		adds	r0, r0, #3
+  28 0006 7047     		bx	lr
+  29              	.L3:
+  30 0008 0020     		movs	r0, #0
+  31 000a 7047     		bx	lr
+  33              		.section	.text.makeCmsisPriority,"ax",%progbits
+  34              		.align	1
+  35              		.syntax unified
+  36              		.thumb
+  37              		.thumb_func
+  38              		.fpu softvfp
+  40              	makeCmsisPriority:
+  41              		@ args = 0, pretend = 0, frame = 0
+  42              		@ frame_needed = 0, uses_anonymous_args = 0
+  43              		@ link register save eliminated.
+  44 0000 0628     		cmp	r0, #6
+  45 0002 02D8     		bhi	.L6
+  46 0004 0338     		subs	r0, r0, #3
+  47 0006 00B2     		sxth	r0, r0
+  48 0008 7047     		bx	lr
+  49              	.L6:
+  50 000a 8420     		movs	r0, #132
+  51 000c 7047     		bx	lr
+  53              		.section	.text.inHandlerMode,"ax",%progbits
+  54              		.align	1
+  55              		.syntax unified
+  56              		.thumb
+  57              		.thumb_func
+  58              		.fpu softvfp
+  60              	inHandlerMode:
+  61              		@ args = 0, pretend = 0, frame = 0
+  62              		@ frame_needed = 0, uses_anonymous_args = 0
+ARM GAS  C:\Users\FASCIN~1\AppData\Local\Temp\cc7Xxl9H.s 			page 2
+
+
+  63              		@ link register save eliminated.
+  64              		.syntax unified
+  65              	@ 209 "Drivers/CMSIS/Include/cmsis_gcc.h" 1
+  66 0000 EFF30580 		MRS r0, ipsr
+  67              	@ 0 "" 2
+  68              		.thumb
+  69              		.syntax unified
+  70 0004 0038     		subs	r0, r0, #0
+  71 0006 18BF     		it	ne
+  72 0008 0120     		movne	r0, #1
+  73 000a 7047     		bx	lr
+  75              		.section	.text.osKernelStart,"ax",%progbits
+  76              		.align	1
+  77              		.global	osKernelStart
+  78              		.syntax unified
+  79              		.thumb
+  80              		.thumb_func
+  81              		.fpu softvfp
+  83              	osKernelStart:
+  84              		@ args = 0, pretend = 0, frame = 0
+  85              		@ frame_needed = 0, uses_anonymous_args = 0
+  86 0000 08B5     		push	{r3, lr}
+  87 0002 FFF7FEFF 		bl	vTaskStartScheduler
+  88 0006 0020     		movs	r0, #0
+  89 0008 08BD     		pop	{r3, pc}
+  91              		.section	.text.osKernelRunning,"ax",%progbits
+  92              		.align	1
+  93              		.global	osKernelRunning
+  94              		.syntax unified
+  95              		.thumb
+  96              		.thumb_func
+  97              		.fpu softvfp
+  99              	osKernelRunning:
+ 100              		@ args = 0, pretend = 0, frame = 0
+ 101              		@ frame_needed = 0, uses_anonymous_args = 0
+ 102 0000 08B5     		push	{r3, lr}
+ 103 0002 FFF7FEFF 		bl	xTaskGetSchedulerState
+ 104 0006 0128     		cmp	r0, #1
+ 105 0008 01D0     		beq	.L14
+ 106 000a 0120     		movs	r0, #1
+ 107              	.L10:
+ 108 000c 08BD     		pop	{r3, pc}
+ 109              	.L14:
+ 110 000e 0020     		movs	r0, #0
+ 111 0010 FCE7     		b	.L10
+ 113              		.section	.text.osKernelSysTick,"ax",%progbits
+ 114              		.align	1
+ 115              		.global	osKernelSysTick
+ 116              		.syntax unified
+ 117              		.thumb
+ 118              		.thumb_func
+ 119              		.fpu softvfp
+ 121              	osKernelSysTick:
+ 122              		@ args = 0, pretend = 0, frame = 0
+ 123              		@ frame_needed = 0, uses_anonymous_args = 0
+ 124 0000 08B5     		push	{r3, lr}
+ 125 0002 FFF7FEFF 		bl	inHandlerMode
+ARM GAS  C:\Users\FASCIN~1\AppData\Local\Temp\cc7Xxl9H.s 			page 3
+
+
+ 126 0006 10B1     		cbz	r0, .L16
+ 127 0008 FFF7FEFF 		bl	xTaskGetTickCountFromISR
+ 128              	.L15:
+ 129 000c 08BD     		pop	{r3, pc}
+ 130              	.L16:
+ 131 000e FFF7FEFF 		bl	xTaskGetTickCount
+ 132 0012 FBE7     		b	.L15
+ 134              		.section	.text.osThreadCreate,"ax",%progbits
+ 135              		.align	1
+ 136              		.global	osThreadCreate
+ 137              		.syntax unified
+ 138              		.thumb
+ 139              		.thumb_func
+ 140              		.fpu softvfp
+ 142              	osThreadCreate:
+ 143              		@ args = 0, pretend = 0, frame = 8
+ 144              		@ frame_needed = 0, uses_anonymous_args = 0
+ 145 0000 2DE9F043 		push	{r4, r5, r6, r7, r8, r9, lr}
+ 146 0004 87B0     		sub	sp, sp, #28
+ 147 0006 0446     		mov	r4, r0
+ 148 0008 0F46     		mov	r7, r1
+ 149 000a 4569     		ldr	r5, [r0, #20]
+ 150 000c BDB1     		cbz	r5, .L20
+ 151 000e 8669     		ldr	r6, [r0, #24]
+ 152 0010 AEB1     		cbz	r6, .L20
+ 153 0012 D0F80480 		ldr	r8, [r0, #4]
+ 154 0016 D0F80090 		ldr	r9, [r0]
+ 155 001a B0F90800 		ldrsh	r0, [r0, #8]
+ 156 001e FFF7FEFF 		bl	makeFreeRtosPriority
+ 157 0022 0296     		str	r6, [sp, #8]
+ 158 0024 0195     		str	r5, [sp, #4]
+ 159 0026 0090     		str	r0, [sp]
+ 160 0028 3B46     		mov	r3, r7
+ 161 002a 2269     		ldr	r2, [r4, #16]
+ 162 002c 4946     		mov	r1, r9
+ 163 002e 4046     		mov	r0, r8
+ 164 0030 FFF7FEFF 		bl	xTaskCreateStatic
+ 165 0034 0590     		str	r0, [sp, #20]
+ 166              	.L21:
+ 167 0036 0598     		ldr	r0, [sp, #20]
+ 168              	.L19:
+ 169 0038 07B0     		add	sp, sp, #28
+ 170              		@ sp needed
+ 171 003a BDE8F083 		pop	{r4, r5, r6, r7, r8, r9, pc}
+ 172              	.L20:
+ 173 003e 6568     		ldr	r5, [r4, #4]
+ 174 0040 2668     		ldr	r6, [r4]
+ 175 0042 D4F81080 		ldr	r8, [r4, #16]
+ 176 0046 B4F90800 		ldrsh	r0, [r4, #8]
+ 177 004a FFF7FEFF 		bl	makeFreeRtosPriority
+ 178 004e 05AB     		add	r3, sp, #20
+ 179 0050 0193     		str	r3, [sp, #4]
+ 180 0052 0090     		str	r0, [sp]
+ 181 0054 3B46     		mov	r3, r7
+ 182 0056 1FFA88F2 		uxth	r2, r8
+ 183 005a 3146     		mov	r1, r6
+ 184 005c 2846     		mov	r0, r5
+ARM GAS  C:\Users\FASCIN~1\AppData\Local\Temp\cc7Xxl9H.s 			page 4
+
+
+ 185 005e FFF7FEFF 		bl	xTaskCreate
+ 186 0062 0128     		cmp	r0, #1
+ 187 0064 E7D0     		beq	.L21
+ 188 0066 0020     		movs	r0, #0
+ 189 0068 E6E7     		b	.L19
+ 191              		.section	.text.osThreadGetId,"ax",%progbits
+ 192              		.align	1
+ 193              		.global	osThreadGetId
+ 194              		.syntax unified
+ 195              		.thumb
+ 196              		.thumb_func
+ 197              		.fpu softvfp
+ 199              	osThreadGetId:
+ 200              		@ args = 0, pretend = 0, frame = 0
+ 201              		@ frame_needed = 0, uses_anonymous_args = 0
+ 202 0000 08B5     		push	{r3, lr}
+ 203 0002 FFF7FEFF 		bl	xTaskGetCurrentTaskHandle
+ 204 0006 08BD     		pop	{r3, pc}
+ 206              		.section	.text.osThreadTerminate,"ax",%progbits
+ 207              		.align	1
+ 208              		.global	osThreadTerminate
+ 209              		.syntax unified
+ 210              		.thumb
+ 211              		.thumb_func
+ 212              		.fpu softvfp
+ 214              	osThreadTerminate:
+ 215              		@ args = 0, pretend = 0, frame = 0
+ 216              		@ frame_needed = 0, uses_anonymous_args = 0
+ 217 0000 08B5     		push	{r3, lr}
+ 218 0002 FFF7FEFF 		bl	vTaskDelete
+ 219 0006 0020     		movs	r0, #0
+ 220 0008 08BD     		pop	{r3, pc}
+ 222              		.section	.text.osThreadYield,"ax",%progbits
+ 223              		.align	1
+ 224              		.global	osThreadYield
+ 225              		.syntax unified
+ 226              		.thumb
+ 227              		.thumb_func
+ 228              		.fpu softvfp
+ 230              	osThreadYield:
+ 231              		@ args = 0, pretend = 0, frame = 0
+ 232              		@ frame_needed = 0, uses_anonymous_args = 0
+ 233              		@ link register save eliminated.
+ 234 0000 4FF0E023 		mov	r3, #-536813568
+ 235 0004 4FF08052 		mov	r2, #268435456
+ 236 0008 C3F8042D 		str	r2, [r3, #3332]
+ 237              		.syntax unified
+ 238              	@ 272 "Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS/cmsis_os.c" 1
+ 239 000c BFF34F8F 		dsb
+ 240              	@ 0 "" 2
+ 241              	@ 272 "Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS/cmsis_os.c" 1
+ 242 0010 BFF36F8F 		isb
+ 243              	@ 0 "" 2
+ 244              		.thumb
+ 245              		.syntax unified
+ 246 0014 0020     		movs	r0, #0
+ 247 0016 7047     		bx	lr
+ARM GAS  C:\Users\FASCIN~1\AppData\Local\Temp\cc7Xxl9H.s 			page 5
+
+
+ 249              		.section	.text.osThreadSetPriority,"ax",%progbits
+ 250              		.align	1
+ 251              		.global	osThreadSetPriority
+ 252              		.syntax unified
+ 253              		.thumb
+ 254              		.thumb_func
+ 255              		.fpu softvfp
+ 257              	osThreadSetPriority:
+ 258              		@ args = 0, pretend = 0, frame = 0
+ 259              		@ frame_needed = 0, uses_anonymous_args = 0
+ 260 0000 10B5     		push	{r4, lr}
+ 261 0002 0446     		mov	r4, r0
+ 262 0004 0846     		mov	r0, r1
+ 263 0006 FFF7FEFF 		bl	makeFreeRtosPriority
+ 264 000a 0146     		mov	r1, r0
+ 265 000c 2046     		mov	r0, r4
+ 266 000e FFF7FEFF 		bl	vTaskPrioritySet
+ 267 0012 0020     		movs	r0, #0
+ 268 0014 10BD     		pop	{r4, pc}
+ 270              		.section	.text.osThreadGetPriority,"ax",%progbits
+ 271              		.align	1
+ 272              		.global	osThreadGetPriority
+ 273              		.syntax unified
+ 274              		.thumb
+ 275              		.thumb_func
+ 276              		.fpu softvfp
+ 278              	osThreadGetPriority:
+ 279              		@ args = 0, pretend = 0, frame = 0
+ 280              		@ frame_needed = 0, uses_anonymous_args = 0
+ 281 0000 10B5     		push	{r4, lr}
+ 282 0002 0446     		mov	r4, r0
+ 283 0004 FFF7FEFF 		bl	inHandlerMode
+ 284 0008 28B1     		cbz	r0, .L33
+ 285 000a 2046     		mov	r0, r4
+ 286 000c FFF7FEFF 		bl	uxTaskPriorityGetFromISR
+ 287 0010 FFF7FEFF 		bl	makeCmsisPriority
+ 288              	.L34:
+ 289 0014 10BD     		pop	{r4, pc}
+ 290              	.L33:
+ 291 0016 2046     		mov	r0, r4
+ 292 0018 FFF7FEFF 		bl	uxTaskPriorityGet
+ 293 001c FFF7FEFF 		bl	makeCmsisPriority
+ 294 0020 F8E7     		b	.L34
+ 296              		.section	.text.osDelay,"ax",%progbits
+ 297              		.align	1
+ 298              		.global	osDelay
+ 299              		.syntax unified
+ 300              		.thumb
+ 301              		.thumb_func
+ 302              		.fpu softvfp
+ 304              	osDelay:
+ 305              		@ args = 0, pretend = 0, frame = 0
+ 306              		@ frame_needed = 0, uses_anonymous_args = 0
+ 307 0000 08B5     		push	{r3, lr}
+ 308 0002 00B9     		cbnz	r0, .L37
+ 309 0004 0120     		movs	r0, #1
+ 310              	.L37:
+ARM GAS  C:\Users\FASCIN~1\AppData\Local\Temp\cc7Xxl9H.s 			page 6
+
+
+ 311 0006 FFF7FEFF 		bl	vTaskDelay
+ 312 000a 0020     		movs	r0, #0
+ 313 000c 08BD     		pop	{r3, pc}
+ 315              		.section	.text.osTimerCreate,"ax",%progbits
+ 316              		.align	1
+ 317              		.global	osTimerCreate
+ 318              		.syntax unified
+ 319              		.thumb
+ 320              		.thumb_func
+ 321              		.fpu softvfp
+ 323              	osTimerCreate:
+ 324              		@ args = 0, pretend = 0, frame = 0
+ 325              		@ frame_needed = 0, uses_anonymous_args = 0
+ 326              		@ link register save eliminated.
+ 327 0000 0020     		movs	r0, #0
+ 328 0002 7047     		bx	lr
+ 330              		.section	.text.osTimerStart,"ax",%progbits
+ 331              		.align	1
+ 332              		.global	osTimerStart
+ 333              		.syntax unified
+ 334              		.thumb
+ 335              		.thumb_func
+ 336              		.fpu softvfp
+ 338              	osTimerStart:
+ 339              		@ args = 0, pretend = 0, frame = 0
+ 340              		@ frame_needed = 0, uses_anonymous_args = 0
+ 341              		@ link register save eliminated.
+ 342 0000 FF20     		movs	r0, #255
+ 343 0002 7047     		bx	lr
+ 345              		.section	.text.osTimerStop,"ax",%progbits
+ 346              		.align	1
+ 347              		.global	osTimerStop
+ 348              		.syntax unified
+ 349              		.thumb
+ 350              		.thumb_func
+ 351              		.fpu softvfp
+ 353              	osTimerStop:
+ 354              		@ args = 0, pretend = 0, frame = 0
+ 355              		@ frame_needed = 0, uses_anonymous_args = 0
+ 356              		@ link register save eliminated.
+ 357 0000 FF20     		movs	r0, #255
+ 358 0002 7047     		bx	lr
+ 360              		.section	.text.osTimerDelete,"ax",%progbits
+ 361              		.align	1
+ 362              		.global	osTimerDelete
+ 363              		.syntax unified
+ 364              		.thumb
+ 365              		.thumb_func
+ 366              		.fpu softvfp
+ 368              	osTimerDelete:
+ 369              		@ args = 0, pretend = 0, frame = 0
+ 370              		@ frame_needed = 0, uses_anonymous_args = 0
+ 371              		@ link register save eliminated.
+ 372 0000 FF20     		movs	r0, #255
+ 373 0002 7047     		bx	lr
+ 375              		.section	.text.osSignalSet,"ax",%progbits
+ 376              		.align	1
+ARM GAS  C:\Users\FASCIN~1\AppData\Local\Temp\cc7Xxl9H.s 			page 7
+
+
+ 377              		.global	osSignalSet
+ 378              		.syntax unified
+ 379              		.thumb
+ 380              		.thumb_func
+ 381              		.fpu softvfp
+ 383              	osSignalSet:
+ 384              		@ args = 0, pretend = 0, frame = 8
+ 385              		@ frame_needed = 0, uses_anonymous_args = 0
+ 386 0000 30B5     		push	{r4, r5, lr}
+ 387 0002 85B0     		sub	sp, sp, #20
+ 388 0004 0446     		mov	r4, r0
+ 389 0006 0D46     		mov	r5, r1
+ 390 0008 0023     		movs	r3, #0
+ 391 000a 0393     		str	r3, [sp, #12]
+ 392 000c 0293     		str	r3, [sp, #8]
+ 393 000e FFF7FEFF 		bl	inHandlerMode
+ 394 0012 B0B1     		cbz	r0, .L45
+ 395 0014 03AB     		add	r3, sp, #12
+ 396 0016 0093     		str	r3, [sp]
+ 397 0018 02AB     		add	r3, sp, #8
+ 398 001a 0122     		movs	r2, #1
+ 399 001c 2946     		mov	r1, r5
+ 400 001e 2046     		mov	r0, r4
+ 401 0020 FFF7FEFF 		bl	xTaskGenericNotifyFromISR
+ 402 0024 0128     		cmp	r0, #1
+ 403 0026 17D1     		bne	.L48
+ 404 0028 039B     		ldr	r3, [sp, #12]
+ 405 002a 93B1     		cbz	r3, .L47
+ 406 002c 4FF0E023 		mov	r3, #-536813568
+ 407 0030 4FF08052 		mov	r2, #268435456
+ 408 0034 C3F8042D 		str	r2, [r3, #3332]
+ 409              		.syntax unified
+ 410              	@ 513 "Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS/cmsis_os.c" 1
+ 411 0038 BFF34F8F 		dsb
+ 412              	@ 0 "" 2
+ 413              	@ 513 "Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS/cmsis_os.c" 1
+ 414 003c BFF36F8F 		isb
+ 415              	@ 0 "" 2
+ 416              		.thumb
+ 417              		.syntax unified
+ 418 0040 07E0     		b	.L47
+ 419              	.L45:
+ 420 0042 02AB     		add	r3, sp, #8
+ 421 0044 0122     		movs	r2, #1
+ 422 0046 2946     		mov	r1, r5
+ 423 0048 2046     		mov	r0, r4
+ 424 004a FFF7FEFF 		bl	xTaskGenericNotify
+ 425 004e 0128     		cmp	r0, #1
+ 426 0050 05D1     		bne	.L49
+ 427              	.L47:
+ 428 0052 0298     		ldr	r0, [sp, #8]
+ 429              	.L44:
+ 430 0054 05B0     		add	sp, sp, #20
+ 431              		@ sp needed
+ 432 0056 30BD     		pop	{r4, r5, pc}
+ 433              	.L48:
+ 434 0058 4FF00040 		mov	r0, #-2147483648
+ARM GAS  C:\Users\FASCIN~1\AppData\Local\Temp\cc7Xxl9H.s 			page 8
+
+
+ 435 005c FAE7     		b	.L44
+ 436              	.L49:
+ 437 005e 4FF00040 		mov	r0, #-2147483648
+ 438 0062 F7E7     		b	.L44
+ 440              		.section	.text.osSignalWait,"ax",%progbits
+ 441              		.align	1
+ 442              		.global	osSignalWait
+ 443              		.syntax unified
+ 444              		.thumb
+ 445              		.thumb_func
+ 446              		.fpu softvfp
+ 448              	osSignalWait:
+ 449              		@ args = 0, pretend = 0, frame = 16
+ 450              		@ frame_needed = 0, uses_anonymous_args = 0
+ 451 0000 70B5     		push	{r4, r5, r6, lr}
+ 452 0002 84B0     		sub	sp, sp, #16
+ 453 0004 0446     		mov	r4, r0
+ 454 0006 0E46     		mov	r6, r1
+ 455 0008 1546     		mov	r5, r2
+ 456 000a 0023     		movs	r3, #0
+ 457 000c 0293     		str	r3, [sp, #8]
+ 458 000e FFF7FEFF 		bl	inHandlerMode
+ 459 0012 48B1     		cbz	r0, .L52
+ 460 0014 8223     		movs	r3, #130
+ 461 0016 0193     		str	r3, [sp, #4]
+ 462              	.L53:
+ 463 0018 04AB     		add	r3, sp, #16
+ 464 001a 13E90700 		ldmdb	r3, {r0, r1, r2}
+ 465 001e 84E80700 		stm	r4, {r0, r1, r2}
+ 466 0022 2046     		mov	r0, r4
+ 467 0024 04B0     		add	sp, sp, #16
+ 468              		@ sp needed
+ 469 0026 70BD     		pop	{r4, r5, r6, pc}
+ 470              	.L52:
+ 471 0028 2B46     		mov	r3, r5
+ 472 002a 02AA     		add	r2, sp, #8
+ 473 002c 3146     		mov	r1, r6
+ 474 002e 0020     		movs	r0, #0
+ 475 0030 FFF7FEFF 		bl	xTaskNotifyWait
+ 476 0034 0128     		cmp	r0, #1
+ 477 0036 06D0     		beq	.L54
+ 478 0038 15B9     		cbnz	r5, .L55
+ 479 003a 0023     		movs	r3, #0
+ 480 003c 0193     		str	r3, [sp, #4]
+ 481 003e EBE7     		b	.L53
+ 482              	.L55:
+ 483 0040 4023     		movs	r3, #64
+ 484 0042 0193     		str	r3, [sp, #4]
+ 485 0044 E8E7     		b	.L53
+ 486              	.L54:
+ 487 0046 029B     		ldr	r3, [sp, #8]
+ 488 0048 002B     		cmp	r3, #0
+ 489 004a 02DB     		blt	.L58
+ 490 004c 0823     		movs	r3, #8
+ 491 004e 0193     		str	r3, [sp, #4]
+ 492 0050 E2E7     		b	.L53
+ 493              	.L58:
+ARM GAS  C:\Users\FASCIN~1\AppData\Local\Temp\cc7Xxl9H.s 			page 9
+
+
+ 494 0052 8623     		movs	r3, #134
+ 495 0054 0193     		str	r3, [sp, #4]
+ 496 0056 DFE7     		b	.L53
+ 498              		.section	.text.osMutexCreate,"ax",%progbits
+ 499              		.align	1
+ 500              		.global	osMutexCreate
+ 501              		.syntax unified
+ 502              		.thumb
+ 503              		.thumb_func
+ 504              		.fpu softvfp
+ 506              	osMutexCreate:
+ 507              		@ args = 0, pretend = 0, frame = 0
+ 508              		@ frame_needed = 0, uses_anonymous_args = 0
+ 509 0000 08B5     		push	{r3, lr}
+ 510 0002 4168     		ldr	r1, [r0, #4]
+ 511 0004 19B1     		cbz	r1, .L60
+ 512 0006 0120     		movs	r0, #1
+ 513 0008 FFF7FEFF 		bl	xQueueCreateMutexStatic
+ 514              	.L59:
+ 515 000c 08BD     		pop	{r3, pc}
+ 516              	.L60:
+ 517 000e 0120     		movs	r0, #1
+ 518 0010 FFF7FEFF 		bl	xQueueCreateMutex
+ 519 0014 FAE7     		b	.L59
+ 521              		.section	.text.osMutexWait,"ax",%progbits
+ 522              		.align	1
+ 523              		.global	osMutexWait
+ 524              		.syntax unified
+ 525              		.thumb
+ 526              		.thumb_func
+ 527              		.fpu softvfp
+ 529              	osMutexWait:
+ 530              		@ args = 0, pretend = 0, frame = 8
+ 531              		@ frame_needed = 0, uses_anonymous_args = 0
+ 532 0000 30B5     		push	{r4, r5, lr}
+ 533 0002 83B0     		sub	sp, sp, #12
+ 534 0004 0023     		movs	r3, #0
+ 535 0006 0193     		str	r3, [sp, #4]
+ 536 0008 10B3     		cbz	r0, .L66
+ 537 000a 0C46     		mov	r4, r1
+ 538 000c 0546     		mov	r5, r0
+ 539 000e FFF7FEFF 		bl	inHandlerMode
+ 540 0012 A0B1     		cbz	r0, .L65
+ 541 0014 01AA     		add	r2, sp, #4
+ 542 0016 0021     		movs	r1, #0
+ 543 0018 2846     		mov	r0, r5
+ 544 001a FFF7FEFF 		bl	xQueueReceiveFromISR
+ 545 001e 0128     		cmp	r0, #1
+ 546 0020 18D1     		bne	.L67
+ 547 0022 019B     		ldr	r3, [sp, #4]
+ 548 0024 C3B1     		cbz	r3, .L68
+ 549 0026 4FF0E023 		mov	r3, #-536813568
+ 550 002a 4FF08052 		mov	r2, #268435456
+ 551 002e C3F8042D 		str	r2, [r3, #3332]
+ 552              		.syntax unified
+ 553              	@ 651 "Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS/cmsis_os.c" 1
+ 554 0032 BFF34F8F 		dsb
+ARM GAS  C:\Users\FASCIN~1\AppData\Local\Temp\cc7Xxl9H.s 			page 10
+
+
+ 555              	@ 0 "" 2
+ 556              	@ 651 "Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS/cmsis_os.c" 1
+ 557 0036 BFF36F8F 		isb
+ 558              	@ 0 "" 2
+ 559              		.thumb
+ 560              		.syntax unified
+ 561 003a 0020     		movs	r0, #0
+ 562 003c 06E0     		b	.L63
+ 563              	.L65:
+ 564 003e 2146     		mov	r1, r4
+ 565 0040 2846     		mov	r0, r5
+ 566 0042 FFF7FEFF 		bl	xQueueSemaphoreTake
+ 567 0046 0128     		cmp	r0, #1
+ 568 0048 08D1     		bne	.L69
+ 569 004a 0020     		movs	r0, #0
+ 570              	.L63:
+ 571 004c 03B0     		add	sp, sp, #12
+ 572              		@ sp needed
+ 573 004e 30BD     		pop	{r4, r5, pc}
+ 574              	.L66:
+ 575 0050 8020     		movs	r0, #128
+ 576 0052 FBE7     		b	.L63
+ 577              	.L67:
+ 578 0054 FF20     		movs	r0, #255
+ 579 0056 F9E7     		b	.L63
+ 580              	.L68:
+ 581 0058 0020     		movs	r0, #0
+ 582 005a F7E7     		b	.L63
+ 583              	.L69:
+ 584 005c FF20     		movs	r0, #255
+ 585 005e F5E7     		b	.L63
+ 587              		.section	.text.osMutexRelease,"ax",%progbits
+ 588              		.align	1
+ 589              		.global	osMutexRelease
+ 590              		.syntax unified
+ 591              		.thumb
+ 592              		.thumb_func
+ 593              		.fpu softvfp
+ 595              	osMutexRelease:
+ 596              		@ args = 0, pretend = 0, frame = 8
+ 597              		@ frame_needed = 0, uses_anonymous_args = 0
+ 598 0000 10B5     		push	{r4, lr}
+ 599 0002 82B0     		sub	sp, sp, #8
+ 600 0004 0446     		mov	r4, r0
+ 601 0006 0023     		movs	r3, #0
+ 602 0008 0193     		str	r3, [sp, #4]
+ 603 000a FFF7FEFF 		bl	inHandlerMode
+ 604 000e 98B1     		cbz	r0, .L72
+ 605 0010 01A9     		add	r1, sp, #4
+ 606 0012 2046     		mov	r0, r4
+ 607 0014 FFF7FEFF 		bl	xQueueGiveFromISR
+ 608 0018 0128     		cmp	r0, #1
+ 609 001a 1AD1     		bne	.L74
+ 610 001c 019B     		ldr	r3, [sp, #4]
+ 611 001e D3B1     		cbz	r3, .L75
+ 612 0020 4FF0E023 		mov	r3, #-536813568
+ 613 0024 4FF08052 		mov	r2, #268435456
+ARM GAS  C:\Users\FASCIN~1\AppData\Local\Temp\cc7Xxl9H.s 			page 11
+
+
+ 614 0028 C3F8042D 		str	r2, [r3, #3332]
+ 615              		.syntax unified
+ 616              	@ 675 "Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS/cmsis_os.c" 1
+ 617 002c BFF34F8F 		dsb
+ 618              	@ 0 "" 2
+ 619              	@ 675 "Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS/cmsis_os.c" 1
+ 620 0030 BFF36F8F 		isb
+ 621              	@ 0 "" 2
+ 622              		.thumb
+ 623              		.syntax unified
+ 624 0034 0020     		movs	r0, #0
+ 625 0036 08E0     		b	.L71
+ 626              	.L72:
+ 627 0038 0023     		movs	r3, #0
+ 628 003a 1A46     		mov	r2, r3
+ 629 003c 1946     		mov	r1, r3
+ 630 003e 2046     		mov	r0, r4
+ 631 0040 FFF7FEFF 		bl	xQueueGenericSend
+ 632 0044 0128     		cmp	r0, #1
+ 633 0046 02D0     		beq	.L78
+ 634 0048 FF20     		movs	r0, #255
+ 635              	.L71:
+ 636 004a 02B0     		add	sp, sp, #8
+ 637              		@ sp needed
+ 638 004c 10BD     		pop	{r4, pc}
+ 639              	.L78:
+ 640 004e 0020     		movs	r0, #0
+ 641 0050 FBE7     		b	.L71
+ 642              	.L74:
+ 643 0052 FF20     		movs	r0, #255
+ 644 0054 F9E7     		b	.L71
+ 645              	.L75:
+ 646 0056 0020     		movs	r0, #0
+ 647 0058 F7E7     		b	.L71
+ 649              		.section	.text.osMutexDelete,"ax",%progbits
+ 650              		.align	1
+ 651              		.global	osMutexDelete
+ 652              		.syntax unified
+ 653              		.thumb
+ 654              		.thumb_func
+ 655              		.fpu softvfp
+ 657              	osMutexDelete:
+ 658              		@ args = 0, pretend = 0, frame = 0
+ 659              		@ frame_needed = 0, uses_anonymous_args = 0
+ 660 0000 10B5     		push	{r4, lr}
+ 661 0002 0446     		mov	r4, r0
+ 662 0004 FFF7FEFF 		bl	inHandlerMode
+ 663 0008 20B9     		cbnz	r0, .L81
+ 664 000a 2046     		mov	r0, r4
+ 665 000c FFF7FEFF 		bl	vQueueDelete
+ 666 0010 0020     		movs	r0, #0
+ 667              	.L79:
+ 668 0012 10BD     		pop	{r4, pc}
+ 669              	.L81:
+ 670 0014 8220     		movs	r0, #130
+ 671 0016 FCE7     		b	.L79
+ 673              		.section	.text.osSemaphoreCreate,"ax",%progbits
+ARM GAS  C:\Users\FASCIN~1\AppData\Local\Temp\cc7Xxl9H.s 			page 12
+
+
+ 674              		.align	1
+ 675              		.global	osSemaphoreCreate
+ 676              		.syntax unified
+ 677              		.thumb
+ 678              		.thumb_func
+ 679              		.fpu softvfp
+ 681              	osSemaphoreCreate:
+ 682              		@ args = 0, pretend = 0, frame = 0
+ 683              		@ frame_needed = 0, uses_anonymous_args = 0
+ 684 0000 10B5     		push	{r4, lr}
+ 685 0002 82B0     		sub	sp, sp, #8
+ 686 0004 4468     		ldr	r4, [r0, #4]
+ 687 0006 7CB1     		cbz	r4, .L84
+ 688 0008 0129     		cmp	r1, #1
+ 689 000a 03D0     		beq	.L89
+ 690 000c 0024     		movs	r4, #0
+ 691              	.L83:
+ 692 000e 2046     		mov	r0, r4
+ 693 0010 02B0     		add	sp, sp, #8
+ 694              		@ sp needed
+ 695 0012 10BD     		pop	{r4, pc}
+ 696              	.L89:
+ 697 0014 0323     		movs	r3, #3
+ 698 0016 0093     		str	r3, [sp]
+ 699 0018 2346     		mov	r3, r4
+ 700 001a 0022     		movs	r2, #0
+ 701 001c 1146     		mov	r1, r2
+ 702 001e 0120     		movs	r0, #1
+ 703 0020 FFF7FEFF 		bl	xQueueGenericCreateStatic
+ 704 0024 0446     		mov	r4, r0
+ 705 0026 F2E7     		b	.L83
+ 706              	.L84:
+ 707 0028 0129     		cmp	r1, #1
+ 708 002a F0D1     		bne	.L83
+ 709 002c 0322     		movs	r2, #3
+ 710 002e 0021     		movs	r1, #0
+ 711 0030 0120     		movs	r0, #1
+ 712 0032 FFF7FEFF 		bl	xQueueGenericCreate
+ 713 0036 0446     		mov	r4, r0
+ 714 0038 0028     		cmp	r0, #0
+ 715 003a E8D0     		beq	.L83
+ 716 003c 0023     		movs	r3, #0
+ 717 003e 1A46     		mov	r2, r3
+ 718 0040 1946     		mov	r1, r3
+ 719 0042 FFF7FEFF 		bl	xQueueGenericSend
+ 720 0046 E2E7     		b	.L83
+ 722              		.section	.text.osSemaphoreWait,"ax",%progbits
+ 723              		.align	1
+ 724              		.global	osSemaphoreWait
+ 725              		.syntax unified
+ 726              		.thumb
+ 727              		.thumb_func
+ 728              		.fpu softvfp
+ 730              	osSemaphoreWait:
+ 731              		@ args = 0, pretend = 0, frame = 8
+ 732              		@ frame_needed = 0, uses_anonymous_args = 0
+ 733 0000 70B5     		push	{r4, r5, r6, lr}
+ARM GAS  C:\Users\FASCIN~1\AppData\Local\Temp\cc7Xxl9H.s 			page 13
+
+
+ 734 0002 82B0     		sub	sp, sp, #8
+ 735 0004 0023     		movs	r3, #0
+ 736 0006 0193     		str	r3, [sp, #4]
+ 737 0008 18B3     		cbz	r0, .L93
+ 738 000a 0C46     		mov	r4, r1
+ 739 000c 0646     		mov	r6, r0
+ 740 000e FFF7FEFF 		bl	inHandlerMode
+ 741 0012 0546     		mov	r5, r0
+ 742 0014 A0B1     		cbz	r0, .L92
+ 743 0016 01AA     		add	r2, sp, #4
+ 744 0018 0021     		movs	r1, #0
+ 745 001a 3046     		mov	r0, r6
+ 746 001c FFF7FEFF 		bl	xQueueReceiveFromISR
+ 747 0020 0128     		cmp	r0, #1
+ 748 0022 18D1     		bne	.L94
+ 749 0024 019D     		ldr	r5, [sp, #4]
+ 750 0026 8DB1     		cbz	r5, .L90
+ 751 0028 4FF0E023 		mov	r3, #-536813568
+ 752 002c 4FF08052 		mov	r2, #268435456
+ 753 0030 C3F8042D 		str	r2, [r3, #3332]
+ 754              		.syntax unified
+ 755              	@ 804 "Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS/cmsis_os.c" 1
+ 756 0034 BFF34F8F 		dsb
+ 757              	@ 0 "" 2
+ 758              	@ 804 "Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS/cmsis_os.c" 1
+ 759 0038 BFF36F8F 		isb
+ 760              	@ 0 "" 2
+ 761              		.thumb
+ 762              		.syntax unified
+ 763 003c 0025     		movs	r5, #0
+ 764 003e 05E0     		b	.L90
+ 765              	.L92:
+ 766 0040 2146     		mov	r1, r4
+ 767 0042 3046     		mov	r0, r6
+ 768 0044 FFF7FEFF 		bl	xQueueSemaphoreTake
+ 769 0048 0128     		cmp	r0, #1
+ 770 004a 06D1     		bne	.L97
+ 771              	.L90:
+ 772 004c 2846     		mov	r0, r5
+ 773 004e 02B0     		add	sp, sp, #8
+ 774              		@ sp needed
+ 775 0050 70BD     		pop	{r4, r5, r6, pc}
+ 776              	.L93:
+ 777 0052 8025     		movs	r5, #128
+ 778 0054 FAE7     		b	.L90
+ 779              	.L94:
+ 780 0056 FF25     		movs	r5, #255
+ 781 0058 F8E7     		b	.L90
+ 782              	.L97:
+ 783 005a FF25     		movs	r5, #255
+ 784 005c F6E7     		b	.L90
+ 786              		.section	.text.osSemaphoreRelease,"ax",%progbits
+ 787              		.align	1
+ 788              		.global	osSemaphoreRelease
+ 789              		.syntax unified
+ 790              		.thumb
+ 791              		.thumb_func
+ARM GAS  C:\Users\FASCIN~1\AppData\Local\Temp\cc7Xxl9H.s 			page 14
+
+
+ 792              		.fpu softvfp
+ 794              	osSemaphoreRelease:
+ 795              		@ args = 0, pretend = 0, frame = 8
+ 796              		@ frame_needed = 0, uses_anonymous_args = 0
+ 797 0000 10B5     		push	{r4, lr}
+ 798 0002 82B0     		sub	sp, sp, #8
+ 799 0004 0446     		mov	r4, r0
+ 800 0006 0023     		movs	r3, #0
+ 801 0008 0193     		str	r3, [sp, #4]
+ 802 000a FFF7FEFF 		bl	inHandlerMode
+ 803 000e 98B1     		cbz	r0, .L99
+ 804 0010 01A9     		add	r1, sp, #4
+ 805 0012 2046     		mov	r0, r4
+ 806 0014 FFF7FEFF 		bl	xQueueGiveFromISR
+ 807 0018 0128     		cmp	r0, #1
+ 808 001a 1AD1     		bne	.L101
+ 809 001c 019B     		ldr	r3, [sp, #4]
+ 810 001e D3B1     		cbz	r3, .L102
+ 811 0020 4FF0E023 		mov	r3, #-536813568
+ 812 0024 4FF08052 		mov	r2, #268435456
+ 813 0028 C3F8042D 		str	r2, [r3, #3332]
+ 814              		.syntax unified
+ 815              	@ 829 "Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS/cmsis_os.c" 1
+ 816 002c BFF34F8F 		dsb
+ 817              	@ 0 "" 2
+ 818              	@ 829 "Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS/cmsis_os.c" 1
+ 819 0030 BFF36F8F 		isb
+ 820              	@ 0 "" 2
+ 821              		.thumb
+ 822              		.syntax unified
+ 823 0034 0020     		movs	r0, #0
+ 824 0036 08E0     		b	.L98
+ 825              	.L99:
+ 826 0038 0023     		movs	r3, #0
+ 827 003a 1A46     		mov	r2, r3
+ 828 003c 1946     		mov	r1, r3
+ 829 003e 2046     		mov	r0, r4
+ 830 0040 FFF7FEFF 		bl	xQueueGenericSend
+ 831 0044 0128     		cmp	r0, #1
+ 832 0046 02D0     		beq	.L105
+ 833 0048 FF20     		movs	r0, #255
+ 834              	.L98:
+ 835 004a 02B0     		add	sp, sp, #8
+ 836              		@ sp needed
+ 837 004c 10BD     		pop	{r4, pc}
+ 838              	.L105:
+ 839 004e 0020     		movs	r0, #0
+ 840 0050 FBE7     		b	.L98
+ 841              	.L101:
+ 842 0052 FF20     		movs	r0, #255
+ 843 0054 F9E7     		b	.L98
+ 844              	.L102:
+ 845 0056 0020     		movs	r0, #0
+ 846 0058 F7E7     		b	.L98
+ 848              		.section	.text.osSemaphoreDelete,"ax",%progbits
+ 849              		.align	1
+ 850              		.global	osSemaphoreDelete
+ARM GAS  C:\Users\FASCIN~1\AppData\Local\Temp\cc7Xxl9H.s 			page 15
+
+
+ 851              		.syntax unified
+ 852              		.thumb
+ 853              		.thumb_func
+ 854              		.fpu softvfp
+ 856              	osSemaphoreDelete:
+ 857              		@ args = 0, pretend = 0, frame = 0
+ 858              		@ frame_needed = 0, uses_anonymous_args = 0
+ 859 0000 10B5     		push	{r4, lr}
+ 860 0002 0446     		mov	r4, r0
+ 861 0004 FFF7FEFF 		bl	inHandlerMode
+ 862 0008 20B9     		cbnz	r0, .L108
+ 863 000a 2046     		mov	r0, r4
+ 864 000c FFF7FEFF 		bl	vQueueDelete
+ 865 0010 0020     		movs	r0, #0
+ 866              	.L106:
+ 867 0012 10BD     		pop	{r4, pc}
+ 868              	.L108:
+ 869 0014 8220     		movs	r0, #130
+ 870 0016 FCE7     		b	.L106
+ 872              		.section	.text.osPoolCreate,"ax",%progbits
+ 873              		.align	1
+ 874              		.global	osPoolCreate
+ 875              		.syntax unified
+ 876              		.thumb
+ 877              		.thumb_func
+ 878              		.fpu softvfp
+ 880              	osPoolCreate:
+ 881              		@ args = 0, pretend = 0, frame = 0
+ 882              		@ frame_needed = 0, uses_anonymous_args = 0
+ 883 0000 F8B5     		push	{r3, r4, r5, r6, r7, lr}
+ 884 0002 0446     		mov	r4, r0
+ 885 0004 4368     		ldr	r3, [r0, #4]
+ 886 0006 0333     		adds	r3, r3, #3
+ 887 0008 23F00306 		bic	r6, r3, #3
+ 888 000c 1420     		movs	r0, #20
+ 889 000e FFF7FEFF 		bl	pvPortMalloc
+ 890 0012 0546     		mov	r5, r0
+ 891 0014 D8B1     		cbz	r0, .L110
+ 892 0016 2368     		ldr	r3, [r4]
+ 893 0018 8360     		str	r3, [r0, #8]
+ 894 001a C660     		str	r6, [r0, #12]
+ 895 001c 0023     		movs	r3, #0
+ 896 001e 0361     		str	r3, [r0, #16]
+ 897 0020 2068     		ldr	r0, [r4]
+ 898 0022 FFF7FEFF 		bl	pvPortMalloc
+ 899 0026 0746     		mov	r7, r0
+ 900 0028 6860     		str	r0, [r5, #4]
+ 901 002a D0B1     		cbz	r0, .L112
+ 902 002c 2068     		ldr	r0, [r4]
+ 903 002e 06FB00F0 		mul	r0, r6, r0
+ 904 0032 FFF7FEFF 		bl	pvPortMalloc
+ 905 0036 0646     		mov	r6, r0
+ 906 0038 2860     		str	r0, [r5]
+ 907 003a 50B1     		cbz	r0, .L119
+ 908 003c 0023     		movs	r3, #0
+ 909 003e 03E0     		b	.L113
+ 910              	.L115:
+ARM GAS  C:\Users\FASCIN~1\AppData\Local\Temp\cc7Xxl9H.s 			page 16
+
+
+ 911 0040 6A68     		ldr	r2, [r5, #4]
+ 912 0042 0021     		movs	r1, #0
+ 913 0044 D154     		strb	r1, [r2, r3]
+ 914 0046 0133     		adds	r3, r3, #1
+ 915              	.L113:
+ 916 0048 2268     		ldr	r2, [r4]
+ 917 004a 9A42     		cmp	r2, r3
+ 918 004c F8D8     		bhi	.L115
+ 919              	.L110:
+ 920 004e 2846     		mov	r0, r5
+ 921 0050 F8BD     		pop	{r3, r4, r5, r6, r7, pc}
+ 922              	.L119:
+ 923 0052 6868     		ldr	r0, [r5, #4]
+ 924 0054 FFF7FEFF 		bl	vPortFree
+ 925 0058 2846     		mov	r0, r5
+ 926 005a FFF7FEFF 		bl	vPortFree
+ 927 005e 3546     		mov	r5, r6
+ 928 0060 F5E7     		b	.L110
+ 929              	.L112:
+ 930 0062 2846     		mov	r0, r5
+ 931 0064 FFF7FEFF 		bl	vPortFree
+ 932 0068 3D46     		mov	r5, r7
+ 933 006a F0E7     		b	.L110
+ 935              		.section	.text.osPoolAlloc,"ax",%progbits
+ 936              		.align	1
+ 937              		.global	osPoolAlloc
+ 938              		.syntax unified
+ 939              		.thumb
+ 940              		.thumb_func
+ 941              		.fpu softvfp
+ 943              	osPoolAlloc:
+ 944              		@ args = 0, pretend = 0, frame = 0
+ 945              		@ frame_needed = 0, uses_anonymous_args = 0
+ 946 0000 70B5     		push	{r4, r5, r6, lr}
+ 947 0002 0446     		mov	r4, r0
+ 948 0004 FFF7FEFF 		bl	inHandlerMode
+ 949 0008 58B1     		cbz	r0, .L121
+ 950              		.syntax unified
+ 951              	@ 213 "Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM3/portmacro.h" 1
+ 952 000a EFF31185 			mrs r5, basepri											
+ 953 000e 4FF05003 		mov r3, #80												
+ 954 0012 83F31188 		msr basepri, r3											
+ 955 0016 BFF36F8F 		isb														
+ 956 001a BFF34F8F 		dsb														
+ 957              	
+ 958              	@ 0 "" 2
+ 959              		.thumb
+ 960              		.syntax unified
+ 961              	.L122:
+ 962 001e 0021     		movs	r1, #0
+ 963 0020 04E0     		b	.L123
+ 964              	.L121:
+ 965 0022 0546     		mov	r5, r0
+ 966 0024 FFF7FEFF 		bl	vPortEnterCritical
+ 967 0028 F9E7     		b	.L122
+ 968              	.L124:
+ 969 002a 0131     		adds	r1, r1, #1
+ARM GAS  C:\Users\FASCIN~1\AppData\Local\Temp\cc7Xxl9H.s 			page 17
+
+
+ 970              	.L123:
+ 971 002c A268     		ldr	r2, [r4, #8]
+ 972 002e 8A42     		cmp	r2, r1
+ 973 0030 12D9     		bls	.L130
+ 974 0032 2369     		ldr	r3, [r4, #16]
+ 975 0034 0B44     		add	r3, r3, r1
+ 976 0036 B3FBF2F0 		udiv	r0, r3, r2
+ 977 003a 02FB1033 		mls	r3, r2, r0, r3
+ 978 003e 6268     		ldr	r2, [r4, #4]
+ 979 0040 D018     		adds	r0, r2, r3
+ 980 0042 D25C     		ldrb	r2, [r2, r3]	@ zero_extendqisi2
+ 981 0044 002A     		cmp	r2, #0
+ 982 0046 F0D1     		bne	.L124
+ 983 0048 0122     		movs	r2, #1
+ 984 004a 0270     		strb	r2, [r0]
+ 985 004c 2668     		ldr	r6, [r4]
+ 986 004e E268     		ldr	r2, [r4, #12]
+ 987 0050 03FB0266 		mla	r6, r3, r2, r6
+ 988 0054 2361     		str	r3, [r4, #16]
+ 989 0056 00E0     		b	.L125
+ 990              	.L130:
+ 991 0058 0026     		movs	r6, #0
+ 992              	.L125:
+ 993 005a FFF7FEFF 		bl	inHandlerMode
+ 994 005e 18B1     		cbz	r0, .L127
+ 995              		.syntax unified
+ 996              	@ 231 "Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM3/portmacro.h" 1
+ 997 0060 85F31188 			msr basepri, r5	
+ 998              	@ 0 "" 2
+ 999              		.thumb
+ 1000              		.syntax unified
+ 1001              	.L120:
+ 1002 0064 3046     		mov	r0, r6
+ 1003 0066 70BD     		pop	{r4, r5, r6, pc}
+ 1004              	.L127:
+ 1005 0068 FFF7FEFF 		bl	vPortExitCritical
+ 1006 006c FAE7     		b	.L120
+ 1008              		.section	.text.osPoolCAlloc,"ax",%progbits
+ 1009              		.align	1
+ 1010              		.global	osPoolCAlloc
+ 1011              		.syntax unified
+ 1012              		.thumb
+ 1013              		.thumb_func
+ 1014              		.fpu softvfp
+ 1016              	osPoolCAlloc:
+ 1017              		@ args = 0, pretend = 0, frame = 0
+ 1018              		@ frame_needed = 0, uses_anonymous_args = 0
+ 1019 0000 08B5     		push	{r3, lr}
+ 1020 0002 FFF7FEFF 		bl	osPoolAlloc
+ 1021 0006 08B1     		cbz	r0, .L131
+ 1022 0008 0023     		movs	r3, #0
+ 1023 000a 0360     		str	r3, [r0]	@ unaligned
+ 1024              	.L131:
+ 1025 000c 08BD     		pop	{r3, pc}
+ 1027              		.section	.text.osPoolFree,"ax",%progbits
+ 1028              		.align	1
+ 1029              		.global	osPoolFree
+ARM GAS  C:\Users\FASCIN~1\AppData\Local\Temp\cc7Xxl9H.s 			page 18
+
+
+ 1030              		.syntax unified
+ 1031              		.thumb
+ 1032              		.thumb_func
+ 1033              		.fpu softvfp
+ 1035              	osPoolFree:
+ 1036              		@ args = 0, pretend = 0, frame = 0
+ 1037              		@ frame_needed = 0, uses_anonymous_args = 0
+ 1038              		@ link register save eliminated.
+ 1039 0000 0346     		mov	r3, r0
+ 1040 0002 98B1     		cbz	r0, .L136
+ 1041 0004 A1B1     		cbz	r1, .L137
+ 1042 0006 0268     		ldr	r2, [r0]
+ 1043 0008 8A42     		cmp	r2, r1
+ 1044 000a 13D8     		bhi	.L138
+ 1045 000c 891A     		subs	r1, r1, r2
+ 1046 000e C268     		ldr	r2, [r0, #12]
+ 1047 0010 B1FBF2F0 		udiv	r0, r1, r2
+ 1048 0014 02FB1010 		mls	r0, r2, r0, r1
+ 1049 0018 70B9     		cbnz	r0, .L139
+ 1050 001a B1FBF2F1 		udiv	r1, r1, r2
+ 1051 001e 9A68     		ldr	r2, [r3, #8]
+ 1052 0020 8A42     		cmp	r2, r1
+ 1053 0022 0BD9     		bls	.L140
+ 1054 0024 5B68     		ldr	r3, [r3, #4]
+ 1055 0026 0022     		movs	r2, #0
+ 1056 0028 5A54     		strb	r2, [r3, r1]
+ 1057 002a 7047     		bx	lr
+ 1058              	.L136:
+ 1059 002c 8020     		movs	r0, #128
+ 1060 002e 7047     		bx	lr
+ 1061              	.L137:
+ 1062 0030 8020     		movs	r0, #128
+ 1063 0032 7047     		bx	lr
+ 1064              	.L138:
+ 1065 0034 8020     		movs	r0, #128
+ 1066 0036 7047     		bx	lr
+ 1067              	.L139:
+ 1068 0038 8020     		movs	r0, #128
+ 1069 003a 7047     		bx	lr
+ 1070              	.L140:
+ 1071 003c 8020     		movs	r0, #128
+ 1072 003e 7047     		bx	lr
+ 1074              		.section	.text.osMessageCreate,"ax",%progbits
+ 1075              		.align	1
+ 1076              		.global	osMessageCreate
+ 1077              		.syntax unified
+ 1078              		.thumb
+ 1079              		.thumb_func
+ 1080              		.fpu softvfp
+ 1082              	osMessageCreate:
+ 1083              		@ args = 0, pretend = 0, frame = 0
+ 1084              		@ frame_needed = 0, uses_anonymous_args = 0
+ 1085 0000 00B5     		push	{lr}
+ 1086 0002 83B0     		sub	sp, sp, #12
+ 1087 0004 8268     		ldr	r2, [r0, #8]
+ 1088 0006 42B1     		cbz	r2, .L142
+ 1089 0008 C368     		ldr	r3, [r0, #12]
+ARM GAS  C:\Users\FASCIN~1\AppData\Local\Temp\cc7Xxl9H.s 			page 19
+
+
+ 1090 000a 33B1     		cbz	r3, .L142
+ 1091 000c 0021     		movs	r1, #0
+ 1092 000e 0091     		str	r1, [sp]
+ 1093 0010 4168     		ldr	r1, [r0, #4]
+ 1094 0012 0068     		ldr	r0, [r0]
+ 1095 0014 FFF7FEFF 		bl	xQueueGenericCreateStatic
+ 1096 0018 04E0     		b	.L141
+ 1097              	.L142:
+ 1098 001a 0022     		movs	r2, #0
+ 1099 001c 4168     		ldr	r1, [r0, #4]
+ 1100 001e 0068     		ldr	r0, [r0]
+ 1101 0020 FFF7FEFF 		bl	xQueueGenericCreate
+ 1102              	.L141:
+ 1103 0024 03B0     		add	sp, sp, #12
+ 1104              		@ sp needed
+ 1105 0026 5DF804FB 		ldr	pc, [sp], #4
+ 1107              		.section	.text.osMessagePut,"ax",%progbits
+ 1108              		.align	1
+ 1109              		.global	osMessagePut
+ 1110              		.syntax unified
+ 1111              		.thumb
+ 1112              		.thumb_func
+ 1113              		.fpu softvfp
+ 1115              	osMessagePut:
+ 1116              		@ args = 0, pretend = 0, frame = 16
+ 1117              		@ frame_needed = 0, uses_anonymous_args = 0
+ 1118 0000 30B5     		push	{r4, r5, lr}
+ 1119 0002 85B0     		sub	sp, sp, #20
+ 1120 0004 0446     		mov	r4, r0
+ 1121 0006 0191     		str	r1, [sp, #4]
+ 1122 0008 0023     		movs	r3, #0
+ 1123 000a 0393     		str	r3, [sp, #12]
+ 1124 000c 1546     		mov	r5, r2
+ 1125 000e 02B9     		cbnz	r2, .L146
+ 1126 0010 0125     		movs	r5, #1
+ 1127              	.L146:
+ 1128 0012 FFF7FEFF 		bl	inHandlerMode
+ 1129 0016 A8B1     		cbz	r0, .L147
+ 1130 0018 0023     		movs	r3, #0
+ 1131 001a 03AA     		add	r2, sp, #12
+ 1132 001c 01A9     		add	r1, sp, #4
+ 1133 001e 2046     		mov	r0, r4
+ 1134 0020 FFF7FEFF 		bl	xQueueGenericSendFromISR
+ 1135 0024 0128     		cmp	r0, #1
+ 1136 0026 18D1     		bne	.L150
+ 1137 0028 039B     		ldr	r3, [sp, #12]
+ 1138 002a C3B1     		cbz	r3, .L151
+ 1139 002c 4FF0E023 		mov	r3, #-536813568
+ 1140 0030 4FF08052 		mov	r2, #268435456
+ 1141 0034 C3F8042D 		str	r2, [r3, #3332]
+ 1142              		.syntax unified
+ 1143              	@ 1081 "Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS/cmsis_os.c" 1
+ 1144 0038 BFF34F8F 		dsb
+ 1145              	@ 0 "" 2
+ 1146              	@ 1081 "Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS/cmsis_os.c" 1
+ 1147 003c BFF36F8F 		isb
+ 1148              	@ 0 "" 2
+ARM GAS  C:\Users\FASCIN~1\AppData\Local\Temp\cc7Xxl9H.s 			page 20
+
+
+ 1149              		.thumb
+ 1150              		.syntax unified
+ 1151 0040 0020     		movs	r0, #0
+ 1152 0042 08E0     		b	.L145
+ 1153              	.L147:
+ 1154 0044 0023     		movs	r3, #0
+ 1155 0046 2A46     		mov	r2, r5
+ 1156 0048 01A9     		add	r1, sp, #4
+ 1157 004a 2046     		mov	r0, r4
+ 1158 004c FFF7FEFF 		bl	xQueueGenericSend
+ 1159 0050 0128     		cmp	r0, #1
+ 1160 0052 06D1     		bne	.L152
+ 1161 0054 0020     		movs	r0, #0
+ 1162              	.L145:
+ 1163 0056 05B0     		add	sp, sp, #20
+ 1164              		@ sp needed
+ 1165 0058 30BD     		pop	{r4, r5, pc}
+ 1166              	.L150:
+ 1167 005a FF20     		movs	r0, #255
+ 1168 005c FBE7     		b	.L145
+ 1169              	.L151:
+ 1170 005e 0020     		movs	r0, #0
+ 1171 0060 F9E7     		b	.L145
+ 1172              	.L152:
+ 1173 0062 FF20     		movs	r0, #255
+ 1174 0064 F7E7     		b	.L145
+ 1176              		.section	.text.osMessageGet,"ax",%progbits
+ 1177              		.align	1
+ 1178              		.global	osMessageGet
+ 1179              		.syntax unified
+ 1180              		.thumb
+ 1181              		.thumb_func
+ 1182              		.fpu softvfp
+ 1184              	osMessageGet:
+ 1185              		@ args = 0, pretend = 0, frame = 16
+ 1186              		@ frame_needed = 0, uses_anonymous_args = 0
+ 1187 0000 70B5     		push	{r4, r5, r6, lr}
+ 1188 0002 84B0     		sub	sp, sp, #16
+ 1189 0004 0446     		mov	r4, r0
+ 1190 0006 0291     		str	r1, [sp, #8]
+ 1191 0008 0023     		movs	r3, #0
+ 1192 000a 0193     		str	r3, [sp, #4]
+ 1193 000c E1B1     		cbz	r1, .L165
+ 1194 000e 0D46     		mov	r5, r1
+ 1195 0010 1646     		mov	r6, r2
+ 1196 0012 0023     		movs	r3, #0
+ 1197 0014 0393     		str	r3, [sp, #12]
+ 1198 0016 FFF7FEFF 		bl	inHandlerMode
+ 1199 001a 00B3     		cbz	r0, .L157
+ 1200 001c 03AA     		add	r2, sp, #12
+ 1201 001e 01A9     		add	r1, sp, #4
+ 1202 0020 2846     		mov	r0, r5
+ 1203 0022 FFF7FEFF 		bl	xQueueReceiveFromISR
+ 1204 0026 0128     		cmp	r0, #1
+ 1205 0028 16D0     		beq	.L166
+ 1206 002a 0023     		movs	r3, #0
+ 1207 002c 0093     		str	r3, [sp]
+ARM GAS  C:\Users\FASCIN~1\AppData\Local\Temp\cc7Xxl9H.s 			page 21
+
+
+ 1208              	.L159:
+ 1209 002e 039B     		ldr	r3, [sp, #12]
+ 1210 0030 FBB1     		cbz	r3, .L160
+ 1211 0032 4FF0E023 		mov	r3, #-536813568
+ 1212 0036 4FF08052 		mov	r2, #268435456
+ 1213 003a C3F8042D 		str	r2, [r3, #3332]
+ 1214              		.syntax unified
+ 1215              	@ 1134 "Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS/cmsis_os.c" 1
+ 1216 003e BFF34F8F 		dsb
+ 1217              	@ 0 "" 2
+ 1218              	@ 1134 "Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS/cmsis_os.c" 1
+ 1219 0042 BFF36F8F 		isb
+ 1220              	@ 0 "" 2
+ 1221              		.thumb
+ 1222              		.syntax unified
+ 1223 0046 14E0     		b	.L160
+ 1224              	.L165:
+ 1225 0048 8023     		movs	r3, #128
+ 1226 004a 0093     		str	r3, [sp]
+ 1227 004c 6B46     		mov	r3, sp
+ 1228 004e 93E80700 		ldm	r3, {r0, r1, r2}
+ 1229 0052 84E80700 		stm	r4, {r0, r1, r2}
+ 1230 0056 11E0     		b	.L154
+ 1231              	.L166:
+ 1232 0058 1023     		movs	r3, #16
+ 1233 005a 0093     		str	r3, [sp]
+ 1234 005c E7E7     		b	.L159
+ 1235              	.L157:
+ 1236 005e 3246     		mov	r2, r6
+ 1237 0060 01A9     		add	r1, sp, #4
+ 1238 0062 2846     		mov	r0, r5
+ 1239 0064 FFF7FEFF 		bl	xQueueReceive
+ 1240 0068 0128     		cmp	r0, #1
+ 1241 006a 0AD0     		beq	.L167
+ 1242 006c 06B1     		cbz	r6, .L162
+ 1243 006e 4026     		movs	r6, #64
+ 1244              	.L162:
+ 1245 0070 0096     		str	r6, [sp]
+ 1246              	.L160:
+ 1247 0072 6B46     		mov	r3, sp
+ 1248 0074 93E80700 		ldm	r3, {r0, r1, r2}
+ 1249 0078 84E80700 		stm	r4, {r0, r1, r2}
+ 1250              	.L154:
+ 1251 007c 2046     		mov	r0, r4
+ 1252 007e 04B0     		add	sp, sp, #16
+ 1253              		@ sp needed
+ 1254 0080 70BD     		pop	{r4, r5, r6, pc}
+ 1255              	.L167:
+ 1256 0082 1023     		movs	r3, #16
+ 1257 0084 0093     		str	r3, [sp]
+ 1258 0086 F4E7     		b	.L160
+ 1260              		.section	.text.osMailCreate,"ax",%progbits
+ 1261              		.align	1
+ 1262              		.global	osMailCreate
+ 1263              		.syntax unified
+ 1264              		.thumb
+ 1265              		.thumb_func
+ARM GAS  C:\Users\FASCIN~1\AppData\Local\Temp\cc7Xxl9H.s 			page 22
+
+
+ 1266              		.fpu softvfp
+ 1268              	osMailCreate:
+ 1269              		@ args = 0, pretend = 0, frame = 16
+ 1270              		@ frame_needed = 0, uses_anonymous_args = 0
+ 1271 0000 70B5     		push	{r4, r5, r6, lr}
+ 1272 0002 84B0     		sub	sp, sp, #16
+ 1273 0004 0446     		mov	r4, r0
+ 1274 0006 0368     		ldr	r3, [r0]
+ 1275 0008 0193     		str	r3, [sp, #4]
+ 1276 000a 4368     		ldr	r3, [r0, #4]
+ 1277 000c 0293     		str	r3, [sp, #8]
+ 1278 000e 0023     		movs	r3, #0
+ 1279 0010 0393     		str	r3, [sp, #12]
+ 1280 0012 8568     		ldr	r5, [r0, #8]
+ 1281 0014 0C20     		movs	r0, #12
+ 1282 0016 FFF7FEFF 		bl	pvPortMalloc
+ 1283 001a 2860     		str	r0, [r5]
+ 1284 001c A368     		ldr	r3, [r4, #8]
+ 1285 001e 1D68     		ldr	r5, [r3]
+ 1286 0020 A5B1     		cbz	r5, .L168
+ 1287 0022 2C60     		str	r4, [r5]
+ 1288 0024 A368     		ldr	r3, [r4, #8]
+ 1289 0026 1D68     		ldr	r5, [r3]
+ 1290 0028 0022     		movs	r2, #0
+ 1291 002a 0421     		movs	r1, #4
+ 1292 002c 2068     		ldr	r0, [r4]
+ 1293 002e FFF7FEFF 		bl	xQueueGenericCreate
+ 1294 0032 6860     		str	r0, [r5, #4]
+ 1295 0034 A368     		ldr	r3, [r4, #8]
+ 1296 0036 1E68     		ldr	r6, [r3]
+ 1297 0038 7568     		ldr	r5, [r6, #4]
+ 1298 003a 55B1     		cbz	r5, .L172
+ 1299 003c 01A8     		add	r0, sp, #4
+ 1300 003e FFF7FEFF 		bl	osPoolCreate
+ 1301 0042 B060     		str	r0, [r6, #8]
+ 1302 0044 A368     		ldr	r3, [r4, #8]
+ 1303 0046 1D68     		ldr	r5, [r3]
+ 1304 0048 AC68     		ldr	r4, [r5, #8]
+ 1305 004a 34B1     		cbz	r4, .L173
+ 1306              	.L168:
+ 1307 004c 2846     		mov	r0, r5
+ 1308 004e 04B0     		add	sp, sp, #16
+ 1309              		@ sp needed
+ 1310 0050 70BD     		pop	{r4, r5, r6, pc}
+ 1311              	.L172:
+ 1312 0052 3046     		mov	r0, r6
+ 1313 0054 FFF7FEFF 		bl	vPortFree
+ 1314 0058 F8E7     		b	.L168
+ 1315              	.L173:
+ 1316 005a 2846     		mov	r0, r5
+ 1317 005c FFF7FEFF 		bl	vPortFree
+ 1318 0060 2546     		mov	r5, r4
+ 1319 0062 F3E7     		b	.L168
+ 1321              		.section	.text.osMailAlloc,"ax",%progbits
+ 1322              		.align	1
+ 1323              		.global	osMailAlloc
+ 1324              		.syntax unified
+ARM GAS  C:\Users\FASCIN~1\AppData\Local\Temp\cc7Xxl9H.s 			page 23
+
+
+ 1325              		.thumb
+ 1326              		.thumb_func
+ 1327              		.fpu softvfp
+ 1329              	osMailAlloc:
+ 1330              		@ args = 0, pretend = 0, frame = 0
+ 1331              		@ frame_needed = 0, uses_anonymous_args = 0
+ 1332 0000 08B5     		push	{r3, lr}
+ 1333 0002 10B1     		cbz	r0, .L174
+ 1334 0004 8068     		ldr	r0, [r0, #8]
+ 1335 0006 FFF7FEFF 		bl	osPoolAlloc
+ 1336              	.L174:
+ 1337 000a 08BD     		pop	{r3, pc}
+ 1339              		.section	.text.osMailCAlloc,"ax",%progbits
+ 1340              		.align	1
+ 1341              		.global	osMailCAlloc
+ 1342              		.syntax unified
+ 1343              		.thumb
+ 1344              		.thumb_func
+ 1345              		.fpu softvfp
+ 1347              	osMailCAlloc:
+ 1348              		@ args = 0, pretend = 0, frame = 0
+ 1349              		@ frame_needed = 0, uses_anonymous_args = 0
+ 1350 0000 10B5     		push	{r4, lr}
+ 1351 0002 0446     		mov	r4, r0
+ 1352 0004 FFF7FEFF 		bl	osMailAlloc
+ 1353 0008 0146     		mov	r1, r0
+ 1354 000a 40B1     		cbz	r0, .L178
+ 1355 000c 0023     		movs	r3, #0
+ 1356 000e 02E0     		b	.L179
+ 1357              	.L181:
+ 1358 0010 0022     		movs	r2, #0
+ 1359 0012 CA54     		strb	r2, [r1, r3]
+ 1360 0014 0133     		adds	r3, r3, #1
+ 1361              	.L179:
+ 1362 0016 2268     		ldr	r2, [r4]
+ 1363 0018 5268     		ldr	r2, [r2, #4]
+ 1364 001a 9A42     		cmp	r2, r3
+ 1365 001c F8D8     		bhi	.L181
+ 1366              	.L178:
+ 1367 001e 0846     		mov	r0, r1
+ 1368 0020 10BD     		pop	{r4, pc}
+ 1370              		.section	.text.osMailPut,"ax",%progbits
+ 1371              		.align	1
+ 1372              		.global	osMailPut
+ 1373              		.syntax unified
+ 1374              		.thumb
+ 1375              		.thumb_func
+ 1376              		.fpu softvfp
+ 1378              	osMailPut:
+ 1379              		@ args = 0, pretend = 0, frame = 16
+ 1380              		@ frame_needed = 0, uses_anonymous_args = 0
+ 1381 0000 10B5     		push	{r4, lr}
+ 1382 0002 84B0     		sub	sp, sp, #16
+ 1383 0004 0191     		str	r1, [sp, #4]
+ 1384 0006 30B3     		cbz	r0, .L187
+ 1385 0008 0446     		mov	r4, r0
+ 1386 000a 0023     		movs	r3, #0
+ARM GAS  C:\Users\FASCIN~1\AppData\Local\Temp\cc7Xxl9H.s 			page 24
+
+
+ 1387 000c 0393     		str	r3, [sp, #12]
+ 1388 000e FFF7FEFF 		bl	inHandlerMode
+ 1389 0012 A8B1     		cbz	r0, .L186
+ 1390 0014 0023     		movs	r3, #0
+ 1391 0016 03AA     		add	r2, sp, #12
+ 1392 0018 01A9     		add	r1, sp, #4
+ 1393 001a 6068     		ldr	r0, [r4, #4]
+ 1394 001c FFF7FEFF 		bl	xQueueGenericSendFromISR
+ 1395 0020 0128     		cmp	r0, #1
+ 1396 0022 1AD1     		bne	.L188
+ 1397 0024 039B     		ldr	r3, [sp, #12]
+ 1398 0026 D3B1     		cbz	r3, .L189
+ 1399 0028 4FF0E023 		mov	r3, #-536813568
+ 1400 002c 4FF08052 		mov	r2, #268435456
+ 1401 0030 C3F8042D 		str	r2, [r3, #3332]
+ 1402              		.syntax unified
+ 1403              	@ 1272 "Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS/cmsis_os.c" 1
+ 1404 0034 BFF34F8F 		dsb
+ 1405              	@ 0 "" 2
+ 1406              	@ 1272 "Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS/cmsis_os.c" 1
+ 1407 0038 BFF36F8F 		isb
+ 1408              	@ 0 "" 2
+ 1409              		.thumb
+ 1410              		.syntax unified
+ 1411 003c 0020     		movs	r0, #0
+ 1412 003e 08E0     		b	.L184
+ 1413              	.L186:
+ 1414 0040 0023     		movs	r3, #0
+ 1415 0042 1A46     		mov	r2, r3
+ 1416 0044 01A9     		add	r1, sp, #4
+ 1417 0046 6068     		ldr	r0, [r4, #4]
+ 1418 0048 FFF7FEFF 		bl	xQueueGenericSend
+ 1419 004c 0128     		cmp	r0, #1
+ 1420 004e 08D1     		bne	.L190
+ 1421 0050 0020     		movs	r0, #0
+ 1422              	.L184:
+ 1423 0052 04B0     		add	sp, sp, #16
+ 1424              		@ sp needed
+ 1425 0054 10BD     		pop	{r4, pc}
+ 1426              	.L187:
+ 1427 0056 8020     		movs	r0, #128
+ 1428 0058 FBE7     		b	.L184
+ 1429              	.L188:
+ 1430 005a FF20     		movs	r0, #255
+ 1431 005c F9E7     		b	.L184
+ 1432              	.L189:
+ 1433 005e 0020     		movs	r0, #0
+ 1434 0060 F7E7     		b	.L184
+ 1435              	.L190:
+ 1436 0062 FF20     		movs	r0, #255
+ 1437 0064 F5E7     		b	.L184
+ 1439              		.section	.text.osMailGet,"ax",%progbits
+ 1440              		.align	1
+ 1441              		.global	osMailGet
+ 1442              		.syntax unified
+ 1443              		.thumb
+ 1444              		.thumb_func
+ARM GAS  C:\Users\FASCIN~1\AppData\Local\Temp\cc7Xxl9H.s 			page 25
+
+
+ 1445              		.fpu softvfp
+ 1447              	osMailGet:
+ 1448              		@ args = 0, pretend = 0, frame = 16
+ 1449              		@ frame_needed = 0, uses_anonymous_args = 0
+ 1450 0000 70B5     		push	{r4, r5, r6, lr}
+ 1451 0002 84B0     		sub	sp, sp, #16
+ 1452 0004 0446     		mov	r4, r0
+ 1453 0006 0291     		str	r1, [sp, #8]
+ 1454 0008 E1B1     		cbz	r1, .L203
+ 1455 000a 0D46     		mov	r5, r1
+ 1456 000c 1646     		mov	r6, r2
+ 1457 000e 0023     		movs	r3, #0
+ 1458 0010 0393     		str	r3, [sp, #12]
+ 1459 0012 FFF7FEFF 		bl	inHandlerMode
+ 1460 0016 00B3     		cbz	r0, .L195
+ 1461 0018 03AA     		add	r2, sp, #12
+ 1462 001a 01A9     		add	r1, sp, #4
+ 1463 001c 6868     		ldr	r0, [r5, #4]
+ 1464 001e FFF7FEFF 		bl	xQueueReceiveFromISR
+ 1465 0022 0128     		cmp	r0, #1
+ 1466 0024 16D0     		beq	.L204
+ 1467 0026 0023     		movs	r3, #0
+ 1468 0028 0093     		str	r3, [sp]
+ 1469              	.L197:
+ 1470 002a 039B     		ldr	r3, [sp, #12]
+ 1471 002c FBB1     		cbz	r3, .L198
+ 1472 002e 4FF0E023 		mov	r3, #-536813568
+ 1473 0032 4FF08052 		mov	r2, #268435456
+ 1474 0036 C3F8042D 		str	r2, [r3, #3332]
+ 1475              		.syntax unified
+ 1476              	@ 1324 "Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS/cmsis_os.c" 1
+ 1477 003a BFF34F8F 		dsb
+ 1478              	@ 0 "" 2
+ 1479              	@ 1324 "Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS/cmsis_os.c" 1
+ 1480 003e BFF36F8F 		isb
+ 1481              	@ 0 "" 2
+ 1482              		.thumb
+ 1483              		.syntax unified
+ 1484 0042 14E0     		b	.L198
+ 1485              	.L203:
+ 1486 0044 8023     		movs	r3, #128
+ 1487 0046 0093     		str	r3, [sp]
+ 1488 0048 6B46     		mov	r3, sp
+ 1489 004a 93E80700 		ldm	r3, {r0, r1, r2}
+ 1490 004e 84E80700 		stm	r4, {r0, r1, r2}
+ 1491 0052 11E0     		b	.L192
+ 1492              	.L204:
+ 1493 0054 2023     		movs	r3, #32
+ 1494 0056 0093     		str	r3, [sp]
+ 1495 0058 E7E7     		b	.L197
+ 1496              	.L195:
+ 1497 005a 3246     		mov	r2, r6
+ 1498 005c 01A9     		add	r1, sp, #4
+ 1499 005e 6868     		ldr	r0, [r5, #4]
+ 1500 0060 FFF7FEFF 		bl	xQueueReceive
+ 1501 0064 0128     		cmp	r0, #1
+ 1502 0066 0AD0     		beq	.L205
+ARM GAS  C:\Users\FASCIN~1\AppData\Local\Temp\cc7Xxl9H.s 			page 26
+
+
+ 1503 0068 06B1     		cbz	r6, .L200
+ 1504 006a 4026     		movs	r6, #64
+ 1505              	.L200:
+ 1506 006c 0096     		str	r6, [sp]
+ 1507              	.L198:
+ 1508 006e 6B46     		mov	r3, sp
+ 1509 0070 93E80700 		ldm	r3, {r0, r1, r2}
+ 1510 0074 84E80700 		stm	r4, {r0, r1, r2}
+ 1511              	.L192:
+ 1512 0078 2046     		mov	r0, r4
+ 1513 007a 04B0     		add	sp, sp, #16
+ 1514              		@ sp needed
+ 1515 007c 70BD     		pop	{r4, r5, r6, pc}
+ 1516              	.L205:
+ 1517 007e 2023     		movs	r3, #32
+ 1518 0080 0093     		str	r3, [sp]
+ 1519 0082 F4E7     		b	.L198
+ 1521              		.section	.text.osMailFree,"ax",%progbits
+ 1522              		.align	1
+ 1523              		.global	osMailFree
+ 1524              		.syntax unified
+ 1525              		.thumb
+ 1526              		.thumb_func
+ 1527              		.fpu softvfp
+ 1529              	osMailFree:
+ 1530              		@ args = 0, pretend = 0, frame = 0
+ 1531              		@ frame_needed = 0, uses_anonymous_args = 0
+ 1532 0000 20B1     		cbz	r0, .L208
+ 1533 0002 08B5     		push	{r3, lr}
+ 1534 0004 8068     		ldr	r0, [r0, #8]
+ 1535 0006 FFF7FEFF 		bl	osPoolFree
+ 1536 000a 08BD     		pop	{r3, pc}
+ 1537              	.L208:
+ 1538 000c 8020     		movs	r0, #128
+ 1539 000e 7047     		bx	lr
+ 1541              		.section	.text.osSystickHandler,"ax",%progbits
+ 1542              		.align	1
+ 1543              		.global	osSystickHandler
+ 1544              		.syntax unified
+ 1545              		.thumb
+ 1546              		.thumb_func
+ 1547              		.fpu softvfp
+ 1549              	osSystickHandler:
+ 1550              		@ args = 0, pretend = 0, frame = 0
+ 1551              		@ frame_needed = 0, uses_anonymous_args = 0
+ 1552 0000 08B5     		push	{r3, lr}
+ 1553 0002 FFF7FEFF 		bl	xTaskGetSchedulerState
+ 1554 0006 0128     		cmp	r0, #1
+ 1555 0008 00D1     		bne	.L216
+ 1556              	.L213:
+ 1557 000a 08BD     		pop	{r3, pc}
+ 1558              	.L216:
+ 1559 000c FFF7FEFF 		bl	xPortSysTickHandler
+ 1560 0010 FBE7     		b	.L213
+ 1562              		.section	.text.osThreadSuspend,"ax",%progbits
+ 1563              		.align	1
+ 1564              		.global	osThreadSuspend
+ARM GAS  C:\Users\FASCIN~1\AppData\Local\Temp\cc7Xxl9H.s 			page 27
+
+
+ 1565              		.syntax unified
+ 1566              		.thumb
+ 1567              		.thumb_func
+ 1568              		.fpu softvfp
+ 1570              	osThreadSuspend:
+ 1571              		@ args = 0, pretend = 0, frame = 0
+ 1572              		@ frame_needed = 0, uses_anonymous_args = 0
+ 1573 0000 08B5     		push	{r3, lr}
+ 1574 0002 FFF7FEFF 		bl	vTaskSuspend
+ 1575 0006 0020     		movs	r0, #0
+ 1576 0008 08BD     		pop	{r3, pc}
+ 1578              		.section	.text.osThreadResume,"ax",%progbits
+ 1579              		.align	1
+ 1580              		.global	osThreadResume
+ 1581              		.syntax unified
+ 1582              		.thumb
+ 1583              		.thumb_func
+ 1584              		.fpu softvfp
+ 1586              	osThreadResume:
+ 1587              		@ args = 0, pretend = 0, frame = 0
+ 1588              		@ frame_needed = 0, uses_anonymous_args = 0
+ 1589 0000 10B5     		push	{r4, lr}
+ 1590 0002 0446     		mov	r4, r0
+ 1591 0004 FFF7FEFF 		bl	inHandlerMode
+ 1592 0008 78B1     		cbz	r0, .L220
+ 1593 000a 2046     		mov	r0, r4
+ 1594 000c FFF7FEFF 		bl	xTaskResumeFromISR
+ 1595 0010 0128     		cmp	r0, #1
+ 1596 0012 0DD1     		bne	.L221
+ 1597 0014 4FF0E023 		mov	r3, #-536813568
+ 1598 0018 4FF08052 		mov	r2, #268435456
+ 1599 001c C3F8042D 		str	r2, [r3, #3332]
+ 1600              		.syntax unified
+ 1601              	@ 1455 "Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS/cmsis_os.c" 1
+ 1602 0020 BFF34F8F 		dsb
+ 1603              	@ 0 "" 2
+ 1604              	@ 1455 "Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS/cmsis_os.c" 1
+ 1605 0024 BFF36F8F 		isb
+ 1606              	@ 0 "" 2
+ 1607              		.thumb
+ 1608              		.syntax unified
+ 1609 0028 02E0     		b	.L221
+ 1610              	.L220:
+ 1611 002a 2046     		mov	r0, r4
+ 1612 002c FFF7FEFF 		bl	vTaskResume
+ 1613              	.L221:
+ 1614 0030 0020     		movs	r0, #0
+ 1615 0032 10BD     		pop	{r4, pc}
+ 1617              		.section	.text.osThreadSuspendAll,"ax",%progbits
+ 1618              		.align	1
+ 1619              		.global	osThreadSuspendAll
+ 1620              		.syntax unified
+ 1621              		.thumb
+ 1622              		.thumb_func
+ 1623              		.fpu softvfp
+ 1625              	osThreadSuspendAll:
+ 1626              		@ args = 0, pretend = 0, frame = 0
+ARM GAS  C:\Users\FASCIN~1\AppData\Local\Temp\cc7Xxl9H.s 			page 28
+
+
+ 1627              		@ frame_needed = 0, uses_anonymous_args = 0
+ 1628 0000 08B5     		push	{r3, lr}
+ 1629 0002 FFF7FEFF 		bl	vTaskSuspendAll
+ 1630 0006 0020     		movs	r0, #0
+ 1631 0008 08BD     		pop	{r3, pc}
+ 1633              		.section	.text.osThreadResumeAll,"ax",%progbits
+ 1634              		.align	1
+ 1635              		.global	osThreadResumeAll
+ 1636              		.syntax unified
+ 1637              		.thumb
+ 1638              		.thumb_func
+ 1639              		.fpu softvfp
+ 1641              	osThreadResumeAll:
+ 1642              		@ args = 0, pretend = 0, frame = 0
+ 1643              		@ frame_needed = 0, uses_anonymous_args = 0
+ 1644 0000 08B5     		push	{r3, lr}
+ 1645 0002 FFF7FEFF 		bl	xTaskResumeAll
+ 1646 0006 0128     		cmp	r0, #1
+ 1647 0008 01D0     		beq	.L229
+ 1648 000a FF20     		movs	r0, #255
+ 1649              	.L225:
+ 1650 000c 08BD     		pop	{r3, pc}
+ 1651              	.L229:
+ 1652 000e 0020     		movs	r0, #0
+ 1653 0010 FCE7     		b	.L225
+ 1655              		.section	.text.osDelayUntil,"ax",%progbits
+ 1656              		.align	1
+ 1657              		.global	osDelayUntil
+ 1658              		.syntax unified
+ 1659              		.thumb
+ 1660              		.thumb_func
+ 1661              		.fpu softvfp
+ 1663              	osDelayUntil:
+ 1664              		@ args = 0, pretend = 0, frame = 0
+ 1665              		@ frame_needed = 0, uses_anonymous_args = 0
+ 1666              		@ link register save eliminated.
+ 1667 0000 8120     		movs	r0, #129
+ 1668 0002 7047     		bx	lr
+ 1670              		.section	.text.osAbortDelay,"ax",%progbits
+ 1671              		.align	1
+ 1672              		.global	osAbortDelay
+ 1673              		.syntax unified
+ 1674              		.thumb
+ 1675              		.thumb_func
+ 1676              		.fpu softvfp
+ 1678              	osAbortDelay:
+ 1679              		@ args = 0, pretend = 0, frame = 0
+ 1680              		@ frame_needed = 0, uses_anonymous_args = 0
+ 1681              		@ link register save eliminated.
+ 1682 0000 8120     		movs	r0, #129
+ 1683 0002 7047     		bx	lr
+ 1685              		.section	.text.osThreadList,"ax",%progbits
+ 1686              		.align	1
+ 1687              		.global	osThreadList
+ 1688              		.syntax unified
+ 1689              		.thumb
+ 1690              		.thumb_func
+ARM GAS  C:\Users\FASCIN~1\AppData\Local\Temp\cc7Xxl9H.s 			page 29
+
+
+ 1691              		.fpu softvfp
+ 1693              	osThreadList:
+ 1694              		@ args = 0, pretend = 0, frame = 0
+ 1695              		@ frame_needed = 0, uses_anonymous_args = 0
+ 1696              		@ link register save eliminated.
+ 1697 0000 0020     		movs	r0, #0
+ 1698 0002 7047     		bx	lr
+ 1700              		.section	.text.osMessagePeek,"ax",%progbits
+ 1701              		.align	1
+ 1702              		.global	osMessagePeek
+ 1703              		.syntax unified
+ 1704              		.thumb
+ 1705              		.thumb_func
+ 1706              		.fpu softvfp
+ 1708              	osMessagePeek:
+ 1709              		@ args = 0, pretend = 0, frame = 16
+ 1710              		@ frame_needed = 0, uses_anonymous_args = 0
+ 1711 0000 30B5     		push	{r4, r5, lr}
+ 1712 0002 85B0     		sub	sp, sp, #20
+ 1713 0004 0446     		mov	r4, r0
+ 1714 0006 0391     		str	r1, [sp, #12]
+ 1715 0008 89B1     		cbz	r1, .L241
+ 1716 000a 0846     		mov	r0, r1
+ 1717 000c 1546     		mov	r5, r2
+ 1718 000e 02A9     		add	r1, sp, #8
+ 1719 0010 FFF7FEFF 		bl	xQueuePeek
+ 1720 0014 0128     		cmp	r0, #1
+ 1721 0016 12D0     		beq	.L242
+ 1722 0018 05B1     		cbz	r5, .L238
+ 1723 001a 4025     		movs	r5, #64
+ 1724              	.L238:
+ 1725 001c 0195     		str	r5, [sp, #4]
+ 1726              	.L237:
+ 1727 001e 04AB     		add	r3, sp, #16
+ 1728 0020 13E90700 		ldmdb	r3, {r0, r1, r2}
+ 1729 0024 84E80700 		stm	r4, {r0, r1, r2}
+ 1730              	.L233:
+ 1731 0028 2046     		mov	r0, r4
+ 1732 002a 05B0     		add	sp, sp, #20
+ 1733              		@ sp needed
+ 1734 002c 30BD     		pop	{r4, r5, pc}
+ 1735              	.L241:
+ 1736 002e 8023     		movs	r3, #128
+ 1737 0030 0193     		str	r3, [sp, #4]
+ 1738 0032 04AB     		add	r3, sp, #16
+ 1739 0034 13E90700 		ldmdb	r3, {r0, r1, r2}
+ 1740 0038 84E80700 		stm	r4, {r0, r1, r2}
+ 1741 003c F4E7     		b	.L233
+ 1742              	.L242:
+ 1743 003e 1023     		movs	r3, #16
+ 1744 0040 0193     		str	r3, [sp, #4]
+ 1745 0042 ECE7     		b	.L237
+ 1747              		.section	.text.osMessageWaiting,"ax",%progbits
+ 1748              		.align	1
+ 1749              		.global	osMessageWaiting
+ 1750              		.syntax unified
+ 1751              		.thumb
+ARM GAS  C:\Users\FASCIN~1\AppData\Local\Temp\cc7Xxl9H.s 			page 30
+
+
+ 1752              		.thumb_func
+ 1753              		.fpu softvfp
+ 1755              	osMessageWaiting:
+ 1756              		@ args = 0, pretend = 0, frame = 0
+ 1757              		@ frame_needed = 0, uses_anonymous_args = 0
+ 1758 0000 10B5     		push	{r4, lr}
+ 1759 0002 0446     		mov	r4, r0
+ 1760 0004 FFF7FEFF 		bl	inHandlerMode
+ 1761 0008 18B1     		cbz	r0, .L244
+ 1762 000a 2046     		mov	r0, r4
+ 1763 000c FFF7FEFF 		bl	uxQueueMessagesWaitingFromISR
+ 1764              	.L243:
+ 1765 0010 10BD     		pop	{r4, pc}
+ 1766              	.L244:
+ 1767 0012 2046     		mov	r0, r4
+ 1768 0014 FFF7FEFF 		bl	uxQueueMessagesWaiting
+ 1769 0018 FAE7     		b	.L243
+ 1771              		.section	.text.osMessageAvailableSpace,"ax",%progbits
+ 1772              		.align	1
+ 1773              		.global	osMessageAvailableSpace
+ 1774              		.syntax unified
+ 1775              		.thumb
+ 1776              		.thumb_func
+ 1777              		.fpu softvfp
+ 1779              	osMessageAvailableSpace:
+ 1780              		@ args = 0, pretend = 0, frame = 0
+ 1781              		@ frame_needed = 0, uses_anonymous_args = 0
+ 1782 0000 08B5     		push	{r3, lr}
+ 1783 0002 FFF7FEFF 		bl	uxQueueSpacesAvailable
+ 1784 0006 08BD     		pop	{r3, pc}
+ 1786              		.section	.text.osMessageDelete,"ax",%progbits
+ 1787              		.align	1
+ 1788              		.global	osMessageDelete
+ 1789              		.syntax unified
+ 1790              		.thumb
+ 1791              		.thumb_func
+ 1792              		.fpu softvfp
+ 1794              	osMessageDelete:
+ 1795              		@ args = 0, pretend = 0, frame = 0
+ 1796              		@ frame_needed = 0, uses_anonymous_args = 0
+ 1797 0000 10B5     		push	{r4, lr}
+ 1798 0002 0446     		mov	r4, r0
+ 1799 0004 FFF7FEFF 		bl	inHandlerMode
+ 1800 0008 20B9     		cbnz	r0, .L251
+ 1801 000a 2046     		mov	r0, r4
+ 1802 000c FFF7FEFF 		bl	vQueueDelete
+ 1803 0010 0020     		movs	r0, #0
+ 1804              	.L249:
+ 1805 0012 10BD     		pop	{r4, pc}
+ 1806              	.L251:
+ 1807 0014 8220     		movs	r0, #130
+ 1808 0016 FCE7     		b	.L249
+ 1810              		.section	.text.osRecursiveMutexCreate,"ax",%progbits
+ 1811              		.align	1
+ 1812              		.global	osRecursiveMutexCreate
+ 1813              		.syntax unified
+ 1814              		.thumb
+ARM GAS  C:\Users\FASCIN~1\AppData\Local\Temp\cc7Xxl9H.s 			page 31
+
+
+ 1815              		.thumb_func
+ 1816              		.fpu softvfp
+ 1818              	osRecursiveMutexCreate:
+ 1819              		@ args = 0, pretend = 0, frame = 0
+ 1820              		@ frame_needed = 0, uses_anonymous_args = 0
+ 1821              		@ link register save eliminated.
+ 1822 0000 0020     		movs	r0, #0
+ 1823 0002 7047     		bx	lr
+ 1825              		.section	.text.osRecursiveMutexRelease,"ax",%progbits
+ 1826              		.align	1
+ 1827              		.global	osRecursiveMutexRelease
+ 1828              		.syntax unified
+ 1829              		.thumb
+ 1830              		.thumb_func
+ 1831              		.fpu softvfp
+ 1833              	osRecursiveMutexRelease:
+ 1834              		@ args = 0, pretend = 0, frame = 0
+ 1835              		@ frame_needed = 0, uses_anonymous_args = 0
+ 1836              		@ link register save eliminated.
+ 1837 0000 8120     		movs	r0, #129
+ 1838 0002 7047     		bx	lr
+ 1840              		.section	.text.osRecursiveMutexWait,"ax",%progbits
+ 1841              		.align	1
+ 1842              		.global	osRecursiveMutexWait
+ 1843              		.syntax unified
+ 1844              		.thumb
+ 1845              		.thumb_func
+ 1846              		.fpu softvfp
+ 1848              	osRecursiveMutexWait:
+ 1849              		@ args = 0, pretend = 0, frame = 0
+ 1850              		@ frame_needed = 0, uses_anonymous_args = 0
+ 1851              		@ link register save eliminated.
+ 1852 0000 8120     		movs	r0, #129
+ 1853 0002 7047     		bx	lr
+ 1855              		.section	.text.osSemaphoreGetCount,"ax",%progbits
+ 1856              		.align	1
+ 1857              		.global	osSemaphoreGetCount
+ 1858              		.syntax unified
+ 1859              		.thumb
+ 1860              		.thumb_func
+ 1861              		.fpu softvfp
+ 1863              	osSemaphoreGetCount:
+ 1864              		@ args = 0, pretend = 0, frame = 0
+ 1865              		@ frame_needed = 0, uses_anonymous_args = 0
+ 1866 0000 08B5     		push	{r3, lr}
+ 1867 0002 FFF7FEFF 		bl	uxQueueMessagesWaiting
+ 1868 0006 08BD     		pop	{r3, pc}
+ 1870              		.ident	"GCC: (GNU Arm Embedded Toolchain 10-2020-q4-major) 10.2.1 20201103 (release)"
+ARM GAS  C:\Users\FASCIN~1\AppData\Local\Temp\cc7Xxl9H.s 			page 32
+
+
+DEFINED SYMBOLS
+                            *ABS*:00000000 cmsis_os.c
+C:\Users\FASCIN~1\AppData\Local\Temp\cc7Xxl9H.s:14     .text.makeFreeRtosPriority:00000000 $t
+C:\Users\FASCIN~1\AppData\Local\Temp\cc7Xxl9H.s:21     .text.makeFreeRtosPriority:00000000 makeFreeRtosPriority
+C:\Users\FASCIN~1\AppData\Local\Temp\cc7Xxl9H.s:34     .text.makeCmsisPriority:00000000 $t
+C:\Users\FASCIN~1\AppData\Local\Temp\cc7Xxl9H.s:40     .text.makeCmsisPriority:00000000 makeCmsisPriority
+C:\Users\FASCIN~1\AppData\Local\Temp\cc7Xxl9H.s:54     .text.inHandlerMode:00000000 $t
+C:\Users\FASCIN~1\AppData\Local\Temp\cc7Xxl9H.s:60     .text.inHandlerMode:00000000 inHandlerMode
+C:\Users\FASCIN~1\AppData\Local\Temp\cc7Xxl9H.s:76     .text.osKernelStart:00000000 $t
+C:\Users\FASCIN~1\AppData\Local\Temp\cc7Xxl9H.s:83     .text.osKernelStart:00000000 osKernelStart
+C:\Users\FASCIN~1\AppData\Local\Temp\cc7Xxl9H.s:92     .text.osKernelRunning:00000000 $t
+C:\Users\FASCIN~1\AppData\Local\Temp\cc7Xxl9H.s:99     .text.osKernelRunning:00000000 osKernelRunning
+C:\Users\FASCIN~1\AppData\Local\Temp\cc7Xxl9H.s:114    .text.osKernelSysTick:00000000 $t
+C:\Users\FASCIN~1\AppData\Local\Temp\cc7Xxl9H.s:121    .text.osKernelSysTick:00000000 osKernelSysTick
+C:\Users\FASCIN~1\AppData\Local\Temp\cc7Xxl9H.s:135    .text.osThreadCreate:00000000 $t
+C:\Users\FASCIN~1\AppData\Local\Temp\cc7Xxl9H.s:142    .text.osThreadCreate:00000000 osThreadCreate
+C:\Users\FASCIN~1\AppData\Local\Temp\cc7Xxl9H.s:192    .text.osThreadGetId:00000000 $t
+C:\Users\FASCIN~1\AppData\Local\Temp\cc7Xxl9H.s:199    .text.osThreadGetId:00000000 osThreadGetId
+C:\Users\FASCIN~1\AppData\Local\Temp\cc7Xxl9H.s:207    .text.osThreadTerminate:00000000 $t
+C:\Users\FASCIN~1\AppData\Local\Temp\cc7Xxl9H.s:214    .text.osThreadTerminate:00000000 osThreadTerminate
+C:\Users\FASCIN~1\AppData\Local\Temp\cc7Xxl9H.s:223    .text.osThreadYield:00000000 $t
+C:\Users\FASCIN~1\AppData\Local\Temp\cc7Xxl9H.s:230    .text.osThreadYield:00000000 osThreadYield
+C:\Users\FASCIN~1\AppData\Local\Temp\cc7Xxl9H.s:250    .text.osThreadSetPriority:00000000 $t
+C:\Users\FASCIN~1\AppData\Local\Temp\cc7Xxl9H.s:257    .text.osThreadSetPriority:00000000 osThreadSetPriority
+C:\Users\FASCIN~1\AppData\Local\Temp\cc7Xxl9H.s:271    .text.osThreadGetPriority:00000000 $t
+C:\Users\FASCIN~1\AppData\Local\Temp\cc7Xxl9H.s:278    .text.osThreadGetPriority:00000000 osThreadGetPriority
+C:\Users\FASCIN~1\AppData\Local\Temp\cc7Xxl9H.s:297    .text.osDelay:00000000 $t
+C:\Users\FASCIN~1\AppData\Local\Temp\cc7Xxl9H.s:304    .text.osDelay:00000000 osDelay
+C:\Users\FASCIN~1\AppData\Local\Temp\cc7Xxl9H.s:316    .text.osTimerCreate:00000000 $t
+C:\Users\FASCIN~1\AppData\Local\Temp\cc7Xxl9H.s:323    .text.osTimerCreate:00000000 osTimerCreate
+C:\Users\FASCIN~1\AppData\Local\Temp\cc7Xxl9H.s:331    .text.osTimerStart:00000000 $t
+C:\Users\FASCIN~1\AppData\Local\Temp\cc7Xxl9H.s:338    .text.osTimerStart:00000000 osTimerStart
+C:\Users\FASCIN~1\AppData\Local\Temp\cc7Xxl9H.s:346    .text.osTimerStop:00000000 $t
+C:\Users\FASCIN~1\AppData\Local\Temp\cc7Xxl9H.s:353    .text.osTimerStop:00000000 osTimerStop
+C:\Users\FASCIN~1\AppData\Local\Temp\cc7Xxl9H.s:361    .text.osTimerDelete:00000000 $t
+C:\Users\FASCIN~1\AppData\Local\Temp\cc7Xxl9H.s:368    .text.osTimerDelete:00000000 osTimerDelete
+C:\Users\FASCIN~1\AppData\Local\Temp\cc7Xxl9H.s:376    .text.osSignalSet:00000000 $t
+C:\Users\FASCIN~1\AppData\Local\Temp\cc7Xxl9H.s:383    .text.osSignalSet:00000000 osSignalSet
+C:\Users\FASCIN~1\AppData\Local\Temp\cc7Xxl9H.s:441    .text.osSignalWait:00000000 $t
+C:\Users\FASCIN~1\AppData\Local\Temp\cc7Xxl9H.s:448    .text.osSignalWait:00000000 osSignalWait
+C:\Users\FASCIN~1\AppData\Local\Temp\cc7Xxl9H.s:499    .text.osMutexCreate:00000000 $t
+C:\Users\FASCIN~1\AppData\Local\Temp\cc7Xxl9H.s:506    .text.osMutexCreate:00000000 osMutexCreate
+C:\Users\FASCIN~1\AppData\Local\Temp\cc7Xxl9H.s:522    .text.osMutexWait:00000000 $t
+C:\Users\FASCIN~1\AppData\Local\Temp\cc7Xxl9H.s:529    .text.osMutexWait:00000000 osMutexWait
+C:\Users\FASCIN~1\AppData\Local\Temp\cc7Xxl9H.s:588    .text.osMutexRelease:00000000 $t
+C:\Users\FASCIN~1\AppData\Local\Temp\cc7Xxl9H.s:595    .text.osMutexRelease:00000000 osMutexRelease
+C:\Users\FASCIN~1\AppData\Local\Temp\cc7Xxl9H.s:650    .text.osMutexDelete:00000000 $t
+C:\Users\FASCIN~1\AppData\Local\Temp\cc7Xxl9H.s:657    .text.osMutexDelete:00000000 osMutexDelete
+C:\Users\FASCIN~1\AppData\Local\Temp\cc7Xxl9H.s:674    .text.osSemaphoreCreate:00000000 $t
+C:\Users\FASCIN~1\AppData\Local\Temp\cc7Xxl9H.s:681    .text.osSemaphoreCreate:00000000 osSemaphoreCreate
+C:\Users\FASCIN~1\AppData\Local\Temp\cc7Xxl9H.s:723    .text.osSemaphoreWait:00000000 $t
+C:\Users\FASCIN~1\AppData\Local\Temp\cc7Xxl9H.s:730    .text.osSemaphoreWait:00000000 osSemaphoreWait
+C:\Users\FASCIN~1\AppData\Local\Temp\cc7Xxl9H.s:787    .text.osSemaphoreRelease:00000000 $t
+C:\Users\FASCIN~1\AppData\Local\Temp\cc7Xxl9H.s:794    .text.osSemaphoreRelease:00000000 osSemaphoreRelease
+C:\Users\FASCIN~1\AppData\Local\Temp\cc7Xxl9H.s:849    .text.osSemaphoreDelete:00000000 $t
+C:\Users\FASCIN~1\AppData\Local\Temp\cc7Xxl9H.s:856    .text.osSemaphoreDelete:00000000 osSemaphoreDelete
+C:\Users\FASCIN~1\AppData\Local\Temp\cc7Xxl9H.s:873    .text.osPoolCreate:00000000 $t
+ARM GAS  C:\Users\FASCIN~1\AppData\Local\Temp\cc7Xxl9H.s 			page 33
+
+
+C:\Users\FASCIN~1\AppData\Local\Temp\cc7Xxl9H.s:880    .text.osPoolCreate:00000000 osPoolCreate
+C:\Users\FASCIN~1\AppData\Local\Temp\cc7Xxl9H.s:936    .text.osPoolAlloc:00000000 $t
+C:\Users\FASCIN~1\AppData\Local\Temp\cc7Xxl9H.s:943    .text.osPoolAlloc:00000000 osPoolAlloc
+C:\Users\FASCIN~1\AppData\Local\Temp\cc7Xxl9H.s:1009   .text.osPoolCAlloc:00000000 $t
+C:\Users\FASCIN~1\AppData\Local\Temp\cc7Xxl9H.s:1016   .text.osPoolCAlloc:00000000 osPoolCAlloc
+C:\Users\FASCIN~1\AppData\Local\Temp\cc7Xxl9H.s:1028   .text.osPoolFree:00000000 $t
+C:\Users\FASCIN~1\AppData\Local\Temp\cc7Xxl9H.s:1035   .text.osPoolFree:00000000 osPoolFree
+C:\Users\FASCIN~1\AppData\Local\Temp\cc7Xxl9H.s:1075   .text.osMessageCreate:00000000 $t
+C:\Users\FASCIN~1\AppData\Local\Temp\cc7Xxl9H.s:1082   .text.osMessageCreate:00000000 osMessageCreate
+C:\Users\FASCIN~1\AppData\Local\Temp\cc7Xxl9H.s:1108   .text.osMessagePut:00000000 $t
+C:\Users\FASCIN~1\AppData\Local\Temp\cc7Xxl9H.s:1115   .text.osMessagePut:00000000 osMessagePut
+C:\Users\FASCIN~1\AppData\Local\Temp\cc7Xxl9H.s:1177   .text.osMessageGet:00000000 $t
+C:\Users\FASCIN~1\AppData\Local\Temp\cc7Xxl9H.s:1184   .text.osMessageGet:00000000 osMessageGet
+C:\Users\FASCIN~1\AppData\Local\Temp\cc7Xxl9H.s:1261   .text.osMailCreate:00000000 $t
+C:\Users\FASCIN~1\AppData\Local\Temp\cc7Xxl9H.s:1268   .text.osMailCreate:00000000 osMailCreate
+C:\Users\FASCIN~1\AppData\Local\Temp\cc7Xxl9H.s:1322   .text.osMailAlloc:00000000 $t
+C:\Users\FASCIN~1\AppData\Local\Temp\cc7Xxl9H.s:1329   .text.osMailAlloc:00000000 osMailAlloc
+C:\Users\FASCIN~1\AppData\Local\Temp\cc7Xxl9H.s:1340   .text.osMailCAlloc:00000000 $t
+C:\Users\FASCIN~1\AppData\Local\Temp\cc7Xxl9H.s:1347   .text.osMailCAlloc:00000000 osMailCAlloc
+C:\Users\FASCIN~1\AppData\Local\Temp\cc7Xxl9H.s:1371   .text.osMailPut:00000000 $t
+C:\Users\FASCIN~1\AppData\Local\Temp\cc7Xxl9H.s:1378   .text.osMailPut:00000000 osMailPut
+C:\Users\FASCIN~1\AppData\Local\Temp\cc7Xxl9H.s:1440   .text.osMailGet:00000000 $t
+C:\Users\FASCIN~1\AppData\Local\Temp\cc7Xxl9H.s:1447   .text.osMailGet:00000000 osMailGet
+C:\Users\FASCIN~1\AppData\Local\Temp\cc7Xxl9H.s:1522   .text.osMailFree:00000000 $t
+C:\Users\FASCIN~1\AppData\Local\Temp\cc7Xxl9H.s:1529   .text.osMailFree:00000000 osMailFree
+C:\Users\FASCIN~1\AppData\Local\Temp\cc7Xxl9H.s:1542   .text.osSystickHandler:00000000 $t
+C:\Users\FASCIN~1\AppData\Local\Temp\cc7Xxl9H.s:1549   .text.osSystickHandler:00000000 osSystickHandler
+C:\Users\FASCIN~1\AppData\Local\Temp\cc7Xxl9H.s:1563   .text.osThreadSuspend:00000000 $t
+C:\Users\FASCIN~1\AppData\Local\Temp\cc7Xxl9H.s:1570   .text.osThreadSuspend:00000000 osThreadSuspend
+C:\Users\FASCIN~1\AppData\Local\Temp\cc7Xxl9H.s:1579   .text.osThreadResume:00000000 $t
+C:\Users\FASCIN~1\AppData\Local\Temp\cc7Xxl9H.s:1586   .text.osThreadResume:00000000 osThreadResume
+C:\Users\FASCIN~1\AppData\Local\Temp\cc7Xxl9H.s:1618   .text.osThreadSuspendAll:00000000 $t
+C:\Users\FASCIN~1\AppData\Local\Temp\cc7Xxl9H.s:1625   .text.osThreadSuspendAll:00000000 osThreadSuspendAll
+C:\Users\FASCIN~1\AppData\Local\Temp\cc7Xxl9H.s:1634   .text.osThreadResumeAll:00000000 $t
+C:\Users\FASCIN~1\AppData\Local\Temp\cc7Xxl9H.s:1641   .text.osThreadResumeAll:00000000 osThreadResumeAll
+C:\Users\FASCIN~1\AppData\Local\Temp\cc7Xxl9H.s:1656   .text.osDelayUntil:00000000 $t
+C:\Users\FASCIN~1\AppData\Local\Temp\cc7Xxl9H.s:1663   .text.osDelayUntil:00000000 osDelayUntil
+C:\Users\FASCIN~1\AppData\Local\Temp\cc7Xxl9H.s:1671   .text.osAbortDelay:00000000 $t
+C:\Users\FASCIN~1\AppData\Local\Temp\cc7Xxl9H.s:1678   .text.osAbortDelay:00000000 osAbortDelay
+C:\Users\FASCIN~1\AppData\Local\Temp\cc7Xxl9H.s:1686   .text.osThreadList:00000000 $t
+C:\Users\FASCIN~1\AppData\Local\Temp\cc7Xxl9H.s:1693   .text.osThreadList:00000000 osThreadList
+C:\Users\FASCIN~1\AppData\Local\Temp\cc7Xxl9H.s:1701   .text.osMessagePeek:00000000 $t
+C:\Users\FASCIN~1\AppData\Local\Temp\cc7Xxl9H.s:1708   .text.osMessagePeek:00000000 osMessagePeek
+C:\Users\FASCIN~1\AppData\Local\Temp\cc7Xxl9H.s:1748   .text.osMessageWaiting:00000000 $t
+C:\Users\FASCIN~1\AppData\Local\Temp\cc7Xxl9H.s:1755   .text.osMessageWaiting:00000000 osMessageWaiting
+C:\Users\FASCIN~1\AppData\Local\Temp\cc7Xxl9H.s:1772   .text.osMessageAvailableSpace:00000000 $t
+C:\Users\FASCIN~1\AppData\Local\Temp\cc7Xxl9H.s:1779   .text.osMessageAvailableSpace:00000000 osMessageAvailableSpace
+C:\Users\FASCIN~1\AppData\Local\Temp\cc7Xxl9H.s:1787   .text.osMessageDelete:00000000 $t
+C:\Users\FASCIN~1\AppData\Local\Temp\cc7Xxl9H.s:1794   .text.osMessageDelete:00000000 osMessageDelete
+C:\Users\FASCIN~1\AppData\Local\Temp\cc7Xxl9H.s:1811   .text.osRecursiveMutexCreate:00000000 $t
+C:\Users\FASCIN~1\AppData\Local\Temp\cc7Xxl9H.s:1818   .text.osRecursiveMutexCreate:00000000 osRecursiveMutexCreate
+C:\Users\FASCIN~1\AppData\Local\Temp\cc7Xxl9H.s:1826   .text.osRecursiveMutexRelease:00000000 $t
+C:\Users\FASCIN~1\AppData\Local\Temp\cc7Xxl9H.s:1833   .text.osRecursiveMutexRelease:00000000 osRecursiveMutexRelease
+C:\Users\FASCIN~1\AppData\Local\Temp\cc7Xxl9H.s:1841   .text.osRecursiveMutexWait:00000000 $t
+C:\Users\FASCIN~1\AppData\Local\Temp\cc7Xxl9H.s:1848   .text.osRecursiveMutexWait:00000000 osRecursiveMutexWait
+C:\Users\FASCIN~1\AppData\Local\Temp\cc7Xxl9H.s:1856   .text.osSemaphoreGetCount:00000000 $t
+C:\Users\FASCIN~1\AppData\Local\Temp\cc7Xxl9H.s:1863   .text.osSemaphoreGetCount:00000000 osSemaphoreGetCount
+ARM GAS  C:\Users\FASCIN~1\AppData\Local\Temp\cc7Xxl9H.s 			page 34
+
+
+
+UNDEFINED SYMBOLS
+vTaskStartScheduler
+xTaskGetSchedulerState
+xTaskGetTickCountFromISR
+xTaskGetTickCount
+xTaskCreateStatic
+xTaskCreate
+xTaskGetCurrentTaskHandle
+vTaskDelete
+vTaskPrioritySet
+uxTaskPriorityGetFromISR
+uxTaskPriorityGet
+vTaskDelay
+xTaskGenericNotifyFromISR
+xTaskGenericNotify
+xTaskNotifyWait
+xQueueCreateMutexStatic
+xQueueCreateMutex
+xQueueReceiveFromISR
+xQueueSemaphoreTake
+xQueueGiveFromISR
+xQueueGenericSend
+vQueueDelete
+xQueueGenericCreateStatic
+xQueueGenericCreate
+pvPortMalloc
+vPortFree
+vPortEnterCritical
+vPortExitCritical
+xQueueGenericSendFromISR
+xQueueReceive
+xPortSysTickHandler
+vTaskSuspend
+xTaskResumeFromISR
+vTaskResume
+vTaskSuspendAll
+xTaskResumeAll
+xQueuePeek
+uxQueueMessagesWaitingFromISR
+uxQueueMessagesWaiting
+uxQueueSpacesAvailable

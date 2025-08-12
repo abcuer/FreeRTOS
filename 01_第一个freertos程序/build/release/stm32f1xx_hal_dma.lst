@@ -1,0 +1,1105 @@
+ARM GAS  C:\Users\FASCIN~1\AppData\Local\Temp\cc2Ydzbw.s 			page 1
+
+
+   1              		.cpu cortex-m3
+   2              		.eabi_attribute 20, 1
+   3              		.eabi_attribute 21, 1
+   4              		.eabi_attribute 23, 3
+   5              		.eabi_attribute 24, 1
+   6              		.eabi_attribute 25, 1
+   7              		.eabi_attribute 26, 1
+   8              		.eabi_attribute 30, 1
+   9              		.eabi_attribute 34, 1
+  10              		.eabi_attribute 18, 4
+  11              		.file	"stm32f1xx_hal_dma.c"
+  12              		.text
+  13              		.section	.text.DMA_SetConfig,"ax",%progbits
+  14              		.align	1
+  15              		.arch armv7-m
+  16              		.syntax unified
+  17              		.thumb
+  18              		.thumb_func
+  19              		.fpu softvfp
+  21              	DMA_SetConfig:
+  22              		@ args = 0, pretend = 0, frame = 0
+  23              		@ frame_needed = 0, uses_anonymous_args = 0
+  24              		@ link register save eliminated.
+  25 0000 30B4     		push	{r4, r5}
+  26 0002 0124     		movs	r4, #1
+  27 0004 056C     		ldr	r5, [r0, #64]
+  28 0006 AC40     		lsls	r4, r4, r5
+  29 0008 C56B     		ldr	r5, [r0, #60]
+  30 000a 6C60     		str	r4, [r5, #4]
+  31 000c 0468     		ldr	r4, [r0]
+  32 000e 6360     		str	r3, [r4, #4]
+  33 0010 4368     		ldr	r3, [r0, #4]
+  34 0012 102B     		cmp	r3, #16
+  35 0014 05D0     		beq	.L5
+  36 0016 0368     		ldr	r3, [r0]
+  37 0018 9960     		str	r1, [r3, #8]
+  38 001a 0368     		ldr	r3, [r0]
+  39 001c DA60     		str	r2, [r3, #12]
+  40              	.L1:
+  41 001e 30BC     		pop	{r4, r5}
+  42 0020 7047     		bx	lr
+  43              	.L5:
+  44 0022 0368     		ldr	r3, [r0]
+  45 0024 9A60     		str	r2, [r3, #8]
+  46 0026 0368     		ldr	r3, [r0]
+  47 0028 D960     		str	r1, [r3, #12]
+  48 002a F8E7     		b	.L1
+  50              		.section	.text.HAL_DMA_Init,"ax",%progbits
+  51              		.align	1
+  52              		.global	HAL_DMA_Init
+  53              		.syntax unified
+  54              		.thumb
+  55              		.thumb_func
+  56              		.fpu softvfp
+  58              	HAL_DMA_Init:
+  59              		@ args = 0, pretend = 0, frame = 0
+  60              		@ frame_needed = 0, uses_anonymous_args = 0
+ARM GAS  C:\Users\FASCIN~1\AppData\Local\Temp\cc2Ydzbw.s 			page 2
+
+
+  61              		@ link register save eliminated.
+  62 0000 60B3     		cbz	r0, .L8
+  63 0002 10B4     		push	{r4}
+  64 0004 0246     		mov	r2, r0
+  65 0006 0168     		ldr	r1, [r0]
+  66 0008 154B     		ldr	r3, .L13
+  67 000a 0B44     		add	r3, r3, r1
+  68 000c 1548     		ldr	r0, .L13+4
+  69 000e A0FB0303 		umull	r0, r3, r0, r3
+  70 0012 1B09     		lsrs	r3, r3, #4
+  71 0014 9B00     		lsls	r3, r3, #2
+  72 0016 1364     		str	r3, [r2, #64]
+  73 0018 134B     		ldr	r3, .L13+8
+  74 001a D363     		str	r3, [r2, #60]
+  75 001c 0223     		movs	r3, #2
+  76 001e 82F82130 		strb	r3, [r2, #33]
+  77 0022 0868     		ldr	r0, [r1]
+  78 0024 20F47F50 		bic	r0, r0, #16320
+  79 0028 20F03000 		bic	r0, r0, #48
+  80 002c 5368     		ldr	r3, [r2, #4]
+  81 002e 9468     		ldr	r4, [r2, #8]
+  82 0030 2343     		orrs	r3, r3, r4
+  83 0032 D468     		ldr	r4, [r2, #12]
+  84 0034 2343     		orrs	r3, r3, r4
+  85 0036 1469     		ldr	r4, [r2, #16]
+  86 0038 2343     		orrs	r3, r3, r4
+  87 003a 5469     		ldr	r4, [r2, #20]
+  88 003c 2343     		orrs	r3, r3, r4
+  89 003e 9469     		ldr	r4, [r2, #24]
+  90 0040 2343     		orrs	r3, r3, r4
+  91 0042 D469     		ldr	r4, [r2, #28]
+  92 0044 2343     		orrs	r3, r3, r4
+  93 0046 0343     		orrs	r3, r3, r0
+  94 0048 0B60     		str	r3, [r1]
+  95 004a 0020     		movs	r0, #0
+  96 004c 9063     		str	r0, [r2, #56]
+  97 004e 0123     		movs	r3, #1
+  98 0050 82F82130 		strb	r3, [r2, #33]
+  99 0054 82F82000 		strb	r0, [r2, #32]
+ 100 0058 10BC     		pop	{r4}
+ 101 005a 7047     		bx	lr
+ 102              	.L8:
+ 103 005c 0120     		movs	r0, #1
+ 104 005e 7047     		bx	lr
+ 105              	.L14:
+ 106              		.align	2
+ 107              	.L13:
+ 108 0060 F8FFFDBF 		.word	-1073872904
+ 109 0064 CDCCCCCC 		.word	-858993459
+ 110 0068 00000240 		.word	1073872896
+ 112              		.section	.text.HAL_DMA_DeInit,"ax",%progbits
+ 113              		.align	1
+ 114              		.global	HAL_DMA_DeInit
+ 115              		.syntax unified
+ 116              		.thumb
+ 117              		.thumb_func
+ 118              		.fpu softvfp
+ARM GAS  C:\Users\FASCIN~1\AppData\Local\Temp\cc2Ydzbw.s 			page 3
+
+
+ 120              	HAL_DMA_DeInit:
+ 121              		@ args = 0, pretend = 0, frame = 0
+ 122              		@ frame_needed = 0, uses_anonymous_args = 0
+ 123              		@ link register save eliminated.
+ 124 0000 0028     		cmp	r0, #0
+ 125 0002 29D0     		beq	.L17
+ 126 0004 10B4     		push	{r4}
+ 127 0006 0346     		mov	r3, r0
+ 128 0008 0168     		ldr	r1, [r0]
+ 129 000a 0A68     		ldr	r2, [r1]
+ 130 000c 22F00102 		bic	r2, r2, #1
+ 131 0010 0A60     		str	r2, [r1]
+ 132 0012 0268     		ldr	r2, [r0]
+ 133 0014 0020     		movs	r0, #0
+ 134 0016 1060     		str	r0, [r2]
+ 135 0018 1A68     		ldr	r2, [r3]
+ 136 001a 5060     		str	r0, [r2, #4]
+ 137 001c 1A68     		ldr	r2, [r3]
+ 138 001e 9060     		str	r0, [r2, #8]
+ 139 0020 1A68     		ldr	r2, [r3]
+ 140 0022 D060     		str	r0, [r2, #12]
+ 141 0024 1968     		ldr	r1, [r3]
+ 142 0026 0D4A     		ldr	r2, .L22
+ 143 0028 0A44     		add	r2, r2, r1
+ 144 002a 0D49     		ldr	r1, .L22+4
+ 145 002c A1FB0212 		umull	r1, r2, r1, r2
+ 146 0030 1209     		lsrs	r2, r2, #4
+ 147 0032 9200     		lsls	r2, r2, #2
+ 148 0034 1A64     		str	r2, [r3, #64]
+ 149 0036 0B4C     		ldr	r4, .L22+8
+ 150 0038 DC63     		str	r4, [r3, #60]
+ 151 003a 0121     		movs	r1, #1
+ 152 003c 01FA02F2 		lsl	r2, r1, r2
+ 153 0040 6260     		str	r2, [r4, #4]
+ 154 0042 9862     		str	r0, [r3, #40]
+ 155 0044 D862     		str	r0, [r3, #44]
+ 156 0046 1863     		str	r0, [r3, #48]
+ 157 0048 5863     		str	r0, [r3, #52]
+ 158 004a 9863     		str	r0, [r3, #56]
+ 159 004c 83F82100 		strb	r0, [r3, #33]
+ 160 0050 83F82000 		strb	r0, [r3, #32]
+ 161 0054 10BC     		pop	{r4}
+ 162 0056 7047     		bx	lr
+ 163              	.L17:
+ 164 0058 0120     		movs	r0, #1
+ 165 005a 7047     		bx	lr
+ 166              	.L23:
+ 167              		.align	2
+ 168              	.L22:
+ 169 005c F8FFFDBF 		.word	-1073872904
+ 170 0060 CDCCCCCC 		.word	-858993459
+ 171 0064 00000240 		.word	1073872896
+ 173              		.section	.text.HAL_DMA_Start,"ax",%progbits
+ 174              		.align	1
+ 175              		.global	HAL_DMA_Start
+ 176              		.syntax unified
+ 177              		.thumb
+ARM GAS  C:\Users\FASCIN~1\AppData\Local\Temp\cc2Ydzbw.s 			page 4
+
+
+ 178              		.thumb_func
+ 179              		.fpu softvfp
+ 181              	HAL_DMA_Start:
+ 182              		@ args = 0, pretend = 0, frame = 0
+ 183              		@ frame_needed = 0, uses_anonymous_args = 0
+ 184 0000 70B5     		push	{r4, r5, r6, lr}
+ 185 0002 0446     		mov	r4, r0
+ 186 0004 90F82000 		ldrb	r0, [r0, #32]	@ zero_extendqisi2
+ 187 0008 0128     		cmp	r0, #1
+ 188 000a 20D0     		beq	.L27
+ 189 000c 0120     		movs	r0, #1
+ 190 000e 84F82000 		strb	r0, [r4, #32]
+ 191 0012 94F82100 		ldrb	r0, [r4, #33]	@ zero_extendqisi2
+ 192 0016 C0B2     		uxtb	r0, r0
+ 193 0018 0128     		cmp	r0, #1
+ 194 001a 04D0     		beq	.L29
+ 195 001c 0023     		movs	r3, #0
+ 196 001e 84F82030 		strb	r3, [r4, #32]
+ 197 0022 0220     		movs	r0, #2
+ 198              	.L25:
+ 199 0024 70BD     		pop	{r4, r5, r6, pc}
+ 200              	.L29:
+ 201 0026 0220     		movs	r0, #2
+ 202 0028 84F82100 		strb	r0, [r4, #33]
+ 203 002c 0025     		movs	r5, #0
+ 204 002e A563     		str	r5, [r4, #56]
+ 205 0030 2668     		ldr	r6, [r4]
+ 206 0032 3068     		ldr	r0, [r6]
+ 207 0034 20F00100 		bic	r0, r0, #1
+ 208 0038 3060     		str	r0, [r6]
+ 209 003a 2046     		mov	r0, r4
+ 210 003c FFF7FEFF 		bl	DMA_SetConfig
+ 211 0040 2268     		ldr	r2, [r4]
+ 212 0042 1368     		ldr	r3, [r2]
+ 213 0044 43F00103 		orr	r3, r3, #1
+ 214 0048 1360     		str	r3, [r2]
+ 215 004a 2846     		mov	r0, r5
+ 216 004c EAE7     		b	.L25
+ 217              	.L27:
+ 218 004e 0220     		movs	r0, #2
+ 219 0050 E8E7     		b	.L25
+ 221              		.section	.text.HAL_DMA_Start_IT,"ax",%progbits
+ 222              		.align	1
+ 223              		.global	HAL_DMA_Start_IT
+ 224              		.syntax unified
+ 225              		.thumb
+ 226              		.thumb_func
+ 227              		.fpu softvfp
+ 229              	HAL_DMA_Start_IT:
+ 230              		@ args = 0, pretend = 0, frame = 0
+ 231              		@ frame_needed = 0, uses_anonymous_args = 0
+ 232 0000 38B5     		push	{r3, r4, r5, lr}
+ 233 0002 0446     		mov	r4, r0
+ 234 0004 90F82000 		ldrb	r0, [r0, #32]	@ zero_extendqisi2
+ 235 0008 0128     		cmp	r0, #1
+ 236 000a 32D0     		beq	.L35
+ 237 000c 0120     		movs	r0, #1
+ARM GAS  C:\Users\FASCIN~1\AppData\Local\Temp\cc2Ydzbw.s 			page 5
+
+
+ 238 000e 84F82000 		strb	r0, [r4, #32]
+ 239 0012 94F82100 		ldrb	r0, [r4, #33]	@ zero_extendqisi2
+ 240 0016 C0B2     		uxtb	r0, r0
+ 241 0018 0128     		cmp	r0, #1
+ 242 001a 04D0     		beq	.L37
+ 243 001c 0023     		movs	r3, #0
+ 244 001e 84F82030 		strb	r3, [r4, #32]
+ 245 0022 0220     		movs	r0, #2
+ 246              	.L31:
+ 247 0024 38BD     		pop	{r3, r4, r5, pc}
+ 248              	.L37:
+ 249 0026 0220     		movs	r0, #2
+ 250 0028 84F82100 		strb	r0, [r4, #33]
+ 251 002c 0020     		movs	r0, #0
+ 252 002e A063     		str	r0, [r4, #56]
+ 253 0030 2568     		ldr	r5, [r4]
+ 254 0032 2868     		ldr	r0, [r5]
+ 255 0034 20F00100 		bic	r0, r0, #1
+ 256 0038 2860     		str	r0, [r5]
+ 257 003a 2046     		mov	r0, r4
+ 258 003c FFF7FEFF 		bl	DMA_SetConfig
+ 259 0040 E36A     		ldr	r3, [r4, #44]
+ 260 0042 5BB1     		cbz	r3, .L33
+ 261 0044 2268     		ldr	r2, [r4]
+ 262 0046 1368     		ldr	r3, [r2]
+ 263 0048 43F00E03 		orr	r3, r3, #14
+ 264 004c 1360     		str	r3, [r2]
+ 265              	.L34:
+ 266 004e 2268     		ldr	r2, [r4]
+ 267 0050 1368     		ldr	r3, [r2]
+ 268 0052 43F00103 		orr	r3, r3, #1
+ 269 0056 1360     		str	r3, [r2]
+ 270 0058 0020     		movs	r0, #0
+ 271 005a E3E7     		b	.L31
+ 272              	.L33:
+ 273 005c 2268     		ldr	r2, [r4]
+ 274 005e 1368     		ldr	r3, [r2]
+ 275 0060 23F00403 		bic	r3, r3, #4
+ 276 0064 1360     		str	r3, [r2]
+ 277 0066 2268     		ldr	r2, [r4]
+ 278 0068 1368     		ldr	r3, [r2]
+ 279 006a 43F00A03 		orr	r3, r3, #10
+ 280 006e 1360     		str	r3, [r2]
+ 281 0070 EDE7     		b	.L34
+ 282              	.L35:
+ 283 0072 0220     		movs	r0, #2
+ 284 0074 D6E7     		b	.L31
+ 286              		.section	.text.HAL_DMA_Abort,"ax",%progbits
+ 287              		.align	1
+ 288              		.global	HAL_DMA_Abort
+ 289              		.syntax unified
+ 290              		.thumb
+ 291              		.thumb_func
+ 292              		.fpu softvfp
+ 294              	HAL_DMA_Abort:
+ 295              		@ args = 0, pretend = 0, frame = 0
+ 296              		@ frame_needed = 0, uses_anonymous_args = 0
+ARM GAS  C:\Users\FASCIN~1\AppData\Local\Temp\cc2Ydzbw.s 			page 6
+
+
+ 297              		@ link register save eliminated.
+ 298 0000 90F82130 		ldrb	r3, [r0, #33]	@ zero_extendqisi2
+ 299 0004 DBB2     		uxtb	r3, r3
+ 300 0006 022B     		cmp	r3, #2
+ 301 0008 06D0     		beq	.L39
+ 302 000a 0423     		movs	r3, #4
+ 303 000c 8363     		str	r3, [r0, #56]
+ 304 000e 0023     		movs	r3, #0
+ 305 0010 80F82030 		strb	r3, [r0, #32]
+ 306 0014 0120     		movs	r0, #1
+ 307 0016 7047     		bx	lr
+ 308              	.L39:
+ 309 0018 0268     		ldr	r2, [r0]
+ 310 001a 1368     		ldr	r3, [r2]
+ 311 001c 23F00E03 		bic	r3, r3, #14
+ 312 0020 1360     		str	r3, [r2]
+ 313 0022 0268     		ldr	r2, [r0]
+ 314 0024 1368     		ldr	r3, [r2]
+ 315 0026 23F00103 		bic	r3, r3, #1
+ 316 002a 1360     		str	r3, [r2]
+ 317 002c 036C     		ldr	r3, [r0, #64]
+ 318 002e C16B     		ldr	r1, [r0, #60]
+ 319 0030 0122     		movs	r2, #1
+ 320 0032 02FA03F3 		lsl	r3, r2, r3
+ 321 0036 4B60     		str	r3, [r1, #4]
+ 322 0038 80F82120 		strb	r2, [r0, #33]
+ 323 003c 0023     		movs	r3, #0
+ 324 003e 80F82030 		strb	r3, [r0, #32]
+ 325 0042 1846     		mov	r0, r3
+ 326 0044 7047     		bx	lr
+ 328              		.section	.text.HAL_DMA_Abort_IT,"ax",%progbits
+ 329              		.align	1
+ 330              		.global	HAL_DMA_Abort_IT
+ 331              		.syntax unified
+ 332              		.thumb
+ 333              		.thumb_func
+ 334              		.fpu softvfp
+ 336              	HAL_DMA_Abort_IT:
+ 337              		@ args = 0, pretend = 0, frame = 0
+ 338              		@ frame_needed = 0, uses_anonymous_args = 0
+ 339 0000 08B5     		push	{r3, lr}
+ 340 0002 90F82130 		ldrb	r3, [r0, #33]	@ zero_extendqisi2
+ 341 0006 DBB2     		uxtb	r3, r3
+ 342 0008 022B     		cmp	r3, #2
+ 343 000a 03D0     		beq	.L42
+ 344 000c 0423     		movs	r3, #4
+ 345 000e 8363     		str	r3, [r0, #56]
+ 346 0010 0120     		movs	r0, #1
+ 347              	.L43:
+ 348 0012 08BD     		pop	{r3, pc}
+ 349              	.L42:
+ 350 0014 0268     		ldr	r2, [r0]
+ 351 0016 1368     		ldr	r3, [r2]
+ 352 0018 23F00E03 		bic	r3, r3, #14
+ 353 001c 1360     		str	r3, [r2]
+ 354 001e 0268     		ldr	r2, [r0]
+ 355 0020 1368     		ldr	r3, [r2]
+ARM GAS  C:\Users\FASCIN~1\AppData\Local\Temp\cc2Ydzbw.s 			page 7
+
+
+ 356 0022 23F00103 		bic	r3, r3, #1
+ 357 0026 1360     		str	r3, [r2]
+ 358 0028 0368     		ldr	r3, [r0]
+ 359 002a 194A     		ldr	r2, .L54
+ 360 002c 9342     		cmp	r3, r2
+ 361 002e 14D0     		beq	.L45
+ 362 0030 1432     		adds	r2, r2, #20
+ 363 0032 9342     		cmp	r3, r2
+ 364 0034 1FD0     		beq	.L46
+ 365 0036 1432     		adds	r2, r2, #20
+ 366 0038 9342     		cmp	r3, r2
+ 367 003a 1ED0     		beq	.L47
+ 368 003c 1432     		adds	r2, r2, #20
+ 369 003e 9342     		cmp	r3, r2
+ 370 0040 1ED0     		beq	.L48
+ 371 0042 1432     		adds	r2, r2, #20
+ 372 0044 9342     		cmp	r3, r2
+ 373 0046 1ED0     		beq	.L49
+ 374 0048 1432     		adds	r2, r2, #20
+ 375 004a 9342     		cmp	r3, r2
+ 376 004c 02D0     		beq	.L53
+ 377 004e 4FF08072 		mov	r2, #16777216
+ 378 0052 03E0     		b	.L44
+ 379              	.L53:
+ 380 0054 4FF48012 		mov	r2, #1048576
+ 381 0058 00E0     		b	.L44
+ 382              	.L45:
+ 383 005a 0122     		movs	r2, #1
+ 384              	.L44:
+ 385 005c 0D4B     		ldr	r3, .L54+4
+ 386 005e 5A60     		str	r2, [r3, #4]
+ 387 0060 0123     		movs	r3, #1
+ 388 0062 80F82130 		strb	r3, [r0, #33]
+ 389 0066 0023     		movs	r3, #0
+ 390 0068 80F82030 		strb	r3, [r0, #32]
+ 391 006c 436B     		ldr	r3, [r0, #52]
+ 392 006e 6BB1     		cbz	r3, .L51
+ 393 0070 9847     		blx	r3
+ 394 0072 0020     		movs	r0, #0
+ 395 0074 CDE7     		b	.L43
+ 396              	.L46:
+ 397 0076 1022     		movs	r2, #16
+ 398 0078 F0E7     		b	.L44
+ 399              	.L47:
+ 400 007a 4FF48072 		mov	r2, #256
+ 401 007e EDE7     		b	.L44
+ 402              	.L48:
+ 403 0080 4FF48052 		mov	r2, #4096
+ 404 0084 EAE7     		b	.L44
+ 405              	.L49:
+ 406 0086 4FF48032 		mov	r2, #65536
+ 407 008a E7E7     		b	.L44
+ 408              	.L51:
+ 409 008c 0020     		movs	r0, #0
+ 410 008e C0E7     		b	.L43
+ 411              	.L55:
+ 412              		.align	2
+ARM GAS  C:\Users\FASCIN~1\AppData\Local\Temp\cc2Ydzbw.s 			page 8
+
+
+ 413              	.L54:
+ 414 0090 08000240 		.word	1073872904
+ 415 0094 00000240 		.word	1073872896
+ 417              		.section	.text.HAL_DMA_PollForTransfer,"ax",%progbits
+ 418              		.align	1
+ 419              		.global	HAL_DMA_PollForTransfer
+ 420              		.syntax unified
+ 421              		.thumb
+ 422              		.thumb_func
+ 423              		.fpu softvfp
+ 425              	HAL_DMA_PollForTransfer:
+ 426              		@ args = 0, pretend = 0, frame = 0
+ 427              		@ frame_needed = 0, uses_anonymous_args = 0
+ 428 0000 2DE9F041 		push	{r4, r5, r6, r7, r8, lr}
+ 429 0004 0446     		mov	r4, r0
+ 430 0006 90F82130 		ldrb	r3, [r0, #33]	@ zero_extendqisi2
+ 431 000a DBB2     		uxtb	r3, r3
+ 432 000c 022B     		cmp	r3, #2
+ 433 000e 07D0     		beq	.L57
+ 434 0010 0423     		movs	r3, #4
+ 435 0012 8363     		str	r3, [r0, #56]
+ 436 0014 0023     		movs	r3, #0
+ 437 0016 80F82030 		strb	r3, [r0, #32]
+ 438 001a 0120     		movs	r0, #1
+ 439              	.L58:
+ 440 001c BDE8F081 		pop	{r4, r5, r6, r7, r8, pc}
+ 441              	.L57:
+ 442 0020 0F46     		mov	r7, r1
+ 443 0022 1546     		mov	r5, r2
+ 444 0024 0368     		ldr	r3, [r0]
+ 445 0026 1A68     		ldr	r2, [r3]
+ 446 0028 12F0200F 		tst	r2, #32
+ 447 002c 15D1     		bne	.L103
+ 448 002e E1B9     		cbnz	r1, .L60
+ 449 0030 7C4A     		ldr	r2, .L112
+ 450 0032 9342     		cmp	r3, r2
+ 451 0034 31D0     		beq	.L72
+ 452 0036 1432     		adds	r2, r2, #20
+ 453 0038 9342     		cmp	r3, r2
+ 454 003a 33D0     		beq	.L73
+ 455 003c 1432     		adds	r2, r2, #20
+ 456 003e 9342     		cmp	r3, r2
+ 457 0040 32D0     		beq	.L74
+ 458 0042 1432     		adds	r2, r2, #20
+ 459 0044 9342     		cmp	r3, r2
+ 460 0046 32D0     		beq	.L75
+ 461 0048 1432     		adds	r2, r2, #20
+ 462 004a 9342     		cmp	r3, r2
+ 463 004c 32D0     		beq	.L76
+ 464 004e 1432     		adds	r2, r2, #20
+ 465 0050 9342     		cmp	r3, r2
+ 466 0052 07D0     		beq	.L104
+ 467 0054 4FF00076 		mov	r6, #33554432
+ 468 0058 20E0     		b	.L61
+ 469              	.L103:
+ 470 005a 4FF48073 		mov	r3, #256
+ 471 005e 8363     		str	r3, [r0, #56]
+ARM GAS  C:\Users\FASCIN~1\AppData\Local\Temp\cc2Ydzbw.s 			page 9
+
+
+ 472 0060 0120     		movs	r0, #1
+ 473 0062 DBE7     		b	.L58
+ 474              	.L104:
+ 475 0064 4FF40016 		mov	r6, #2097152
+ 476 0068 18E0     		b	.L61
+ 477              	.L60:
+ 478 006a 6E4A     		ldr	r2, .L112
+ 479 006c 9342     		cmp	r3, r2
+ 480 006e 24D0     		beq	.L78
+ 481 0070 1432     		adds	r2, r2, #20
+ 482 0072 9342     		cmp	r3, r2
+ 483 0074 23D0     		beq	.L79
+ 484 0076 1432     		adds	r2, r2, #20
+ 485 0078 9342     		cmp	r3, r2
+ 486 007a 22D0     		beq	.L80
+ 487 007c 1432     		adds	r2, r2, #20
+ 488 007e 9342     		cmp	r3, r2
+ 489 0080 22D0     		beq	.L81
+ 490 0082 1432     		adds	r2, r2, #20
+ 491 0084 9342     		cmp	r3, r2
+ 492 0086 22D0     		beq	.L82
+ 493 0088 1432     		adds	r2, r2, #20
+ 494 008a 9342     		cmp	r3, r2
+ 495 008c 02D0     		beq	.L105
+ 496 008e 4FF08066 		mov	r6, #67108864
+ 497 0092 03E0     		b	.L61
+ 498              	.L105:
+ 499 0094 4FF48006 		mov	r6, #4194304
+ 500 0098 00E0     		b	.L61
+ 501              	.L72:
+ 502 009a 0226     		movs	r6, #2
+ 503              	.L61:
+ 504 009c FFF7FEFF 		bl	HAL_GetTick
+ 505 00a0 8046     		mov	r8, r0
+ 506 00a2 20E0     		b	.L65
+ 507              	.L73:
+ 508 00a4 2026     		movs	r6, #32
+ 509 00a6 F9E7     		b	.L61
+ 510              	.L74:
+ 511 00a8 4FF40076 		mov	r6, #512
+ 512 00ac F6E7     		b	.L61
+ 513              	.L75:
+ 514 00ae 4FF40056 		mov	r6, #8192
+ 515 00b2 F3E7     		b	.L61
+ 516              	.L76:
+ 517 00b4 4FF40036 		mov	r6, #131072
+ 518 00b8 F0E7     		b	.L61
+ 519              	.L78:
+ 520 00ba 0426     		movs	r6, #4
+ 521 00bc EEE7     		b	.L61
+ 522              	.L79:
+ 523 00be 4026     		movs	r6, #64
+ 524 00c0 ECE7     		b	.L61
+ 525              	.L80:
+ 526 00c2 4FF48066 		mov	r6, #1024
+ 527 00c6 E9E7     		b	.L61
+ 528              	.L81:
+ARM GAS  C:\Users\FASCIN~1\AppData\Local\Temp\cc2Ydzbw.s 			page 10
+
+
+ 529 00c8 4FF48046 		mov	r6, #16384
+ 530 00cc E6E7     		b	.L61
+ 531              	.L82:
+ 532 00ce 4FF48026 		mov	r6, #262144
+ 533 00d2 E3E7     		b	.L61
+ 534              	.L109:
+ 535 00d4 4FF40003 		mov	r3, #8388608
+ 536 00d8 00E0     		b	.L63
+ 537              	.L84:
+ 538 00da 0823     		movs	r3, #8
+ 539              	.L63:
+ 540 00dc 1A42     		tst	r2, r3
+ 541 00de 29D1     		bne	.L106
+ 542 00e0 B5F1FF3F 		cmp	r5, #-1
+ 543 00e4 35D1     		bne	.L107
+ 544              	.L65:
+ 545 00e6 504B     		ldr	r3, .L112+4
+ 546 00e8 1B68     		ldr	r3, [r3]
+ 547 00ea 3342     		tst	r3, r6
+ 548 00ec 43D1     		bne	.L108
+ 549 00ee 4E4B     		ldr	r3, .L112+4
+ 550 00f0 1A68     		ldr	r2, [r3]
+ 551 00f2 2368     		ldr	r3, [r4]
+ 552 00f4 4B49     		ldr	r1, .L112
+ 553 00f6 8B42     		cmp	r3, r1
+ 554 00f8 EFD0     		beq	.L84
+ 555 00fa 1431     		adds	r1, r1, #20
+ 556 00fc 8B42     		cmp	r3, r1
+ 557 00fe 0ED0     		beq	.L85
+ 558 0100 1431     		adds	r1, r1, #20
+ 559 0102 8B42     		cmp	r3, r1
+ 560 0104 0DD0     		beq	.L86
+ 561 0106 1431     		adds	r1, r1, #20
+ 562 0108 8B42     		cmp	r3, r1
+ 563 010a 0DD0     		beq	.L87
+ 564 010c 1431     		adds	r1, r1, #20
+ 565 010e 8B42     		cmp	r3, r1
+ 566 0110 0DD0     		beq	.L88
+ 567 0112 1431     		adds	r1, r1, #20
+ 568 0114 8B42     		cmp	r3, r1
+ 569 0116 DDD0     		beq	.L109
+ 570 0118 4FF00063 		mov	r3, #134217728
+ 571 011c DEE7     		b	.L63
+ 572              	.L85:
+ 573 011e 8023     		movs	r3, #128
+ 574 0120 DCE7     		b	.L63
+ 575              	.L86:
+ 576 0122 4FF40063 		mov	r3, #2048
+ 577 0126 D9E7     		b	.L63
+ 578              	.L87:
+ 579 0128 4FF40043 		mov	r3, #32768
+ 580 012c D6E7     		b	.L63
+ 581              	.L88:
+ 582 012e 4FF40023 		mov	r3, #524288
+ 583 0132 D3E7     		b	.L63
+ 584              	.L106:
+ 585 0134 236C     		ldr	r3, [r4, #64]
+ARM GAS  C:\Users\FASCIN~1\AppData\Local\Temp\cc2Ydzbw.s 			page 11
+
+
+ 586 0136 E26B     		ldr	r2, [r4, #60]
+ 587 0138 0120     		movs	r0, #1
+ 588 013a 00FA03F3 		lsl	r3, r0, r3
+ 589 013e 5360     		str	r3, [r2, #4]
+ 590 0140 A36B     		ldr	r3, [r4, #56]
+ 591 0142 0343     		orrs	r3, r3, r0
+ 592 0144 A363     		str	r3, [r4, #56]
+ 593 0146 84F82100 		strb	r0, [r4, #33]
+ 594 014a 0023     		movs	r3, #0
+ 595 014c 84F82030 		strb	r3, [r4, #32]
+ 596 0150 64E7     		b	.L58
+ 597              	.L107:
+ 598 0152 2DB1     		cbz	r5, .L66
+ 599 0154 FFF7FEFF 		bl	HAL_GetTick
+ 600 0158 A0EB0800 		sub	r0, r0, r8
+ 601 015c A842     		cmp	r0, r5
+ 602 015e C2D9     		bls	.L65
+ 603              	.L66:
+ 604 0160 A36B     		ldr	r3, [r4, #56]
+ 605 0162 43F02003 		orr	r3, r3, #32
+ 606 0166 A363     		str	r3, [r4, #56]
+ 607 0168 0120     		movs	r0, #1
+ 608 016a 84F82100 		strb	r0, [r4, #33]
+ 609 016e 0023     		movs	r3, #0
+ 610 0170 84F82030 		strb	r3, [r4, #32]
+ 611 0174 52E7     		b	.L58
+ 612              	.L108:
+ 613 0176 6FBB     		cbnz	r7, .L68
+ 614 0178 2368     		ldr	r3, [r4]
+ 615 017a 2A4A     		ldr	r2, .L112
+ 616 017c 9342     		cmp	r3, r2
+ 617 017e 14D0     		beq	.L90
+ 618 0180 1432     		adds	r2, r2, #20
+ 619 0182 9342     		cmp	r3, r2
+ 620 0184 1BD0     		beq	.L91
+ 621 0186 1432     		adds	r2, r2, #20
+ 622 0188 9342     		cmp	r3, r2
+ 623 018a 1AD0     		beq	.L92
+ 624 018c 1432     		adds	r2, r2, #20
+ 625 018e 9342     		cmp	r3, r2
+ 626 0190 1AD0     		beq	.L93
+ 627 0192 1432     		adds	r2, r2, #20
+ 628 0194 9342     		cmp	r3, r2
+ 629 0196 1AD0     		beq	.L94
+ 630 0198 1432     		adds	r2, r2, #20
+ 631 019a 9342     		cmp	r3, r2
+ 632 019c 02D0     		beq	.L110
+ 633 019e 4FF00072 		mov	r2, #33554432
+ 634 01a2 03E0     		b	.L69
+ 635              	.L110:
+ 636 01a4 4FF40012 		mov	r2, #2097152
+ 637 01a8 00E0     		b	.L69
+ 638              	.L90:
+ 639 01aa 0222     		movs	r2, #2
+ 640              	.L69:
+ 641 01ac 1E4B     		ldr	r3, .L112+4
+ 642 01ae 5A60     		str	r2, [r3, #4]
+ARM GAS  C:\Users\FASCIN~1\AppData\Local\Temp\cc2Ydzbw.s 			page 12
+
+
+ 643 01b0 0123     		movs	r3, #1
+ 644 01b2 84F82130 		strb	r3, [r4, #33]
+ 645              	.L70:
+ 646 01b6 0020     		movs	r0, #0
+ 647 01b8 84F82000 		strb	r0, [r4, #32]
+ 648 01bc 2EE7     		b	.L58
+ 649              	.L91:
+ 650 01be 2022     		movs	r2, #32
+ 651 01c0 F4E7     		b	.L69
+ 652              	.L92:
+ 653 01c2 4FF40072 		mov	r2, #512
+ 654 01c6 F1E7     		b	.L69
+ 655              	.L93:
+ 656 01c8 4FF40052 		mov	r2, #8192
+ 657 01cc EEE7     		b	.L69
+ 658              	.L94:
+ 659 01ce 4FF40032 		mov	r2, #131072
+ 660 01d2 EBE7     		b	.L69
+ 661              	.L68:
+ 662 01d4 2368     		ldr	r3, [r4]
+ 663 01d6 134A     		ldr	r2, .L112
+ 664 01d8 9342     		cmp	r3, r2
+ 665 01da 14D0     		beq	.L96
+ 666 01dc 1432     		adds	r2, r2, #20
+ 667 01de 9342     		cmp	r3, r2
+ 668 01e0 15D0     		beq	.L97
+ 669 01e2 1432     		adds	r2, r2, #20
+ 670 01e4 9342     		cmp	r3, r2
+ 671 01e6 14D0     		beq	.L98
+ 672 01e8 1432     		adds	r2, r2, #20
+ 673 01ea 9342     		cmp	r3, r2
+ 674 01ec 14D0     		beq	.L99
+ 675 01ee 1432     		adds	r2, r2, #20
+ 676 01f0 9342     		cmp	r3, r2
+ 677 01f2 14D0     		beq	.L100
+ 678 01f4 1432     		adds	r2, r2, #20
+ 679 01f6 9342     		cmp	r3, r2
+ 680 01f8 02D0     		beq	.L111
+ 681 01fa 4FF08062 		mov	r2, #67108864
+ 682 01fe 03E0     		b	.L71
+ 683              	.L111:
+ 684 0200 4FF48002 		mov	r2, #4194304
+ 685 0204 00E0     		b	.L71
+ 686              	.L96:
+ 687 0206 0422     		movs	r2, #4
+ 688              	.L71:
+ 689 0208 074B     		ldr	r3, .L112+4
+ 690 020a 5A60     		str	r2, [r3, #4]
+ 691 020c D3E7     		b	.L70
+ 692              	.L97:
+ 693 020e 4022     		movs	r2, #64
+ 694 0210 FAE7     		b	.L71
+ 695              	.L98:
+ 696 0212 4FF48062 		mov	r2, #1024
+ 697 0216 F7E7     		b	.L71
+ 698              	.L99:
+ 699 0218 4FF48042 		mov	r2, #16384
+ARM GAS  C:\Users\FASCIN~1\AppData\Local\Temp\cc2Ydzbw.s 			page 13
+
+
+ 700 021c F4E7     		b	.L71
+ 701              	.L100:
+ 702 021e 4FF48022 		mov	r2, #262144
+ 703 0222 F1E7     		b	.L71
+ 704              	.L113:
+ 705              		.align	2
+ 706              	.L112:
+ 707 0224 08000240 		.word	1073872904
+ 708 0228 00000240 		.word	1073872896
+ 710              		.section	.text.HAL_DMA_IRQHandler,"ax",%progbits
+ 711              		.align	1
+ 712              		.global	HAL_DMA_IRQHandler
+ 713              		.syntax unified
+ 714              		.thumb
+ 715              		.thumb_func
+ 716              		.fpu softvfp
+ 718              	HAL_DMA_IRQHandler:
+ 719              		@ args = 0, pretend = 0, frame = 0
+ 720              		@ frame_needed = 0, uses_anonymous_args = 0
+ 721 0000 38B5     		push	{r3, r4, r5, lr}
+ 722 0002 C36B     		ldr	r3, [r0, #60]
+ 723 0004 1A68     		ldr	r2, [r3]
+ 724 0006 0468     		ldr	r4, [r0]
+ 725 0008 2568     		ldr	r5, [r4]
+ 726 000a 016C     		ldr	r1, [r0, #64]
+ 727 000c 0423     		movs	r3, #4
+ 728 000e 8B40     		lsls	r3, r3, r1
+ 729 0010 1342     		tst	r3, r2
+ 730 0012 35D0     		beq	.L115
+ 731 0014 15F0040F 		tst	r5, #4
+ 732 0018 32D0     		beq	.L115
+ 733 001a 2368     		ldr	r3, [r4]
+ 734 001c 13F0200F 		tst	r3, #32
+ 735 0020 03D1     		bne	.L116
+ 736 0022 2368     		ldr	r3, [r4]
+ 737 0024 23F00403 		bic	r3, r3, #4
+ 738 0028 2360     		str	r3, [r4]
+ 739              	.L116:
+ 740 002a 0368     		ldr	r3, [r0]
+ 741 002c 434A     		ldr	r2, .L137
+ 742 002e 9342     		cmp	r3, r2
+ 743 0030 14D0     		beq	.L122
+ 744 0032 1432     		adds	r2, r2, #20
+ 745 0034 9342     		cmp	r3, r2
+ 746 0036 18D0     		beq	.L123
+ 747 0038 1432     		adds	r2, r2, #20
+ 748 003a 9342     		cmp	r3, r2
+ 749 003c 17D0     		beq	.L124
+ 750 003e 1432     		adds	r2, r2, #20
+ 751 0040 9342     		cmp	r3, r2
+ 752 0042 17D0     		beq	.L125
+ 753 0044 1432     		adds	r2, r2, #20
+ 754 0046 9342     		cmp	r3, r2
+ 755 0048 17D0     		beq	.L126
+ 756 004a 1432     		adds	r2, r2, #20
+ 757 004c 9342     		cmp	r3, r2
+ 758 004e 02D0     		beq	.L135
+ARM GAS  C:\Users\FASCIN~1\AppData\Local\Temp\cc2Ydzbw.s 			page 14
+
+
+ 759 0050 4FF08062 		mov	r2, #67108864
+ 760 0054 03E0     		b	.L117
+ 761              	.L135:
+ 762 0056 4FF48002 		mov	r2, #4194304
+ 763 005a 00E0     		b	.L117
+ 764              	.L122:
+ 765 005c 0422     		movs	r2, #4
+ 766              	.L117:
+ 767 005e 384B     		ldr	r3, .L137+4
+ 768 0060 5A60     		str	r2, [r3, #4]
+ 769 0062 C36A     		ldr	r3, [r0, #44]
+ 770 0064 03B1     		cbz	r3, .L114
+ 771 0066 9847     		blx	r3
+ 772              	.L114:
+ 773 0068 38BD     		pop	{r3, r4, r5, pc}
+ 774              	.L123:
+ 775 006a 4022     		movs	r2, #64
+ 776 006c F7E7     		b	.L117
+ 777              	.L124:
+ 778 006e 4FF48062 		mov	r2, #1024
+ 779 0072 F4E7     		b	.L117
+ 780              	.L125:
+ 781 0074 4FF48042 		mov	r2, #16384
+ 782 0078 F1E7     		b	.L117
+ 783              	.L126:
+ 784 007a 4FF48022 		mov	r2, #262144
+ 785 007e EEE7     		b	.L117
+ 786              	.L115:
+ 787 0080 0223     		movs	r3, #2
+ 788 0082 8B40     		lsls	r3, r3, r1
+ 789 0084 1342     		tst	r3, r2
+ 790 0086 3CD0     		beq	.L119
+ 791 0088 15F0020F 		tst	r5, #2
+ 792 008c 39D0     		beq	.L119
+ 793 008e 2368     		ldr	r3, [r4]
+ 794 0090 13F0200F 		tst	r3, #32
+ 795 0094 06D1     		bne	.L120
+ 796 0096 2368     		ldr	r3, [r4]
+ 797 0098 23F00A03 		bic	r3, r3, #10
+ 798 009c 2360     		str	r3, [r4]
+ 799 009e 0123     		movs	r3, #1
+ 800 00a0 80F82130 		strb	r3, [r0, #33]
+ 801              	.L120:
+ 802 00a4 0368     		ldr	r3, [r0]
+ 803 00a6 254A     		ldr	r2, .L137
+ 804 00a8 9342     		cmp	r3, r2
+ 805 00aa 14D0     		beq	.L128
+ 806 00ac 1432     		adds	r2, r2, #20
+ 807 00ae 9342     		cmp	r3, r2
+ 808 00b0 1CD0     		beq	.L129
+ 809 00b2 1432     		adds	r2, r2, #20
+ 810 00b4 9342     		cmp	r3, r2
+ 811 00b6 1BD0     		beq	.L130
+ 812 00b8 1432     		adds	r2, r2, #20
+ 813 00ba 9342     		cmp	r3, r2
+ 814 00bc 1BD0     		beq	.L131
+ 815 00be 1432     		adds	r2, r2, #20
+ARM GAS  C:\Users\FASCIN~1\AppData\Local\Temp\cc2Ydzbw.s 			page 15
+
+
+ 816 00c0 9342     		cmp	r3, r2
+ 817 00c2 1BD0     		beq	.L132
+ 818 00c4 1432     		adds	r2, r2, #20
+ 819 00c6 9342     		cmp	r3, r2
+ 820 00c8 02D0     		beq	.L136
+ 821 00ca 4FF00072 		mov	r2, #33554432
+ 822 00ce 03E0     		b	.L121
+ 823              	.L136:
+ 824 00d0 4FF40012 		mov	r2, #2097152
+ 825 00d4 00E0     		b	.L121
+ 826              	.L128:
+ 827 00d6 0222     		movs	r2, #2
+ 828              	.L121:
+ 829 00d8 194B     		ldr	r3, .L137+4
+ 830 00da 5A60     		str	r2, [r3, #4]
+ 831 00dc 0023     		movs	r3, #0
+ 832 00de 80F82030 		strb	r3, [r0, #32]
+ 833 00e2 836A     		ldr	r3, [r0, #40]
+ 834 00e4 002B     		cmp	r3, #0
+ 835 00e6 BFD0     		beq	.L114
+ 836 00e8 9847     		blx	r3
+ 837 00ea BDE7     		b	.L114
+ 838              	.L129:
+ 839 00ec 2022     		movs	r2, #32
+ 840 00ee F3E7     		b	.L121
+ 841              	.L130:
+ 842 00f0 4FF40072 		mov	r2, #512
+ 843 00f4 F0E7     		b	.L121
+ 844              	.L131:
+ 845 00f6 4FF40052 		mov	r2, #8192
+ 846 00fa EDE7     		b	.L121
+ 847              	.L132:
+ 848 00fc 4FF40032 		mov	r2, #131072
+ 849 0100 EAE7     		b	.L121
+ 850              	.L119:
+ 851 0102 0823     		movs	r3, #8
+ 852 0104 03FA01F1 		lsl	r1, r3, r1
+ 853 0108 1142     		tst	r1, r2
+ 854 010a ADD0     		beq	.L114
+ 855 010c 15F0080F 		tst	r5, #8
+ 856 0110 AAD0     		beq	.L114
+ 857 0112 2368     		ldr	r3, [r4]
+ 858 0114 23F00E03 		bic	r3, r3, #14
+ 859 0118 2360     		str	r3, [r4]
+ 860 011a 026C     		ldr	r2, [r0, #64]
+ 861 011c C16B     		ldr	r1, [r0, #60]
+ 862 011e 0123     		movs	r3, #1
+ 863 0120 03FA02F2 		lsl	r2, r3, r2
+ 864 0124 4A60     		str	r2, [r1, #4]
+ 865 0126 8363     		str	r3, [r0, #56]
+ 866 0128 80F82130 		strb	r3, [r0, #33]
+ 867 012c 0023     		movs	r3, #0
+ 868 012e 80F82030 		strb	r3, [r0, #32]
+ 869 0132 036B     		ldr	r3, [r0, #48]
+ 870 0134 002B     		cmp	r3, #0
+ 871 0136 97D0     		beq	.L114
+ 872 0138 9847     		blx	r3
+ARM GAS  C:\Users\FASCIN~1\AppData\Local\Temp\cc2Ydzbw.s 			page 16
+
+
+ 873 013a 95E7     		b	.L114
+ 874              	.L138:
+ 875              		.align	2
+ 876              	.L137:
+ 877 013c 08000240 		.word	1073872904
+ 878 0140 00000240 		.word	1073872896
+ 880              		.section	.text.HAL_DMA_RegisterCallback,"ax",%progbits
+ 881              		.align	1
+ 882              		.global	HAL_DMA_RegisterCallback
+ 883              		.syntax unified
+ 884              		.thumb
+ 885              		.thumb_func
+ 886              		.fpu softvfp
+ 888              	HAL_DMA_RegisterCallback:
+ 889              		@ args = 0, pretend = 0, frame = 0
+ 890              		@ frame_needed = 0, uses_anonymous_args = 0
+ 891              		@ link register save eliminated.
+ 892 0000 0346     		mov	r3, r0
+ 893 0002 90F82000 		ldrb	r0, [r0, #32]	@ zero_extendqisi2
+ 894 0006 0128     		cmp	r0, #1
+ 895 0008 1ED0     		beq	.L147
+ 896 000a 0120     		movs	r0, #1
+ 897 000c 83F82000 		strb	r0, [r3, #32]
+ 898 0010 93F82100 		ldrb	r0, [r3, #33]	@ zero_extendqisi2
+ 899 0014 C0B2     		uxtb	r0, r0
+ 900 0016 0128     		cmp	r0, #1
+ 901 0018 04D0     		beq	.L149
+ 902 001a 0120     		movs	r0, #1
+ 903              	.L141:
+ 904 001c 0022     		movs	r2, #0
+ 905 001e 83F82020 		strb	r2, [r3, #32]
+ 906 0022 7047     		bx	lr
+ 907              	.L149:
+ 908 0024 0329     		cmp	r1, #3
+ 909 0026 F9D8     		bhi	.L141
+ 910 0028 DFE801F0 		tbb	[pc, r1]
+ 911              	.L143:
+ 912 002c 02       		.byte	(.L146-.L143)/2
+ 913 002d 05       		.byte	(.L145-.L143)/2
+ 914 002e 08       		.byte	(.L144-.L143)/2
+ 915 002f 0B       		.byte	(.L142-.L143)/2
+ 916              		.p2align 1
+ 917              	.L146:
+ 918 0030 9A62     		str	r2, [r3, #40]
+ 919 0032 0846     		mov	r0, r1
+ 920 0034 F2E7     		b	.L141
+ 921              	.L145:
+ 922 0036 DA62     		str	r2, [r3, #44]
+ 923 0038 0020     		movs	r0, #0
+ 924 003a EFE7     		b	.L141
+ 925              	.L144:
+ 926 003c 1A63     		str	r2, [r3, #48]
+ 927 003e 0020     		movs	r0, #0
+ 928 0040 ECE7     		b	.L141
+ 929              	.L142:
+ 930 0042 5A63     		str	r2, [r3, #52]
+ 931 0044 0020     		movs	r0, #0
+ARM GAS  C:\Users\FASCIN~1\AppData\Local\Temp\cc2Ydzbw.s 			page 17
+
+
+ 932 0046 E9E7     		b	.L141
+ 933              	.L147:
+ 934 0048 0220     		movs	r0, #2
+ 935 004a 7047     		bx	lr
+ 937              		.section	.text.HAL_DMA_UnRegisterCallback,"ax",%progbits
+ 938              		.align	1
+ 939              		.global	HAL_DMA_UnRegisterCallback
+ 940              		.syntax unified
+ 941              		.thumb
+ 942              		.thumb_func
+ 943              		.fpu softvfp
+ 945              	HAL_DMA_UnRegisterCallback:
+ 946              		@ args = 0, pretend = 0, frame = 0
+ 947              		@ frame_needed = 0, uses_anonymous_args = 0
+ 948              		@ link register save eliminated.
+ 949 0000 0346     		mov	r3, r0
+ 950 0002 90F82020 		ldrb	r2, [r0, #32]	@ zero_extendqisi2
+ 951 0006 012A     		cmp	r2, #1
+ 952 0008 26D0     		beq	.L159
+ 953 000a 0122     		movs	r2, #1
+ 954 000c 80F82020 		strb	r2, [r0, #32]
+ 955 0010 90F82100 		ldrb	r0, [r0, #33]	@ zero_extendqisi2
+ 956 0014 C0B2     		uxtb	r0, r0
+ 957 0016 9042     		cmp	r0, r2
+ 958 0018 04D0     		beq	.L161
+ 959 001a 0120     		movs	r0, #1
+ 960              	.L152:
+ 961 001c 0022     		movs	r2, #0
+ 962 001e 83F82020 		strb	r2, [r3, #32]
+ 963 0022 7047     		bx	lr
+ 964              	.L161:
+ 965 0024 0429     		cmp	r1, #4
+ 966 0026 F9D8     		bhi	.L152
+ 967 0028 DFE801F0 		tbb	[pc, r1]
+ 968              	.L154:
+ 969 002c 03       		.byte	(.L158-.L154)/2
+ 970 002d 07       		.byte	(.L157-.L154)/2
+ 971 002e 0A       		.byte	(.L156-.L154)/2
+ 972 002f 0D       		.byte	(.L155-.L154)/2
+ 973 0030 10       		.byte	(.L153-.L154)/2
+ 974 0031 00       		.p2align 1
+ 975              	.L158:
+ 976 0032 0022     		movs	r2, #0
+ 977 0034 9A62     		str	r2, [r3, #40]
+ 978 0036 0846     		mov	r0, r1
+ 979 0038 F0E7     		b	.L152
+ 980              	.L157:
+ 981 003a 0020     		movs	r0, #0
+ 982 003c D862     		str	r0, [r3, #44]
+ 983 003e EDE7     		b	.L152
+ 984              	.L156:
+ 985 0040 0020     		movs	r0, #0
+ 986 0042 1863     		str	r0, [r3, #48]
+ 987 0044 EAE7     		b	.L152
+ 988              	.L155:
+ 989 0046 0020     		movs	r0, #0
+ 990 0048 5863     		str	r0, [r3, #52]
+ARM GAS  C:\Users\FASCIN~1\AppData\Local\Temp\cc2Ydzbw.s 			page 18
+
+
+ 991 004a E7E7     		b	.L152
+ 992              	.L153:
+ 993 004c 0020     		movs	r0, #0
+ 994 004e 9862     		str	r0, [r3, #40]
+ 995 0050 D862     		str	r0, [r3, #44]
+ 996 0052 1863     		str	r0, [r3, #48]
+ 997 0054 5863     		str	r0, [r3, #52]
+ 998 0056 E1E7     		b	.L152
+ 999              	.L159:
+ 1000 0058 0220     		movs	r0, #2
+ 1001 005a 7047     		bx	lr
+ 1003              		.section	.text.HAL_DMA_GetState,"ax",%progbits
+ 1004              		.align	1
+ 1005              		.global	HAL_DMA_GetState
+ 1006              		.syntax unified
+ 1007              		.thumb
+ 1008              		.thumb_func
+ 1009              		.fpu softvfp
+ 1011              	HAL_DMA_GetState:
+ 1012              		@ args = 0, pretend = 0, frame = 0
+ 1013              		@ frame_needed = 0, uses_anonymous_args = 0
+ 1014              		@ link register save eliminated.
+ 1015 0000 90F82100 		ldrb	r0, [r0, #33]	@ zero_extendqisi2
+ 1016 0004 7047     		bx	lr
+ 1018              		.section	.text.HAL_DMA_GetError,"ax",%progbits
+ 1019              		.align	1
+ 1020              		.global	HAL_DMA_GetError
+ 1021              		.syntax unified
+ 1022              		.thumb
+ 1023              		.thumb_func
+ 1024              		.fpu softvfp
+ 1026              	HAL_DMA_GetError:
+ 1027              		@ args = 0, pretend = 0, frame = 0
+ 1028              		@ frame_needed = 0, uses_anonymous_args = 0
+ 1029              		@ link register save eliminated.
+ 1030 0000 806B     		ldr	r0, [r0, #56]
+ 1031 0002 7047     		bx	lr
+ 1033              		.ident	"GCC: (GNU Arm Embedded Toolchain 10-2020-q4-major) 10.2.1 20201103 (release)"
+ARM GAS  C:\Users\FASCIN~1\AppData\Local\Temp\cc2Ydzbw.s 			page 19
+
+
+DEFINED SYMBOLS
+                            *ABS*:00000000 stm32f1xx_hal_dma.c
+C:\Users\FASCIN~1\AppData\Local\Temp\cc2Ydzbw.s:14     .text.DMA_SetConfig:00000000 $t
+C:\Users\FASCIN~1\AppData\Local\Temp\cc2Ydzbw.s:21     .text.DMA_SetConfig:00000000 DMA_SetConfig
+C:\Users\FASCIN~1\AppData\Local\Temp\cc2Ydzbw.s:51     .text.HAL_DMA_Init:00000000 $t
+C:\Users\FASCIN~1\AppData\Local\Temp\cc2Ydzbw.s:58     .text.HAL_DMA_Init:00000000 HAL_DMA_Init
+C:\Users\FASCIN~1\AppData\Local\Temp\cc2Ydzbw.s:108    .text.HAL_DMA_Init:00000060 $d
+C:\Users\FASCIN~1\AppData\Local\Temp\cc2Ydzbw.s:113    .text.HAL_DMA_DeInit:00000000 $t
+C:\Users\FASCIN~1\AppData\Local\Temp\cc2Ydzbw.s:120    .text.HAL_DMA_DeInit:00000000 HAL_DMA_DeInit
+C:\Users\FASCIN~1\AppData\Local\Temp\cc2Ydzbw.s:169    .text.HAL_DMA_DeInit:0000005c $d
+C:\Users\FASCIN~1\AppData\Local\Temp\cc2Ydzbw.s:174    .text.HAL_DMA_Start:00000000 $t
+C:\Users\FASCIN~1\AppData\Local\Temp\cc2Ydzbw.s:181    .text.HAL_DMA_Start:00000000 HAL_DMA_Start
+C:\Users\FASCIN~1\AppData\Local\Temp\cc2Ydzbw.s:222    .text.HAL_DMA_Start_IT:00000000 $t
+C:\Users\FASCIN~1\AppData\Local\Temp\cc2Ydzbw.s:229    .text.HAL_DMA_Start_IT:00000000 HAL_DMA_Start_IT
+C:\Users\FASCIN~1\AppData\Local\Temp\cc2Ydzbw.s:287    .text.HAL_DMA_Abort:00000000 $t
+C:\Users\FASCIN~1\AppData\Local\Temp\cc2Ydzbw.s:294    .text.HAL_DMA_Abort:00000000 HAL_DMA_Abort
+C:\Users\FASCIN~1\AppData\Local\Temp\cc2Ydzbw.s:329    .text.HAL_DMA_Abort_IT:00000000 $t
+C:\Users\FASCIN~1\AppData\Local\Temp\cc2Ydzbw.s:336    .text.HAL_DMA_Abort_IT:00000000 HAL_DMA_Abort_IT
+C:\Users\FASCIN~1\AppData\Local\Temp\cc2Ydzbw.s:414    .text.HAL_DMA_Abort_IT:00000090 $d
+C:\Users\FASCIN~1\AppData\Local\Temp\cc2Ydzbw.s:418    .text.HAL_DMA_PollForTransfer:00000000 $t
+C:\Users\FASCIN~1\AppData\Local\Temp\cc2Ydzbw.s:425    .text.HAL_DMA_PollForTransfer:00000000 HAL_DMA_PollForTransfer
+C:\Users\FASCIN~1\AppData\Local\Temp\cc2Ydzbw.s:707    .text.HAL_DMA_PollForTransfer:00000224 $d
+C:\Users\FASCIN~1\AppData\Local\Temp\cc2Ydzbw.s:711    .text.HAL_DMA_IRQHandler:00000000 $t
+C:\Users\FASCIN~1\AppData\Local\Temp\cc2Ydzbw.s:718    .text.HAL_DMA_IRQHandler:00000000 HAL_DMA_IRQHandler
+C:\Users\FASCIN~1\AppData\Local\Temp\cc2Ydzbw.s:877    .text.HAL_DMA_IRQHandler:0000013c $d
+C:\Users\FASCIN~1\AppData\Local\Temp\cc2Ydzbw.s:881    .text.HAL_DMA_RegisterCallback:00000000 $t
+C:\Users\FASCIN~1\AppData\Local\Temp\cc2Ydzbw.s:888    .text.HAL_DMA_RegisterCallback:00000000 HAL_DMA_RegisterCallback
+C:\Users\FASCIN~1\AppData\Local\Temp\cc2Ydzbw.s:912    .text.HAL_DMA_RegisterCallback:0000002c $d
+C:\Users\FASCIN~1\AppData\Local\Temp\cc2Ydzbw.s:916    .text.HAL_DMA_RegisterCallback:00000030 $t
+C:\Users\FASCIN~1\AppData\Local\Temp\cc2Ydzbw.s:938    .text.HAL_DMA_UnRegisterCallback:00000000 $t
+C:\Users\FASCIN~1\AppData\Local\Temp\cc2Ydzbw.s:945    .text.HAL_DMA_UnRegisterCallback:00000000 HAL_DMA_UnRegisterCallback
+C:\Users\FASCIN~1\AppData\Local\Temp\cc2Ydzbw.s:969    .text.HAL_DMA_UnRegisterCallback:0000002c $d
+C:\Users\FASCIN~1\AppData\Local\Temp\cc2Ydzbw.s:1004   .text.HAL_DMA_GetState:00000000 $t
+C:\Users\FASCIN~1\AppData\Local\Temp\cc2Ydzbw.s:1011   .text.HAL_DMA_GetState:00000000 HAL_DMA_GetState
+C:\Users\FASCIN~1\AppData\Local\Temp\cc2Ydzbw.s:1019   .text.HAL_DMA_GetError:00000000 $t
+C:\Users\FASCIN~1\AppData\Local\Temp\cc2Ydzbw.s:1026   .text.HAL_DMA_GetError:00000000 HAL_DMA_GetError
+C:\Users\FASCIN~1\AppData\Local\Temp\cc2Ydzbw.s:974    .text.HAL_DMA_UnRegisterCallback:00000031 $d
+C:\Users\FASCIN~1\AppData\Local\Temp\cc2Ydzbw.s:974    .text.HAL_DMA_UnRegisterCallback:00000032 $t
+
+UNDEFINED SYMBOLS
+HAL_GetTick

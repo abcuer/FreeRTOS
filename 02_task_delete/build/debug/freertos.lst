@@ -1,0 +1,472 @@
+ARM GAS  C:\Users\FASCIN~1\AppData\Local\Temp\ccdIZYPY.s 			page 1
+
+
+   1              		.cpu cortex-m3
+   2              		.eabi_attribute 20, 1
+   3              		.eabi_attribute 21, 1
+   4              		.eabi_attribute 23, 3
+   5              		.eabi_attribute 24, 1
+   6              		.eabi_attribute 25, 1
+   7              		.eabi_attribute 26, 1
+   8              		.eabi_attribute 30, 1
+   9              		.eabi_attribute 34, 1
+  10              		.eabi_attribute 18, 4
+  11              		.file	"freertos.c"
+  12              		.section	.rodata.str1.4,"aMS",%progbits,1
+  13              		.align	2
+  14              	.LC0:
+  15 0000 64656661 		.ascii	"defaultTask\000"
+  15      756C7454 
+  15      61736B00 
+  16              		.align	2
+  17              	.LC2:
+  18 000c 6B65795F 		.ascii	"key_scan\000"
+  18      7363616E 
+  18      00
+  19 0015 000000   		.align	2
+  20              	.LC4:
+  21 0018 6C65645F 		.ascii	"led_green\000"
+  21      67726565 
+  21      6E00
+  22              		.text
+  23              	.Ltext0:
+  24              		.cfi_sections	.debug_frame
+  25              		.section	.text.StartDefaultTask,"ax",%progbits
+  26              		.align	1
+  27              		.global	StartDefaultTask
+  28              		.arch armv7-m
+  29              		.syntax unified
+  30              		.thumb
+  31              		.thumb_func
+  32              		.fpu softvfp
+  34              	StartDefaultTask:
+  35              	.LFB72:
+  36              		.file 1 "Core/Src/freertos.c"
+   1:Core/Src/freertos.c **** /* USER CODE BEGIN Header */
+   2:Core/Src/freertos.c **** /**
+   3:Core/Src/freertos.c ****   ******************************************************************************
+   4:Core/Src/freertos.c ****   * File Name          : freertos.c
+   5:Core/Src/freertos.c ****   * Description        : Code for freertos applications
+   6:Core/Src/freertos.c ****   ******************************************************************************
+   7:Core/Src/freertos.c ****   * @attention
+   8:Core/Src/freertos.c ****   *
+   9:Core/Src/freertos.c ****   * Copyright (c) 2025 STMicroelectronics.
+  10:Core/Src/freertos.c ****   * All rights reserved.
+  11:Core/Src/freertos.c ****   *
+  12:Core/Src/freertos.c ****   * This software is licensed under terms that can be found in the LICENSE file
+  13:Core/Src/freertos.c ****   * in the root directory of this software component.
+  14:Core/Src/freertos.c ****   * If no LICENSE file comes with this software, it is provided AS-IS.
+  15:Core/Src/freertos.c ****   *
+  16:Core/Src/freertos.c ****   ******************************************************************************
+ARM GAS  C:\Users\FASCIN~1\AppData\Local\Temp\ccdIZYPY.s 			page 2
+
+
+  17:Core/Src/freertos.c ****   */
+  18:Core/Src/freertos.c **** /* USER CODE END Header */
+  19:Core/Src/freertos.c **** 
+  20:Core/Src/freertos.c **** /* Includes ------------------------------------------------------------------*/
+  21:Core/Src/freertos.c **** #include "FreeRTOS.h"
+  22:Core/Src/freertos.c **** #include "task.h"
+  23:Core/Src/freertos.c **** #include "main.h"
+  24:Core/Src/freertos.c **** #include "cmsis_os.h"
+  25:Core/Src/freertos.c **** 
+  26:Core/Src/freertos.c **** /* Private includes ----------------------------------------------------------*/
+  27:Core/Src/freertos.c **** /* USER CODE BEGIN Includes */
+  28:Core/Src/freertos.c **** 
+  29:Core/Src/freertos.c **** /* USER CODE END Includes */
+  30:Core/Src/freertos.c **** 
+  31:Core/Src/freertos.c **** /* Private typedef -----------------------------------------------------------*/
+  32:Core/Src/freertos.c **** /* USER CODE BEGIN PTD */
+  33:Core/Src/freertos.c **** 
+  34:Core/Src/freertos.c **** /* USER CODE END PTD */
+  35:Core/Src/freertos.c **** 
+  36:Core/Src/freertos.c **** /* Private define ------------------------------------------------------------*/
+  37:Core/Src/freertos.c **** /* USER CODE BEGIN PD */
+  38:Core/Src/freertos.c **** 
+  39:Core/Src/freertos.c **** /* USER CODE END PD */
+  40:Core/Src/freertos.c **** 
+  41:Core/Src/freertos.c **** /* Private macro -------------------------------------------------------------*/
+  42:Core/Src/freertos.c **** /* USER CODE BEGIN PM */
+  43:Core/Src/freertos.c **** 
+  44:Core/Src/freertos.c **** /* USER CODE END PM */
+  45:Core/Src/freertos.c **** 
+  46:Core/Src/freertos.c **** /* Private variables ---------------------------------------------------------*/
+  47:Core/Src/freertos.c **** /* USER CODE BEGIN Variables */
+  48:Core/Src/freertos.c **** 
+  49:Core/Src/freertos.c **** /* USER CODE END Variables */
+  50:Core/Src/freertos.c **** osThreadId defaultTaskHandle;
+  51:Core/Src/freertos.c **** osThreadId key_scanHandle;
+  52:Core/Src/freertos.c **** osThreadId led_greenHandle;
+  53:Core/Src/freertos.c **** 
+  54:Core/Src/freertos.c **** /* Private function prototypes -----------------------------------------------*/
+  55:Core/Src/freertos.c **** /* USER CODE BEGIN FunctionPrototypes */
+  56:Core/Src/freertos.c **** 
+  57:Core/Src/freertos.c **** /* USER CODE END FunctionPrototypes */
+  58:Core/Src/freertos.c **** 
+  59:Core/Src/freertos.c **** void StartDefaultTask(void const * argument);
+  60:Core/Src/freertos.c **** extern void key_scan_task(void const * argument);
+  61:Core/Src/freertos.c **** extern void led_green_task(void const * argument);
+  62:Core/Src/freertos.c **** 
+  63:Core/Src/freertos.c **** void MX_FREERTOS_Init(void); /* (MISRA C 2004 rule 8.1) */
+  64:Core/Src/freertos.c **** 
+  65:Core/Src/freertos.c **** /* GetIdleTaskMemory prototype (linked to static allocation support) */
+  66:Core/Src/freertos.c **** void vApplicationGetIdleTaskMemory( StaticTask_t **ppxIdleTaskTCBBuffer, StackType_t **ppxIdleTaskS
+  67:Core/Src/freertos.c **** 
+  68:Core/Src/freertos.c **** /* USER CODE BEGIN GET_IDLE_TASK_MEMORY */
+  69:Core/Src/freertos.c **** static StaticTask_t xIdleTaskTCBBuffer;
+  70:Core/Src/freertos.c **** static StackType_t xIdleStack[configMINIMAL_STACK_SIZE];
+  71:Core/Src/freertos.c **** 
+  72:Core/Src/freertos.c **** void vApplicationGetIdleTaskMemory( StaticTask_t **ppxIdleTaskTCBBuffer, StackType_t **ppxIdleTaskS
+  73:Core/Src/freertos.c **** {
+ARM GAS  C:\Users\FASCIN~1\AppData\Local\Temp\ccdIZYPY.s 			page 3
+
+
+  74:Core/Src/freertos.c ****   *ppxIdleTaskTCBBuffer = &xIdleTaskTCBBuffer;
+  75:Core/Src/freertos.c ****   *ppxIdleTaskStackBuffer = &xIdleStack[0];
+  76:Core/Src/freertos.c ****   *pulIdleTaskStackSize = configMINIMAL_STACK_SIZE;
+  77:Core/Src/freertos.c ****   /* place for user code */
+  78:Core/Src/freertos.c **** }
+  79:Core/Src/freertos.c **** /* USER CODE END GET_IDLE_TASK_MEMORY */
+  80:Core/Src/freertos.c **** 
+  81:Core/Src/freertos.c **** /**
+  82:Core/Src/freertos.c ****   * @brief  FreeRTOS initialization
+  83:Core/Src/freertos.c ****   * @param  None
+  84:Core/Src/freertos.c ****   * @retval None
+  85:Core/Src/freertos.c ****   */
+  86:Core/Src/freertos.c **** void MX_FREERTOS_Init(void) {
+  87:Core/Src/freertos.c ****   /* USER CODE BEGIN Init */
+  88:Core/Src/freertos.c **** 
+  89:Core/Src/freertos.c ****   /* USER CODE END Init */
+  90:Core/Src/freertos.c **** 
+  91:Core/Src/freertos.c ****   /* USER CODE BEGIN RTOS_MUTEX */
+  92:Core/Src/freertos.c ****   /* add mutexes, ... */
+  93:Core/Src/freertos.c ****   /* USER CODE END RTOS_MUTEX */
+  94:Core/Src/freertos.c **** 
+  95:Core/Src/freertos.c ****   /* USER CODE BEGIN RTOS_SEMAPHORES */
+  96:Core/Src/freertos.c ****   /* add semaphores, ... */
+  97:Core/Src/freertos.c ****   /* USER CODE END RTOS_SEMAPHORES */
+  98:Core/Src/freertos.c **** 
+  99:Core/Src/freertos.c ****   /* USER CODE BEGIN RTOS_TIMERS */
+ 100:Core/Src/freertos.c ****   /* start timers, add new ones, ... */
+ 101:Core/Src/freertos.c ****   /* USER CODE END RTOS_TIMERS */
+ 102:Core/Src/freertos.c **** 
+ 103:Core/Src/freertos.c ****   /* USER CODE BEGIN RTOS_QUEUES */
+ 104:Core/Src/freertos.c ****   /* add queues, ... */
+ 105:Core/Src/freertos.c ****   /* USER CODE END RTOS_QUEUES */
+ 106:Core/Src/freertos.c **** 
+ 107:Core/Src/freertos.c ****   /* Create the thread(s) */
+ 108:Core/Src/freertos.c ****   /* definition and creation of defaultTask */
+ 109:Core/Src/freertos.c ****   osThreadDef(defaultTask, StartDefaultTask, osPriorityNormal, 0, 128);
+ 110:Core/Src/freertos.c ****   defaultTaskHandle = osThreadCreate(osThread(defaultTask), NULL);
+ 111:Core/Src/freertos.c **** 
+ 112:Core/Src/freertos.c ****   /* definition and creation of key_scan */
+ 113:Core/Src/freertos.c ****   osThreadDef(key_scan, key_scan_task, osPriorityNormal, 0, 128);
+ 114:Core/Src/freertos.c ****   key_scanHandle = osThreadCreate(osThread(key_scan), NULL);
+ 115:Core/Src/freertos.c **** 
+ 116:Core/Src/freertos.c ****   /* definition and creation of led_green */
+ 117:Core/Src/freertos.c ****   osThreadDef(led_green, led_green_task, osPriorityLow, 0, 128);
+ 118:Core/Src/freertos.c ****   led_greenHandle = osThreadCreate(osThread(led_green), NULL);
+ 119:Core/Src/freertos.c **** 
+ 120:Core/Src/freertos.c ****   /* USER CODE BEGIN RTOS_THREADS */
+ 121:Core/Src/freertos.c ****   /* add threads, ... */
+ 122:Core/Src/freertos.c ****   /* USER CODE END RTOS_THREADS */
+ 123:Core/Src/freertos.c **** 
+ 124:Core/Src/freertos.c **** }
+ 125:Core/Src/freertos.c **** 
+ 126:Core/Src/freertos.c **** /* USER CODE BEGIN Header_StartDefaultTask */
+ 127:Core/Src/freertos.c **** /**
+ 128:Core/Src/freertos.c ****   * @brief  Function implementing the defaultTask thread.
+ 129:Core/Src/freertos.c ****   * @param  argument: Not used
+ 130:Core/Src/freertos.c ****   * @retval None
+ARM GAS  C:\Users\FASCIN~1\AppData\Local\Temp\ccdIZYPY.s 			page 4
+
+
+ 131:Core/Src/freertos.c ****   */
+ 132:Core/Src/freertos.c **** /* USER CODE END Header_StartDefaultTask */
+ 133:Core/Src/freertos.c **** void StartDefaultTask(void const * argument)
+ 134:Core/Src/freertos.c **** {
+  37              		.loc 1 134 1 view -0
+  38              		.cfi_startproc
+  39              		@ Volatile: function does not return.
+  40              		@ args = 0, pretend = 0, frame = 0
+  41              		@ frame_needed = 0, uses_anonymous_args = 0
+  42              	.LVL0:
+  43              		.loc 1 134 1 is_stmt 0 view .LVU1
+  44 0000 08B5     		push	{r3, lr}
+  45              		.cfi_def_cfa_offset 8
+  46              		.cfi_offset 3, -8
+  47              		.cfi_offset 14, -4
+  48              	.LVL1:
+  49              	.L2:
+ 135:Core/Src/freertos.c ****   /* USER CODE BEGIN StartDefaultTask */
+ 136:Core/Src/freertos.c ****   /* Infinite loop */
+ 137:Core/Src/freertos.c ****   for(;;)
+  50              		.loc 1 137 3 is_stmt 1 discriminator 1 view .LVU2
+ 138:Core/Src/freertos.c ****   {
+ 139:Core/Src/freertos.c ****     osDelay(1);
+  51              		.loc 1 139 5 discriminator 1 view .LVU3
+  52 0002 0120     		movs	r0, #1
+  53 0004 FFF7FEFF 		bl	osDelay
+  54              	.LVL2:
+ 137:Core/Src/freertos.c ****   {
+  55              		.loc 1 137 8 discriminator 1 view .LVU4
+  56 0008 FBE7     		b	.L2
+  57              		.cfi_endproc
+  58              	.LFE72:
+  60              		.section	.text.vApplicationGetIdleTaskMemory,"ax",%progbits
+  61              		.align	1
+  62              		.global	vApplicationGetIdleTaskMemory
+  63              		.syntax unified
+  64              		.thumb
+  65              		.thumb_func
+  66              		.fpu softvfp
+  68              	vApplicationGetIdleTaskMemory:
+  69              	.LVL3:
+  70              	.LFB70:
+  73:Core/Src/freertos.c ****   *ppxIdleTaskTCBBuffer = &xIdleTaskTCBBuffer;
+  71              		.loc 1 73 1 view -0
+  72              		.cfi_startproc
+  73              		@ args = 0, pretend = 0, frame = 0
+  74              		@ frame_needed = 0, uses_anonymous_args = 0
+  75              		@ link register save eliminated.
+  74:Core/Src/freertos.c ****   *ppxIdleTaskStackBuffer = &xIdleStack[0];
+  76              		.loc 1 74 3 view .LVU6
+  74:Core/Src/freertos.c ****   *ppxIdleTaskStackBuffer = &xIdleStack[0];
+  77              		.loc 1 74 25 is_stmt 0 view .LVU7
+  78 0000 034B     		ldr	r3, .L5
+  79 0002 0360     		str	r3, [r0]
+  75:Core/Src/freertos.c ****   *pulIdleTaskStackSize = configMINIMAL_STACK_SIZE;
+  80              		.loc 1 75 3 is_stmt 1 view .LVU8
+  75:Core/Src/freertos.c ****   *pulIdleTaskStackSize = configMINIMAL_STACK_SIZE;
+ARM GAS  C:\Users\FASCIN~1\AppData\Local\Temp\ccdIZYPY.s 			page 5
+
+
+  81              		.loc 1 75 27 is_stmt 0 view .LVU9
+  82 0004 034B     		ldr	r3, .L5+4
+  83 0006 0B60     		str	r3, [r1]
+  76:Core/Src/freertos.c ****   /* place for user code */
+  84              		.loc 1 76 3 is_stmt 1 view .LVU10
+  76:Core/Src/freertos.c ****   /* place for user code */
+  85              		.loc 1 76 25 is_stmt 0 view .LVU11
+  86 0008 8023     		movs	r3, #128
+  87 000a 1360     		str	r3, [r2]
+  78:Core/Src/freertos.c **** /* USER CODE END GET_IDLE_TASK_MEMORY */
+  88              		.loc 1 78 1 view .LVU12
+  89 000c 7047     		bx	lr
+  90              	.L6:
+  91 000e 00BF     		.align	2
+  92              	.L5:
+  93 0010 00000000 		.word	.LANCHOR0
+  94 0014 00000000 		.word	.LANCHOR1
+  95              		.cfi_endproc
+  96              	.LFE70:
+  98              		.section	.text.MX_FREERTOS_Init,"ax",%progbits
+  99              		.align	1
+ 100              		.global	MX_FREERTOS_Init
+ 101              		.syntax unified
+ 102              		.thumb
+ 103              		.thumb_func
+ 104              		.fpu softvfp
+ 106              	MX_FREERTOS_Init:
+ 107              	.LFB71:
+  86:Core/Src/freertos.c ****   /* USER CODE BEGIN Init */
+ 108              		.loc 1 86 29 is_stmt 1 view -0
+ 109              		.cfi_startproc
+ 110              		@ args = 0, pretend = 0, frame = 88
+ 111              		@ frame_needed = 0, uses_anonymous_args = 0
+ 112 0000 10B5     		push	{r4, lr}
+ 113              		.cfi_def_cfa_offset 8
+ 114              		.cfi_offset 4, -8
+ 115              		.cfi_offset 14, -4
+ 116 0002 96B0     		sub	sp, sp, #88
+ 117              		.cfi_def_cfa_offset 96
+ 109:Core/Src/freertos.c ****   defaultTaskHandle = osThreadCreate(osThread(defaultTask), NULL);
+ 118              		.loc 1 109 3 view .LVU14
+ 119 0004 1B4C     		ldr	r4, .L9
+ 120 0006 0DF13C0C 		add	ip, sp, #60
+ 121 000a A646     		mov	lr, r4
+ 122 000c BEE80F00 		ldmia	lr!, {r0, r1, r2, r3}
+ 123 0010 ACE80F00 		stmia	ip!, {r0, r1, r2, r3}
+ 124 0014 9EE80700 		ldm	lr, {r0, r1, r2}
+ 125 0018 8CE80700 		stm	ip, {r0, r1, r2}
+ 110:Core/Src/freertos.c **** 
+ 126              		.loc 1 110 3 view .LVU15
+ 110:Core/Src/freertos.c **** 
+ 127              		.loc 1 110 23 is_stmt 0 view .LVU16
+ 128 001c 0021     		movs	r1, #0
+ 129 001e 0FA8     		add	r0, sp, #60
+ 130 0020 FFF7FEFF 		bl	osThreadCreate
+ 131              	.LVL4:
+ 110:Core/Src/freertos.c **** 
+ARM GAS  C:\Users\FASCIN~1\AppData\Local\Temp\ccdIZYPY.s 			page 6
+
+
+ 132              		.loc 1 110 21 view .LVU17
+ 133 0024 144B     		ldr	r3, .L9+4
+ 134 0026 1860     		str	r0, [r3]
+ 113:Core/Src/freertos.c ****   key_scanHandle = osThreadCreate(osThread(key_scan), NULL);
+ 135              		.loc 1 113 3 is_stmt 1 view .LVU18
+ 136 0028 0DF1200C 		add	ip, sp, #32
+ 137 002c 04F11C0E 		add	lr, r4, #28
+ 138 0030 BEE80F00 		ldmia	lr!, {r0, r1, r2, r3}
+ 139 0034 ACE80F00 		stmia	ip!, {r0, r1, r2, r3}
+ 140 0038 9EE80700 		ldm	lr, {r0, r1, r2}
+ 141 003c 8CE80700 		stm	ip, {r0, r1, r2}
+ 114:Core/Src/freertos.c **** 
+ 142              		.loc 1 114 3 view .LVU19
+ 114:Core/Src/freertos.c **** 
+ 143              		.loc 1 114 20 is_stmt 0 view .LVU20
+ 144 0040 0021     		movs	r1, #0
+ 145 0042 08A8     		add	r0, sp, #32
+ 146 0044 FFF7FEFF 		bl	osThreadCreate
+ 147              	.LVL5:
+ 114:Core/Src/freertos.c **** 
+ 148              		.loc 1 114 18 view .LVU21
+ 149 0048 0C4B     		ldr	r3, .L9+8
+ 150 004a 1860     		str	r0, [r3]
+ 117:Core/Src/freertos.c ****   led_greenHandle = osThreadCreate(osThread(led_green), NULL);
+ 151              		.loc 1 117 3 is_stmt 1 view .LVU22
+ 152 004c 0DF1040E 		add	lr, sp, #4
+ 153 0050 04F1380C 		add	ip, r4, #56
+ 154 0054 BCE80F00 		ldmia	ip!, {r0, r1, r2, r3}
+ 155 0058 AEE80F00 		stmia	lr!, {r0, r1, r2, r3}
+ 156 005c 9CE80700 		ldm	ip, {r0, r1, r2}
+ 157 0060 8EE80700 		stm	lr, {r0, r1, r2}
+ 118:Core/Src/freertos.c **** 
+ 158              		.loc 1 118 3 view .LVU23
+ 118:Core/Src/freertos.c **** 
+ 159              		.loc 1 118 21 is_stmt 0 view .LVU24
+ 160 0064 0021     		movs	r1, #0
+ 161 0066 01A8     		add	r0, sp, #4
+ 162 0068 FFF7FEFF 		bl	osThreadCreate
+ 163              	.LVL6:
+ 118:Core/Src/freertos.c **** 
+ 164              		.loc 1 118 19 view .LVU25
+ 165 006c 044B     		ldr	r3, .L9+12
+ 166 006e 1860     		str	r0, [r3]
+ 124:Core/Src/freertos.c **** 
+ 167              		.loc 1 124 1 view .LVU26
+ 168 0070 16B0     		add	sp, sp, #88
+ 169              		.cfi_def_cfa_offset 8
+ 170              		@ sp needed
+ 171 0072 10BD     		pop	{r4, pc}
+ 172              	.L10:
+ 173              		.align	2
+ 174              	.L9:
+ 175 0074 00000000 		.word	.LANCHOR2
+ 176 0078 00000000 		.word	.LANCHOR3
+ 177 007c 00000000 		.word	.LANCHOR4
+ 178 0080 00000000 		.word	.LANCHOR5
+ 179              		.cfi_endproc
+ARM GAS  C:\Users\FASCIN~1\AppData\Local\Temp\ccdIZYPY.s 			page 7
+
+
+ 180              	.LFE71:
+ 182              		.global	led_greenHandle
+ 183              		.global	key_scanHandle
+ 184              		.global	defaultTaskHandle
+ 185              		.section	.rodata
+ 186              		.align	2
+ 187              		.set	.LANCHOR2,. + 0
+ 188              	.LC6:
+ 189 0000 00000000 		.word	.LC0
+ 190 0004 00000000 		.word	StartDefaultTask
+ 191 0008 0000     		.short	0
+ 192 000a 0000     		.space	2
+ 193 000c 00000000 		.word	0
+ 194 0010 80000000 		.word	128
+ 195 0014 00000000 		.word	0
+ 196 0018 00000000 		.word	0
+ 197              	.LC7:
+ 198 001c 0C000000 		.word	.LC2
+ 199 0020 00000000 		.word	key_scan_task
+ 200 0024 0000     		.short	0
+ 201 0026 0000     		.space	2
+ 202 0028 00000000 		.word	0
+ 203 002c 80000000 		.word	128
+ 204 0030 00000000 		.word	0
+ 205 0034 00000000 		.word	0
+ 206              	.LC8:
+ 207 0038 18000000 		.word	.LC4
+ 208 003c 00000000 		.word	led_green_task
+ 209 0040 FEFF     		.short	-2
+ 210 0042 0000     		.space	2
+ 211 0044 00000000 		.word	0
+ 212 0048 80000000 		.word	128
+ 213 004c 00000000 		.word	0
+ 214 0050 00000000 		.word	0
+ 215              		.section	.bss.defaultTaskHandle,"aw",%nobits
+ 216              		.align	2
+ 217              		.set	.LANCHOR3,. + 0
+ 220              	defaultTaskHandle:
+ 221 0000 00000000 		.space	4
+ 222              		.section	.bss.key_scanHandle,"aw",%nobits
+ 223              		.align	2
+ 224              		.set	.LANCHOR4,. + 0
+ 227              	key_scanHandle:
+ 228 0000 00000000 		.space	4
+ 229              		.section	.bss.led_greenHandle,"aw",%nobits
+ 230              		.align	2
+ 231              		.set	.LANCHOR5,. + 0
+ 234              	led_greenHandle:
+ 235 0000 00000000 		.space	4
+ 236              		.section	.bss.xIdleStack,"aw",%nobits
+ 237              		.align	2
+ 238              		.set	.LANCHOR1,. + 0
+ 241              	xIdleStack:
+ 242 0000 00000000 		.space	512
+ 242      00000000 
+ 242      00000000 
+ 242      00000000 
+ARM GAS  C:\Users\FASCIN~1\AppData\Local\Temp\ccdIZYPY.s 			page 8
+
+
+ 242      00000000 
+ 243              		.section	.bss.xIdleTaskTCBBuffer,"aw",%nobits
+ 244              		.align	2
+ 245              		.set	.LANCHOR0,. + 0
+ 248              	xIdleTaskTCBBuffer:
+ 249 0000 00000000 		.space	84
+ 249      00000000 
+ 249      00000000 
+ 249      00000000 
+ 249      00000000 
+ 250              		.text
+ 251              	.Letext0:
+ 252              		.file 2 "c:\\users\\fascinating_sea\\.eide\\tools\\gcc_arm\\arm-none-eabi\\include\\machine\\_defa
+ 253              		.file 3 "c:\\users\\fascinating_sea\\.eide\\tools\\gcc_arm\\arm-none-eabi\\include\\sys\\_stdint.h
+ 254              		.file 4 "Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM3/portmacro.h"
+ 255              		.file 5 "Middlewares/Third_Party/FreeRTOS/Source/include/FreeRTOS.h"
+ 256              		.file 6 "Middlewares/Third_Party/FreeRTOS/Source/include/task.h"
+ 257              		.file 7 "Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS/cmsis_os.h"
+ARM GAS  C:\Users\FASCIN~1\AppData\Local\Temp\ccdIZYPY.s 			page 9
+
+
+DEFINED SYMBOLS
+                            *ABS*:00000000 freertos.c
+C:\Users\FASCIN~1\AppData\Local\Temp\ccdIZYPY.s:13     .rodata.str1.4:00000000 $d
+C:\Users\FASCIN~1\AppData\Local\Temp\ccdIZYPY.s:26     .text.StartDefaultTask:00000000 $t
+C:\Users\FASCIN~1\AppData\Local\Temp\ccdIZYPY.s:34     .text.StartDefaultTask:00000000 StartDefaultTask
+C:\Users\FASCIN~1\AppData\Local\Temp\ccdIZYPY.s:61     .text.vApplicationGetIdleTaskMemory:00000000 $t
+C:\Users\FASCIN~1\AppData\Local\Temp\ccdIZYPY.s:68     .text.vApplicationGetIdleTaskMemory:00000000 vApplicationGetIdleTaskMemory
+C:\Users\FASCIN~1\AppData\Local\Temp\ccdIZYPY.s:93     .text.vApplicationGetIdleTaskMemory:00000010 $d
+C:\Users\FASCIN~1\AppData\Local\Temp\ccdIZYPY.s:99     .text.MX_FREERTOS_Init:00000000 $t
+C:\Users\FASCIN~1\AppData\Local\Temp\ccdIZYPY.s:106    .text.MX_FREERTOS_Init:00000000 MX_FREERTOS_Init
+C:\Users\FASCIN~1\AppData\Local\Temp\ccdIZYPY.s:175    .text.MX_FREERTOS_Init:00000074 $d
+C:\Users\FASCIN~1\AppData\Local\Temp\ccdIZYPY.s:234    .bss.led_greenHandle:00000000 led_greenHandle
+C:\Users\FASCIN~1\AppData\Local\Temp\ccdIZYPY.s:227    .bss.key_scanHandle:00000000 key_scanHandle
+C:\Users\FASCIN~1\AppData\Local\Temp\ccdIZYPY.s:220    .bss.defaultTaskHandle:00000000 defaultTaskHandle
+C:\Users\FASCIN~1\AppData\Local\Temp\ccdIZYPY.s:186    .rodata:00000000 $d
+C:\Users\FASCIN~1\AppData\Local\Temp\ccdIZYPY.s:216    .bss.defaultTaskHandle:00000000 $d
+C:\Users\FASCIN~1\AppData\Local\Temp\ccdIZYPY.s:223    .bss.key_scanHandle:00000000 $d
+C:\Users\FASCIN~1\AppData\Local\Temp\ccdIZYPY.s:230    .bss.led_greenHandle:00000000 $d
+C:\Users\FASCIN~1\AppData\Local\Temp\ccdIZYPY.s:237    .bss.xIdleStack:00000000 $d
+C:\Users\FASCIN~1\AppData\Local\Temp\ccdIZYPY.s:241    .bss.xIdleStack:00000000 xIdleStack
+C:\Users\FASCIN~1\AppData\Local\Temp\ccdIZYPY.s:244    .bss.xIdleTaskTCBBuffer:00000000 $d
+C:\Users\FASCIN~1\AppData\Local\Temp\ccdIZYPY.s:248    .bss.xIdleTaskTCBBuffer:00000000 xIdleTaskTCBBuffer
+
+UNDEFINED SYMBOLS
+osDelay
+osThreadCreate
+key_scan_task
+led_green_task

@@ -1,0 +1,1150 @@
+ARM GAS  C:\Users\FASCIN~1\AppData\Local\Temp\ccWLTOhY.s 			page 1
+
+
+   1              		.cpu cortex-m3
+   2              		.eabi_attribute 20, 1
+   3              		.eabi_attribute 21, 1
+   4              		.eabi_attribute 23, 3
+   5              		.eabi_attribute 24, 1
+   6              		.eabi_attribute 25, 1
+   7              		.eabi_attribute 26, 1
+   8              		.eabi_attribute 30, 1
+   9              		.eabi_attribute 34, 1
+  10              		.eabi_attribute 18, 4
+  11              		.file	"OLED.c"
+  12              		.text
+  13              		.section	.text.OLED_I2C_Init,"ax",%progbits
+  14              		.align	1
+  15              		.global	OLED_I2C_Init
+  16              		.arch armv7-m
+  17              		.syntax unified
+  18              		.thumb
+  19              		.thumb_func
+  20              		.fpu softvfp
+  22              	OLED_I2C_Init:
+  23              		@ args = 0, pretend = 0, frame = 0
+  24              		@ frame_needed = 0, uses_anonymous_args = 0
+  25 0000 10B5     		push	{r4, lr}
+  26 0002 074C     		ldr	r4, .L3
+  27 0004 0122     		movs	r2, #1
+  28 0006 4FF48071 		mov	r1, #256
+  29 000a 2046     		mov	r0, r4
+  30 000c FFF7FEFF 		bl	HAL_GPIO_WritePin
+  31 0010 0122     		movs	r2, #1
+  32 0012 4FF40071 		mov	r1, #512
+  33 0016 2046     		mov	r0, r4
+  34 0018 FFF7FEFF 		bl	HAL_GPIO_WritePin
+  35 001c 10BD     		pop	{r4, pc}
+  36              	.L4:
+  37 001e 00BF     		.align	2
+  38              	.L3:
+  39 0020 000C0140 		.word	1073810432
+  41              		.section	.text.OLED_I2C_Start,"ax",%progbits
+  42              		.align	1
+  43              		.global	OLED_I2C_Start
+  44              		.syntax unified
+  45              		.thumb
+  46              		.thumb_func
+  47              		.fpu softvfp
+  49              	OLED_I2C_Start:
+  50              		@ args = 0, pretend = 0, frame = 0
+  51              		@ frame_needed = 0, uses_anonymous_args = 0
+  52 0000 10B5     		push	{r4, lr}
+  53 0002 0D4C     		ldr	r4, .L7
+  54 0004 0122     		movs	r2, #1
+  55 0006 4FF40071 		mov	r1, #512
+  56 000a 2046     		mov	r0, r4
+  57 000c FFF7FEFF 		bl	HAL_GPIO_WritePin
+  58 0010 0122     		movs	r2, #1
+  59 0012 4FF48071 		mov	r1, #256
+  60 0016 2046     		mov	r0, r4
+ARM GAS  C:\Users\FASCIN~1\AppData\Local\Temp\ccWLTOhY.s 			page 2
+
+
+  61 0018 FFF7FEFF 		bl	HAL_GPIO_WritePin
+  62 001c 0022     		movs	r2, #0
+  63 001e 4FF40071 		mov	r1, #512
+  64 0022 2046     		mov	r0, r4
+  65 0024 FFF7FEFF 		bl	HAL_GPIO_WritePin
+  66 0028 0022     		movs	r2, #0
+  67 002a 4FF48071 		mov	r1, #256
+  68 002e 2046     		mov	r0, r4
+  69 0030 FFF7FEFF 		bl	HAL_GPIO_WritePin
+  70 0034 10BD     		pop	{r4, pc}
+  71              	.L8:
+  72 0036 00BF     		.align	2
+  73              	.L7:
+  74 0038 000C0140 		.word	1073810432
+  76              		.section	.text.OLED_I2C_Stop,"ax",%progbits
+  77              		.align	1
+  78              		.global	OLED_I2C_Stop
+  79              		.syntax unified
+  80              		.thumb
+  81              		.thumb_func
+  82              		.fpu softvfp
+  84              	OLED_I2C_Stop:
+  85              		@ args = 0, pretend = 0, frame = 0
+  86              		@ frame_needed = 0, uses_anonymous_args = 0
+  87 0000 10B5     		push	{r4, lr}
+  88 0002 0A4C     		ldr	r4, .L11
+  89 0004 0022     		movs	r2, #0
+  90 0006 4FF40071 		mov	r1, #512
+  91 000a 2046     		mov	r0, r4
+  92 000c FFF7FEFF 		bl	HAL_GPIO_WritePin
+  93 0010 0122     		movs	r2, #1
+  94 0012 4FF48071 		mov	r1, #256
+  95 0016 2046     		mov	r0, r4
+  96 0018 FFF7FEFF 		bl	HAL_GPIO_WritePin
+  97 001c 0122     		movs	r2, #1
+  98 001e 4FF40071 		mov	r1, #512
+  99 0022 2046     		mov	r0, r4
+ 100 0024 FFF7FEFF 		bl	HAL_GPIO_WritePin
+ 101 0028 10BD     		pop	{r4, pc}
+ 102              	.L12:
+ 103 002a 00BF     		.align	2
+ 104              	.L11:
+ 105 002c 000C0140 		.word	1073810432
+ 107              		.section	.text.OLED_I2C_SendByte,"ax",%progbits
+ 108              		.align	1
+ 109              		.global	OLED_I2C_SendByte
+ 110              		.syntax unified
+ 111              		.thumb
+ 112              		.thumb_func
+ 113              		.fpu softvfp
+ 115              	OLED_I2C_SendByte:
+ 116              		@ args = 0, pretend = 0, frame = 0
+ 117              		@ frame_needed = 0, uses_anonymous_args = 0
+ 118 0000 70B5     		push	{r4, r5, r6, lr}
+ 119 0002 0646     		mov	r6, r0
+ 120 0004 0024     		movs	r4, #0
+ 121 0006 19E0     		b	.L14
+ARM GAS  C:\Users\FASCIN~1\AppData\Local\Temp\ccWLTOhY.s 			page 3
+
+
+ 122              	.L15:
+ 123 0008 8023     		movs	r3, #128
+ 124 000a 2341     		asrs	r3, r3, r4
+ 125 000c 1E42     		tst	r6, r3
+ 126 000e 134D     		ldr	r5, .L17
+ 127 0010 14BF     		ite	ne
+ 128 0012 0122     		movne	r2, #1
+ 129 0014 0022     		moveq	r2, #0
+ 130 0016 4FF40071 		mov	r1, #512
+ 131 001a 2846     		mov	r0, r5
+ 132 001c FFF7FEFF 		bl	HAL_GPIO_WritePin
+ 133 0020 0122     		movs	r2, #1
+ 134 0022 4FF48071 		mov	r1, #256
+ 135 0026 2846     		mov	r0, r5
+ 136 0028 FFF7FEFF 		bl	HAL_GPIO_WritePin
+ 137 002c 0022     		movs	r2, #0
+ 138 002e 4FF48071 		mov	r1, #256
+ 139 0032 2846     		mov	r0, r5
+ 140 0034 FFF7FEFF 		bl	HAL_GPIO_WritePin
+ 141 0038 0134     		adds	r4, r4, #1
+ 142 003a E4B2     		uxtb	r4, r4
+ 143              	.L14:
+ 144 003c 072C     		cmp	r4, #7
+ 145 003e E3D9     		bls	.L15
+ 146 0040 064C     		ldr	r4, .L17
+ 147 0042 0122     		movs	r2, #1
+ 148 0044 4FF48071 		mov	r1, #256
+ 149 0048 2046     		mov	r0, r4
+ 150 004a FFF7FEFF 		bl	HAL_GPIO_WritePin
+ 151 004e 0022     		movs	r2, #0
+ 152 0050 4FF48071 		mov	r1, #256
+ 153 0054 2046     		mov	r0, r4
+ 154 0056 FFF7FEFF 		bl	HAL_GPIO_WritePin
+ 155 005a 70BD     		pop	{r4, r5, r6, pc}
+ 156              	.L18:
+ 157              		.align	2
+ 158              	.L17:
+ 159 005c 000C0140 		.word	1073810432
+ 161              		.section	.text.OLED_WriteCommand,"ax",%progbits
+ 162              		.align	1
+ 163              		.global	OLED_WriteCommand
+ 164              		.syntax unified
+ 165              		.thumb
+ 166              		.thumb_func
+ 167              		.fpu softvfp
+ 169              	OLED_WriteCommand:
+ 170              		@ args = 0, pretend = 0, frame = 0
+ 171              		@ frame_needed = 0, uses_anonymous_args = 0
+ 172 0000 10B5     		push	{r4, lr}
+ 173 0002 0446     		mov	r4, r0
+ 174 0004 FFF7FEFF 		bl	OLED_I2C_Start
+ 175 0008 7820     		movs	r0, #120
+ 176 000a FFF7FEFF 		bl	OLED_I2C_SendByte
+ 177 000e 0020     		movs	r0, #0
+ 178 0010 FFF7FEFF 		bl	OLED_I2C_SendByte
+ 179 0014 2046     		mov	r0, r4
+ 180 0016 FFF7FEFF 		bl	OLED_I2C_SendByte
+ARM GAS  C:\Users\FASCIN~1\AppData\Local\Temp\ccWLTOhY.s 			page 4
+
+
+ 181 001a FFF7FEFF 		bl	OLED_I2C_Stop
+ 182 001e 10BD     		pop	{r4, pc}
+ 184              		.section	.text.OLED_WriteData,"ax",%progbits
+ 185              		.align	1
+ 186              		.global	OLED_WriteData
+ 187              		.syntax unified
+ 188              		.thumb
+ 189              		.thumb_func
+ 190              		.fpu softvfp
+ 192              	OLED_WriteData:
+ 193              		@ args = 0, pretend = 0, frame = 0
+ 194              		@ frame_needed = 0, uses_anonymous_args = 0
+ 195 0000 10B5     		push	{r4, lr}
+ 196 0002 0446     		mov	r4, r0
+ 197 0004 FFF7FEFF 		bl	OLED_I2C_Start
+ 198 0008 7820     		movs	r0, #120
+ 199 000a FFF7FEFF 		bl	OLED_I2C_SendByte
+ 200 000e 4020     		movs	r0, #64
+ 201 0010 FFF7FEFF 		bl	OLED_I2C_SendByte
+ 202 0014 2046     		mov	r0, r4
+ 203 0016 FFF7FEFF 		bl	OLED_I2C_SendByte
+ 204 001a FFF7FEFF 		bl	OLED_I2C_Stop
+ 205 001e 10BD     		pop	{r4, pc}
+ 207              		.section	.text.OLED_SetCursor,"ax",%progbits
+ 208              		.align	1
+ 209              		.global	OLED_SetCursor
+ 210              		.syntax unified
+ 211              		.thumb
+ 212              		.thumb_func
+ 213              		.fpu softvfp
+ 215              	OLED_SetCursor:
+ 216              		@ args = 0, pretend = 0, frame = 0
+ 217              		@ frame_needed = 0, uses_anonymous_args = 0
+ 218 0000 10B5     		push	{r4, lr}
+ 219 0002 0C46     		mov	r4, r1
+ 220 0004 40F0B000 		orr	r0, r0, #176
+ 221 0008 FFF7FEFF 		bl	OLED_WriteCommand
+ 222 000c 2009     		lsrs	r0, r4, #4
+ 223 000e 40F01000 		orr	r0, r0, #16
+ 224 0012 FFF7FEFF 		bl	OLED_WriteCommand
+ 225 0016 04F00F00 		and	r0, r4, #15
+ 226 001a FFF7FEFF 		bl	OLED_WriteCommand
+ 227 001e 10BD     		pop	{r4, pc}
+ 229              		.section	.text.OLED_Clear,"ax",%progbits
+ 230              		.align	1
+ 231              		.global	OLED_Clear
+ 232              		.syntax unified
+ 233              		.thumb
+ 234              		.thumb_func
+ 235              		.fpu softvfp
+ 237              	OLED_Clear:
+ 238              		@ args = 0, pretend = 0, frame = 0
+ 239              		@ frame_needed = 0, uses_anonymous_args = 0
+ 240 0000 38B5     		push	{r3, r4, r5, lr}
+ 241 0002 0025     		movs	r5, #0
+ 242 0004 09E0     		b	.L26
+ 243              	.L28:
+ARM GAS  C:\Users\FASCIN~1\AppData\Local\Temp\ccWLTOhY.s 			page 5
+
+
+ 244 0006 0020     		movs	r0, #0
+ 245 0008 FFF7FEFF 		bl	OLED_WriteData
+ 246 000c 0134     		adds	r4, r4, #1
+ 247 000e E4B2     		uxtb	r4, r4
+ 248              	.L27:
+ 249 0010 14F0800F 		tst	r4, #128
+ 250 0014 F7D0     		beq	.L28
+ 251 0016 0135     		adds	r5, r5, #1
+ 252 0018 EDB2     		uxtb	r5, r5
+ 253              	.L26:
+ 254 001a 072D     		cmp	r5, #7
+ 255 001c 05D8     		bhi	.L31
+ 256 001e 0021     		movs	r1, #0
+ 257 0020 2846     		mov	r0, r5
+ 258 0022 FFF7FEFF 		bl	OLED_SetCursor
+ 259 0026 0024     		movs	r4, #0
+ 260 0028 F2E7     		b	.L27
+ 261              	.L31:
+ 262 002a 38BD     		pop	{r3, r4, r5, pc}
+ 264              		.section	.text.OLED_ShowChar,"ax",%progbits
+ 265              		.align	1
+ 266              		.global	OLED_ShowChar
+ 267              		.syntax unified
+ 268              		.thumb
+ 269              		.thumb_func
+ 270              		.fpu softvfp
+ 272              	OLED_ShowChar:
+ 273              		@ args = 0, pretend = 0, frame = 0
+ 274              		@ frame_needed = 0, uses_anonymous_args = 0
+ 275 0000 F8B5     		push	{r3, r4, r5, r6, r7, lr}
+ 276 0002 1546     		mov	r5, r2
+ 277 0004 461E     		subs	r6, r0, #1
+ 278 0006 7600     		lsls	r6, r6, #1
+ 279 0008 F6B2     		uxtb	r6, r6
+ 280 000a 4F1E     		subs	r7, r1, #1
+ 281 000c FF00     		lsls	r7, r7, #3
+ 282 000e FFB2     		uxtb	r7, r7
+ 283 0010 3946     		mov	r1, r7
+ 284 0012 3046     		mov	r0, r6
+ 285 0014 FFF7FEFF 		bl	OLED_SetCursor
+ 286 0018 0024     		movs	r4, #0
+ 287 001a 09E0     		b	.L33
+ 288              	.L34:
+ 289 001c A5F12003 		sub	r3, r5, #32
+ 290 0020 0F4A     		ldr	r2, .L38
+ 291 0022 02EB0313 		add	r3, r2, r3, lsl #4
+ 292 0026 185D     		ldrb	r0, [r3, r4]	@ zero_extendqisi2
+ 293 0028 FFF7FEFF 		bl	OLED_WriteData
+ 294 002c 0134     		adds	r4, r4, #1
+ 295 002e E4B2     		uxtb	r4, r4
+ 296              	.L33:
+ 297 0030 072C     		cmp	r4, #7
+ 298 0032 F3D9     		bls	.L34
+ 299 0034 701C     		adds	r0, r6, #1
+ 300 0036 3946     		mov	r1, r7
+ 301 0038 C0B2     		uxtb	r0, r0
+ 302 003a FFF7FEFF 		bl	OLED_SetCursor
+ARM GAS  C:\Users\FASCIN~1\AppData\Local\Temp\ccWLTOhY.s 			page 6
+
+
+ 303 003e 0024     		movs	r4, #0
+ 304 0040 0BE0     		b	.L35
+ 305              	.L36:
+ 306 0042 A5F12003 		sub	r3, r5, #32
+ 307 0046 04F10802 		add	r2, r4, #8
+ 308 004a 0549     		ldr	r1, .L38
+ 309 004c 01EB0313 		add	r3, r1, r3, lsl #4
+ 310 0050 985C     		ldrb	r0, [r3, r2]	@ zero_extendqisi2
+ 311 0052 FFF7FEFF 		bl	OLED_WriteData
+ 312 0056 0134     		adds	r4, r4, #1
+ 313 0058 E4B2     		uxtb	r4, r4
+ 314              	.L35:
+ 315 005a 072C     		cmp	r4, #7
+ 316 005c F1D9     		bls	.L36
+ 317 005e F8BD     		pop	{r3, r4, r5, r6, r7, pc}
+ 318              	.L39:
+ 319              		.align	2
+ 320              	.L38:
+ 321 0060 00000000 		.word	.LANCHOR0
+ 323              		.section	.text.OLED_ShowString,"ax",%progbits
+ 324              		.align	1
+ 325              		.global	OLED_ShowString
+ 326              		.syntax unified
+ 327              		.thumb
+ 328              		.thumb_func
+ 329              		.fpu softvfp
+ 331              	OLED_ShowString:
+ 332              		@ args = 0, pretend = 0, frame = 0
+ 333              		@ frame_needed = 0, uses_anonymous_args = 0
+ 334 0000 F8B5     		push	{r3, r4, r5, r6, r7, lr}
+ 335 0002 0746     		mov	r7, r0
+ 336 0004 0E46     		mov	r6, r1
+ 337 0006 1546     		mov	r5, r2
+ 338 0008 0024     		movs	r4, #0
+ 339 000a 06E0     		b	.L41
+ 340              	.L42:
+ 341 000c A119     		adds	r1, r4, r6
+ 342 000e C9B2     		uxtb	r1, r1
+ 343 0010 3846     		mov	r0, r7
+ 344 0012 FFF7FEFF 		bl	OLED_ShowChar
+ 345 0016 0134     		adds	r4, r4, #1
+ 346 0018 E4B2     		uxtb	r4, r4
+ 347              	.L41:
+ 348 001a 2A5D     		ldrb	r2, [r5, r4]	@ zero_extendqisi2
+ 349 001c 002A     		cmp	r2, #0
+ 350 001e F5D1     		bne	.L42
+ 351 0020 F8BD     		pop	{r3, r4, r5, r6, r7, pc}
+ 353              		.section	.text.OLED_Pow,"ax",%progbits
+ 354              		.align	1
+ 355              		.global	OLED_Pow
+ 356              		.syntax unified
+ 357              		.thumb
+ 358              		.thumb_func
+ 359              		.fpu softvfp
+ 361              	OLED_Pow:
+ 362              		@ args = 0, pretend = 0, frame = 0
+ 363              		@ frame_needed = 0, uses_anonymous_args = 0
+ARM GAS  C:\Users\FASCIN~1\AppData\Local\Temp\ccWLTOhY.s 			page 7
+
+
+ 364              		@ link register save eliminated.
+ 365 0000 0246     		mov	r2, r0
+ 366 0002 0120     		movs	r0, #1
+ 367 0004 02E0     		b	.L45
+ 368              	.L46:
+ 369 0006 02FB00F0 		mul	r0, r2, r0
+ 370 000a 1946     		mov	r1, r3
+ 371              	.L45:
+ 372 000c 4B1E     		subs	r3, r1, #1
+ 373 000e 0029     		cmp	r1, #0
+ 374 0010 F9D1     		bne	.L46
+ 375 0012 7047     		bx	lr
+ 377              		.section	.text.OLED_ShowNum,"ax",%progbits
+ 378              		.align	1
+ 379              		.global	OLED_ShowNum
+ 380              		.syntax unified
+ 381              		.thumb
+ 382              		.thumb_func
+ 383              		.fpu softvfp
+ 385              	OLED_ShowNum:
+ 386              		@ args = 0, pretend = 0, frame = 0
+ 387              		@ frame_needed = 0, uses_anonymous_args = 0
+ 388 0000 2DE9F843 		push	{r3, r4, r5, r6, r7, r8, r9, lr}
+ 389 0004 8146     		mov	r9, r0
+ 390 0006 8846     		mov	r8, r1
+ 391 0008 1746     		mov	r7, r2
+ 392 000a 1E46     		mov	r6, r3
+ 393 000c 0024     		movs	r4, #0
+ 394 000e 19E0     		b	.L48
+ 395              	.L49:
+ 396 0010 04EB0805 		add	r5, r4, r8
+ 397 0014 EDB2     		uxtb	r5, r5
+ 398 0016 311B     		subs	r1, r6, r4
+ 399 0018 0139     		subs	r1, r1, #1
+ 400 001a 0A20     		movs	r0, #10
+ 401 001c FFF7FEFF 		bl	OLED_Pow
+ 402 0020 B7FBF0F0 		udiv	r0, r7, r0
+ 403 0024 094A     		ldr	r2, .L51
+ 404 0026 A2FB0032 		umull	r3, r2, r2, r0
+ 405 002a D208     		lsrs	r2, r2, #3
+ 406 002c 02EB8202 		add	r2, r2, r2, lsl #2
+ 407 0030 A0EB4202 		sub	r2, r0, r2, lsl #1
+ 408 0034 3032     		adds	r2, r2, #48
+ 409 0036 D2B2     		uxtb	r2, r2
+ 410 0038 2946     		mov	r1, r5
+ 411 003a 4846     		mov	r0, r9
+ 412 003c FFF7FEFF 		bl	OLED_ShowChar
+ 413 0040 0134     		adds	r4, r4, #1
+ 414 0042 E4B2     		uxtb	r4, r4
+ 415              	.L48:
+ 416 0044 B442     		cmp	r4, r6
+ 417 0046 E3D3     		bcc	.L49
+ 418 0048 BDE8F883 		pop	{r3, r4, r5, r6, r7, r8, r9, pc}
+ 419              	.L52:
+ 420              		.align	2
+ 421              	.L51:
+ 422 004c CDCCCCCC 		.word	-858993459
+ARM GAS  C:\Users\FASCIN~1\AppData\Local\Temp\ccWLTOhY.s 			page 8
+
+
+ 424              		.section	.text.OLED_ShowSignedNum,"ax",%progbits
+ 425              		.align	1
+ 426              		.global	OLED_ShowSignedNum
+ 427              		.syntax unified
+ 428              		.thumb
+ 429              		.thumb_func
+ 430              		.fpu softvfp
+ 432              	OLED_ShowSignedNum:
+ 433              		@ args = 0, pretend = 0, frame = 0
+ 434              		@ frame_needed = 0, uses_anonymous_args = 0
+ 435 0000 2DE9F843 		push	{r3, r4, r5, r6, r7, r8, r9, lr}
+ 436 0004 8046     		mov	r8, r0
+ 437 0006 8946     		mov	r9, r1
+ 438 0008 1E46     		mov	r6, r3
+ 439 000a 171E     		subs	r7, r2, #0
+ 440 000c 04DB     		blt	.L54
+ 441 000e 2B22     		movs	r2, #43
+ 442 0010 FFF7FEFF 		bl	OLED_ShowChar
+ 443              	.L55:
+ 444 0014 0024     		movs	r4, #0
+ 445 0016 1FE0     		b	.L56
+ 446              	.L54:
+ 447 0018 2D22     		movs	r2, #45
+ 448 001a FFF7FEFF 		bl	OLED_ShowChar
+ 449 001e 7F42     		rsbs	r7, r7, #0
+ 450 0020 F8E7     		b	.L55
+ 451              	.L57:
+ 452 0022 04EB0905 		add	r5, r4, r9
+ 453 0026 EDB2     		uxtb	r5, r5
+ 454 0028 311B     		subs	r1, r6, r4
+ 455 002a 0139     		subs	r1, r1, #1
+ 456 002c 0A20     		movs	r0, #10
+ 457 002e FFF7FEFF 		bl	OLED_Pow
+ 458 0032 B7FBF0F0 		udiv	r0, r7, r0
+ 459 0036 0A4A     		ldr	r2, .L59
+ 460 0038 A2FB0032 		umull	r3, r2, r2, r0
+ 461 003c D208     		lsrs	r2, r2, #3
+ 462 003e 02EB8202 		add	r2, r2, r2, lsl #2
+ 463 0042 A0EB4202 		sub	r2, r0, r2, lsl #1
+ 464 0046 3032     		adds	r2, r2, #48
+ 465 0048 691C     		adds	r1, r5, #1
+ 466 004a D2B2     		uxtb	r2, r2
+ 467 004c C9B2     		uxtb	r1, r1
+ 468 004e 4046     		mov	r0, r8
+ 469 0050 FFF7FEFF 		bl	OLED_ShowChar
+ 470 0054 0134     		adds	r4, r4, #1
+ 471 0056 E4B2     		uxtb	r4, r4
+ 472              	.L56:
+ 473 0058 B442     		cmp	r4, r6
+ 474 005a E2D3     		bcc	.L57
+ 475 005c BDE8F883 		pop	{r3, r4, r5, r6, r7, r8, r9, pc}
+ 476              	.L60:
+ 477              		.align	2
+ 478              	.L59:
+ 479 0060 CDCCCCCC 		.word	-858993459
+ 481              		.section	.text.OLED_ShowHexNum,"ax",%progbits
+ 482              		.align	1
+ARM GAS  C:\Users\FASCIN~1\AppData\Local\Temp\ccWLTOhY.s 			page 9
+
+
+ 483              		.global	OLED_ShowHexNum
+ 484              		.syntax unified
+ 485              		.thumb
+ 486              		.thumb_func
+ 487              		.fpu softvfp
+ 489              	OLED_ShowHexNum:
+ 490              		@ args = 0, pretend = 0, frame = 0
+ 491              		@ frame_needed = 0, uses_anonymous_args = 0
+ 492 0000 2DE9F041 		push	{r4, r5, r6, r7, r8, lr}
+ 493 0004 8046     		mov	r8, r0
+ 494 0006 0F46     		mov	r7, r1
+ 495 0008 1646     		mov	r6, r2
+ 496 000a 1D46     		mov	r5, r3
+ 497 000c 0024     		movs	r4, #0
+ 498 000e 07E0     		b	.L62
+ 499              	.L63:
+ 500 0010 E119     		adds	r1, r4, r7
+ 501 0012 3732     		adds	r2, r2, #55
+ 502 0014 C9B2     		uxtb	r1, r1
+ 503 0016 4046     		mov	r0, r8
+ 504 0018 FFF7FEFF 		bl	OLED_ShowChar
+ 505              	.L64:
+ 506 001c 0134     		adds	r4, r4, #1
+ 507 001e E4B2     		uxtb	r4, r4
+ 508              	.L62:
+ 509 0020 AC42     		cmp	r4, r5
+ 510 0022 11D2     		bcs	.L67
+ 511 0024 291B     		subs	r1, r5, r4
+ 512 0026 0139     		subs	r1, r1, #1
+ 513 0028 1020     		movs	r0, #16
+ 514 002a FFF7FEFF 		bl	OLED_Pow
+ 515 002e B6FBF0F2 		udiv	r2, r6, r0
+ 516 0032 02F00F02 		and	r2, r2, #15
+ 517 0036 092A     		cmp	r2, #9
+ 518 0038 EAD8     		bhi	.L63
+ 519 003a E119     		adds	r1, r4, r7
+ 520 003c 3032     		adds	r2, r2, #48
+ 521 003e C9B2     		uxtb	r1, r1
+ 522 0040 4046     		mov	r0, r8
+ 523 0042 FFF7FEFF 		bl	OLED_ShowChar
+ 524 0046 E9E7     		b	.L64
+ 525              	.L67:
+ 526 0048 BDE8F081 		pop	{r4, r5, r6, r7, r8, pc}
+ 528              		.section	.text.OLED_ShowBinNum,"ax",%progbits
+ 529              		.align	1
+ 530              		.global	OLED_ShowBinNum
+ 531              		.syntax unified
+ 532              		.thumb
+ 533              		.thumb_func
+ 534              		.fpu softvfp
+ 536              	OLED_ShowBinNum:
+ 537              		@ args = 0, pretend = 0, frame = 0
+ 538              		@ frame_needed = 0, uses_anonymous_args = 0
+ 539 0000 2DE9F843 		push	{r3, r4, r5, r6, r7, r8, r9, lr}
+ 540 0004 8146     		mov	r9, r0
+ 541 0006 8846     		mov	r8, r1
+ 542 0008 1746     		mov	r7, r2
+ARM GAS  C:\Users\FASCIN~1\AppData\Local\Temp\ccWLTOhY.s 			page 10
+
+
+ 543 000a 1E46     		mov	r6, r3
+ 544 000c 0024     		movs	r4, #0
+ 545 000e 12E0     		b	.L69
+ 546              	.L70:
+ 547 0010 04EB0805 		add	r5, r4, r8
+ 548 0014 EDB2     		uxtb	r5, r5
+ 549 0016 311B     		subs	r1, r6, r4
+ 550 0018 0139     		subs	r1, r1, #1
+ 551 001a 0220     		movs	r0, #2
+ 552 001c FFF7FEFF 		bl	OLED_Pow
+ 553 0020 B7FBF0F2 		udiv	r2, r7, r0
+ 554 0024 02F00102 		and	r2, r2, #1
+ 555 0028 3032     		adds	r2, r2, #48
+ 556 002a 2946     		mov	r1, r5
+ 557 002c 4846     		mov	r0, r9
+ 558 002e FFF7FEFF 		bl	OLED_ShowChar
+ 559 0032 0134     		adds	r4, r4, #1
+ 560 0034 E4B2     		uxtb	r4, r4
+ 561              	.L69:
+ 562 0036 B442     		cmp	r4, r6
+ 563 0038 EAD3     		bcc	.L70
+ 564 003a BDE8F883 		pop	{r3, r4, r5, r6, r7, r8, r9, pc}
+ 566              		.section	.text.OLED_Init,"ax",%progbits
+ 567              		.align	1
+ 568              		.global	OLED_Init
+ 569              		.syntax unified
+ 570              		.thumb
+ 571              		.thumb_func
+ 572              		.fpu softvfp
+ 574              	OLED_Init:
+ 575              		@ args = 0, pretend = 0, frame = 0
+ 576              		@ frame_needed = 0, uses_anonymous_args = 0
+ 577 0000 08B5     		push	{r3, lr}
+ 578 0002 0022     		movs	r2, #0
+ 579 0004 04E0     		b	.L73
+ 580              	.L74:
+ 581 0006 0133     		adds	r3, r3, #1
+ 582              	.L75:
+ 583 0008 B3F57A7F 		cmp	r3, #1000
+ 584 000c FBD3     		bcc	.L74
+ 585 000e 0132     		adds	r2, r2, #1
+ 586              	.L73:
+ 587 0010 B2F57A7F 		cmp	r2, #1000
+ 588 0014 01D2     		bcs	.L78
+ 589 0016 0023     		movs	r3, #0
+ 590 0018 F6E7     		b	.L75
+ 591              	.L78:
+ 592 001a FFF7FEFF 		bl	OLED_I2C_Init
+ 593 001e AE20     		movs	r0, #174
+ 594 0020 FFF7FEFF 		bl	OLED_WriteCommand
+ 595 0024 D520     		movs	r0, #213
+ 596 0026 FFF7FEFF 		bl	OLED_WriteCommand
+ 597 002a 8020     		movs	r0, #128
+ 598 002c FFF7FEFF 		bl	OLED_WriteCommand
+ 599 0030 A820     		movs	r0, #168
+ 600 0032 FFF7FEFF 		bl	OLED_WriteCommand
+ 601 0036 3F20     		movs	r0, #63
+ARM GAS  C:\Users\FASCIN~1\AppData\Local\Temp\ccWLTOhY.s 			page 11
+
+
+ 602 0038 FFF7FEFF 		bl	OLED_WriteCommand
+ 603 003c D320     		movs	r0, #211
+ 604 003e FFF7FEFF 		bl	OLED_WriteCommand
+ 605 0042 0020     		movs	r0, #0
+ 606 0044 FFF7FEFF 		bl	OLED_WriteCommand
+ 607 0048 4020     		movs	r0, #64
+ 608 004a FFF7FEFF 		bl	OLED_WriteCommand
+ 609 004e A120     		movs	r0, #161
+ 610 0050 FFF7FEFF 		bl	OLED_WriteCommand
+ 611 0054 C820     		movs	r0, #200
+ 612 0056 FFF7FEFF 		bl	OLED_WriteCommand
+ 613 005a DA20     		movs	r0, #218
+ 614 005c FFF7FEFF 		bl	OLED_WriteCommand
+ 615 0060 1220     		movs	r0, #18
+ 616 0062 FFF7FEFF 		bl	OLED_WriteCommand
+ 617 0066 8120     		movs	r0, #129
+ 618 0068 FFF7FEFF 		bl	OLED_WriteCommand
+ 619 006c CF20     		movs	r0, #207
+ 620 006e FFF7FEFF 		bl	OLED_WriteCommand
+ 621 0072 D920     		movs	r0, #217
+ 622 0074 FFF7FEFF 		bl	OLED_WriteCommand
+ 623 0078 F120     		movs	r0, #241
+ 624 007a FFF7FEFF 		bl	OLED_WriteCommand
+ 625 007e DB20     		movs	r0, #219
+ 626 0080 FFF7FEFF 		bl	OLED_WriteCommand
+ 627 0084 3020     		movs	r0, #48
+ 628 0086 FFF7FEFF 		bl	OLED_WriteCommand
+ 629 008a A420     		movs	r0, #164
+ 630 008c FFF7FEFF 		bl	OLED_WriteCommand
+ 631 0090 A620     		movs	r0, #166
+ 632 0092 FFF7FEFF 		bl	OLED_WriteCommand
+ 633 0096 8D20     		movs	r0, #141
+ 634 0098 FFF7FEFF 		bl	OLED_WriteCommand
+ 635 009c 1420     		movs	r0, #20
+ 636 009e FFF7FEFF 		bl	OLED_WriteCommand
+ 637 00a2 AF20     		movs	r0, #175
+ 638 00a4 FFF7FEFF 		bl	OLED_WriteCommand
+ 639 00a8 FFF7FEFF 		bl	OLED_Clear
+ 640 00ac 08BD     		pop	{r3, pc}
+ 642              		.global	OLED_F8x16
+ 643              		.section	.rodata.OLED_F8x16,"a"
+ 644              		.align	2
+ 645              		.set	.LANCHOR0,. + 0
+ 648              	OLED_F8x16:
+ 649 0000 00000000 		.ascii	"\000\000\000\000\000\000\000\000\000\000\000\000\000"
+ 649      00000000 
+ 649      00000000 
+ 649      00
+ 650 000d 000000   		.ascii	"\000\000\000"
+ 651 0010 000000F8 		.ascii	"\000\000\000\370\000\000\000\000\000\000\00030\000\000"
+ 651      00000000 
+ 651      00000033 
+ 651      300000
+ 652 001f 00       		.ascii	"\000"
+ 653 0020 00100C06 		.ascii	"\000\020\014\006\020\014\006\000\000\000\000\000\000"
+ 653      100C0600 
+ 653      00000000 
+ARM GAS  C:\Users\FASCIN~1\AppData\Local\Temp\ccWLTOhY.s 			page 12
+
+
+ 653      00
+ 654 002d 000000   		.ascii	"\000\000\000"
+ 655 0030 40C07840 		.ascii	"@\300x@\300x@\000\004?\004\004?\004\004\000"
+ 655      C0784000 
+ 655      043F0404 
+ 655      3F040400 
+ 656 0040 007088FC 		.ascii	"\000p\210\374\0100\000\000\000\030 \377!\036\000\000"
+ 656      08300000 
+ 656      001820FF 
+ 656      211E0000 
+ 657 0050 F008F000 		.ascii	"\360\010\360\000\340\030\000\000\000!\034\003\036!\036"
+ 657      E0180000 
+ 657      00211C03 
+ 657      1E211E
+ 658 005f 00       		.ascii	"\000"
+ 659 0060 00F00888 		.ascii	"\000\360\010\210p\000\000\000\036!#$\031'!\020"
+ 659      70000000 
+ 659      1E212324 
+ 659      19272110 
+ 660 0070 10160E00 		.ascii	"\020\026\016\000\000\000\000\000\000\000\000\000\000"
+ 660      00000000 
+ 660      00000000 
+ 660      00
+ 661 007d 000000   		.ascii	"\000\000\000"
+ 662 0080 000000E0 		.ascii	"\000\000\000\340\030\004\002\000\000\000\000\007\030"
+ 662      18040200 
+ 662      00000007 
+ 662      18
+ 663 008d 204000   		.ascii	" @\000"
+ 664 0090 00020418 		.ascii	"\000\002\004\030\340\000\000\000\000@ \030\007\000\000"
+ 664      E0000000 
+ 664      00402018 
+ 664      070000
+ 665 009f 00       		.ascii	"\000"
+ 666 00a0 404080F0 		.ascii	"@@\200\360\200@@\000\002\002\001\017\001\002\002\000"
+ 666      80404000 
+ 666      0202010F 
+ 666      01020200 
+ 667 00b0 000000F0 		.ascii	"\000\000\000\360\000\000\000\000\001\001\001\037\001"
+ 667      00000000 
+ 667      0101011F 
+ 667      01
+ 668 00bd 010100   		.ascii	"\001\001\000"
+ 669 00c0 00000000 		.ascii	"\000\000\000\000\000\000\000\000\200\260p\000\000\000"
+ 669      00000000 
+ 669      80B07000 
+ 669      0000
+ 670 00ce 0000     		.ascii	"\000\000"
+ 671 00d0 00000000 		.ascii	"\000\000\000\000\000\000\000\000\000\001\001\001\001"
+ 671      00000000 
+ 671      00010101 
+ 671      01
+ 672 00dd 010101   		.ascii	"\001\001\001"
+ 673 00e0 00000000 		.ascii	"\000\000\000\000\000\000\000\000\00000\000\000\000\000"
+ 673      00000000 
+ 673      00303000 
+ 673      000000
+ARM GAS  C:\Users\FASCIN~1\AppData\Local\Temp\ccWLTOhY.s 			page 13
+
+
+ 674 00ef 00       		.ascii	"\000"
+ 675 00f0 00000000 		.ascii	"\000\000\000\000\200`\030\004\000`\030\006\001\000\000"
+ 675      80601804 
+ 675      00601806 
+ 675      010000
+ 676 00ff 00       		.ascii	"\000"
+ 677 0100 00E01008 		.ascii	"\000\340\020\010\010\020\340\000\000\017\020  \020\017"
+ 677      0810E000 
+ 677      000F1020 
+ 677      20100F
+ 678 010f 00       		.ascii	"\000"
+ 679 0110 001010F8 		.ascii	"\000\020\020\370\000\000\000\000\000  ?  \000\000"
+ 679      00000000 
+ 679      0020203F 
+ 679      20200000 
+ 680 0120 00700808 		.ascii	"\000p\010\010\010\210p\000\0000($\"!0\000"
+ 680      08887000 
+ 680      00302824 
+ 680      22213000 
+ 681 0130 00300888 		.ascii	"\0000\010\210\210H0\000\000\030   \021\016\000"
+ 681      88483000 
+ 681      00182020 
+ 681      20110E00 
+ 682 0140 0000C020 		.ascii	"\000\000\300 \020\370\000\000\000\007\004$$?$\000"
+ 682      10F80000 
+ 682      00070424 
+ 682      243F2400 
+ 683 0150 00F80888 		.ascii	"\000\370\010\210\210\010\010\000\000\031!  \021\016"
+ 683      88080800 
+ 683      00192120 
+ 683      20110E
+ 684 015f 00       		.ascii	"\000"
+ 685 0160 00E01088 		.ascii	"\000\340\020\210\210\030\000\000\000\017\021  \021\016"
+ 685      88180000 
+ 685      000F1120 
+ 685      20110E
+ 686 016f 00       		.ascii	"\000"
+ 687 0170 00380808 		.ascii	"\0008\010\010\3108\010\000\000\000\000?\000\000\000"
+ 687      C8380800 
+ 687      0000003F 
+ 687      000000
+ 688 017f 00       		.ascii	"\000"
+ 689 0180 00708808 		.ascii	"\000p\210\010\010\210p\000\000\034\"!!\"\034\000"
+ 689      08887000 
+ 689      001C2221 
+ 689      21221C00 
+ 690 0190 00E01008 		.ascii	"\000\340\020\010\010\020\340\000\000\0001\"\"\021\017"
+ 690      0810E000 
+ 690      00003122 
+ 690      22110F
+ 691 019f 00       		.ascii	"\000"
+ 692 01a0 000000C0 		.ascii	"\000\000\000\300\300\000\000\000\000\000\00000\000\000"
+ 692      C0000000 
+ 692      00000030 
+ 692      300000
+ 693 01af 00       		.ascii	"\000"
+ 694 01b0 00000080 		.ascii	"\000\000\000\200\000\000\000\000\000\000\200`\000\000"
+ARM GAS  C:\Users\FASCIN~1\AppData\Local\Temp\ccWLTOhY.s 			page 14
+
+
+ 694      00000000 
+ 694      00008060 
+ 694      0000
+ 695 01be 0000     		.ascii	"\000\000"
+ 696 01c0 00008040 		.ascii	"\000\000\200@ \020\010\000\000\001\002\004\010\020 "
+ 696      20100800 
+ 696      00010204 
+ 696      081020
+ 697 01cf 00       		.ascii	"\000"
+ 698 01d0 40404040 		.ascii	"@@@@@@@\000\004\004\004\004\004\004\004\000"
+ 698      40404000 
+ 698      04040404 
+ 698      04040400 
+ 699 01e0 00081020 		.ascii	"\000\010\020 @\200\000\000\000 \020\010\004\002\001"
+ 699      40800000 
+ 699      00201008 
+ 699      040201
+ 700 01ef 00       		.ascii	"\000"
+ 701 01f0 00704808 		.ascii	"\000pH\010\010\010\360\000\000\000\00006\001\000\000"
+ 701      0808F000 
+ 701      00000030 
+ 701      36010000 
+ 702 0200 C030C828 		.ascii	"\3000\310(\350\020\340\000\007\030'$#\024\013\000"
+ 702      E810E000 
+ 702      07182724 
+ 702      23140B00 
+ 703 0210 0000C038 		.ascii	"\000\000\3008\340\000\000\000 <#\002\002'8 "
+ 703      E0000000 
+ 703      203C2302 
+ 703      02273820 
+ 704 0220 08F88888 		.ascii	"\010\370\210\210\210p\000\000 ?   \021\016\000"
+ 704      88700000 
+ 704      203F2020 
+ 704      20110E00 
+ 705 0230 C0300808 		.ascii	"\3000\010\010\010\0108\000\007\030   \020\010\000"
+ 705      08083800 
+ 705      07182020 
+ 705      20100800 
+ 706 0240 08F80808 		.ascii	"\010\370\010\010\010\020\340\000 ?   \020\017\000"
+ 706      0810E000 
+ 706      203F2020 
+ 706      20100F00 
+ 707 0250 08F88888 		.ascii	"\010\370\210\210\350\010\020\000 ?  # \030\000"
+ 707      E8081000 
+ 707      203F2020 
+ 707      23201800 
+ 708 0260 08F88888 		.ascii	"\010\370\210\210\350\010\020\000 ? \000\003\000\000"
+ 708      E8081000 
+ 708      203F2000 
+ 708      030000
+ 709 026f 00       		.ascii	"\000"
+ 710 0270 C0300808 		.ascii	"\3000\010\010\0108\000\000\007\030  \"\036\002\000"
+ 710      08380000 
+ 710      07182020 
+ 710      221E0200 
+ 711 0280 08F80800 		.ascii	"\010\370\010\000\000\010\370\010 ?!\001\001!? "
+ 711      0008F808 
+ARM GAS  C:\Users\FASCIN~1\AppData\Local\Temp\ccWLTOhY.s 			page 15
+
+
+ 711      203F2101 
+ 711      01213F20 
+ 712 0290 000808F8 		.ascii	"\000\010\010\370\010\010\000\000\000  ?  \000\000"
+ 712      08080000 
+ 712      0020203F 
+ 712      20200000 
+ 713 02a0 00000808 		.ascii	"\000\000\010\010\370\010\010\000\300\200\200\200\177"
+ 713      F8080800 
+ 713      C0808080 
+ 713      7F
+ 714 02ad 000000   		.ascii	"\000\000\000"
+ 715 02b0 08F888C0 		.ascii	"\010\370\210\300(\030\010\000 ? \001&8 \000"
+ 715      28180800 
+ 715      203F2001 
+ 715      26382000 
+ 716 02c0 08F80800 		.ascii	"\010\370\010\000\000\000\000\000 ?    0\000"
+ 716      00000000 
+ 716      203F2020 
+ 716      20203000 
+ 717 02d0 08F8F800 		.ascii	"\010\370\370\000\370\370\010\000 ?\000?\000? \000"
+ 717      F8F80800 
+ 717      203F003F 
+ 717      003F2000 
+ 718 02e0 08F830C0 		.ascii	"\010\3700\300\000\010\370\010 ? \000\007\030?\000"
+ 718      0008F808 
+ 718      203F2000 
+ 718      07183F00 
+ 719 02f0 E0100808 		.ascii	"\340\020\010\010\010\020\340\000\017\020   \020\017"
+ 719      0810E000 
+ 719      0F102020 
+ 719      20100F
+ 720 02ff 00       		.ascii	"\000"
+ 721 0300 08F80808 		.ascii	"\010\370\010\010\010\010\360\000 ?!\001\001\001\000"
+ 721      0808F000 
+ 721      203F2101 
+ 721      010100
+ 722 030f 00       		.ascii	"\000"
+ 723 0310 E0100808 		.ascii	"\340\020\010\010\010\020\340\000\017\030$$8PO\000"
+ 723      0810E000 
+ 723      0F182424 
+ 723      38504F00 
+ 724 0320 08F88888 		.ascii	"\010\370\210\210\210\210p\000 ? \000\003\0140 "
+ 724      88887000 
+ 724      203F2000 
+ 724      030C3020 
+ 725 0330 00708808 		.ascii	"\000p\210\010\010\0108\000\0008 !!\"\034\000"
+ 725      08083800 
+ 725      00382021 
+ 725      21221C00 
+ 726 0340 180808F8 		.ascii	"\030\010\010\370\010\010\030\000\000\000 ? \000\000"
+ 726      08081800 
+ 726      0000203F 
+ 726      200000
+ 727 034f 00       		.ascii	"\000"
+ 728 0350 08F80800 		.ascii	"\010\370\010\000\000\010\370\010\000\037    \037\000"
+ 728      0008F808 
+ 728      001F2020 
+ARM GAS  C:\Users\FASCIN~1\AppData\Local\Temp\ccWLTOhY.s 			page 16
+
+
+ 728      20201F00 
+ 729 0360 08788800 		.ascii	"\010x\210\000\000\3108\010\000\000\0078\016\001\000"
+ 729      00C83808 
+ 729      00000738 
+ 729      0E0100
+ 730 036f 00       		.ascii	"\000"
+ 731 0370 F80800F8 		.ascii	"\370\010\000\370\000\010\370\000\003<\007\000\007<\003"
+ 731      0008F800 
+ 731      033C0700 
+ 731      073C03
+ 732 037f 00       		.ascii	"\000"
+ 733 0380 08186880 		.ascii	"\010\030h\200\200h\030\010 0,\003\003,0 "
+ 733      80681808 
+ 733      20302C03 
+ 733      032C3020 
+ 734 0390 0838C800 		.ascii	"\0108\310\000\3108\010\000\000\000 ? \000\000\000"
+ 734      C8380800 
+ 734      0000203F 
+ 734      20000000 
+ 735 03a0 10080808 		.ascii	"\020\010\010\010\3108\010\000 8&!  \030\000"
+ 735      C8380800 
+ 735      20382621 
+ 735      20201800 
+ 736 03b0 000000FE 		.ascii	"\000\000\000\376\002\002\002\000\000\000\000\177@@@"
+ 736      02020200 
+ 736      0000007F 
+ 736      404040
+ 737 03bf 00       		.ascii	"\000"
+ 738 03c0 000C30C0 		.ascii	"\000\0140\300\000\000\000\000\000\000\000\001\0068\300"
+ 738      00000000 
+ 738      00000001 
+ 738      0638C0
+ 739 03cf 00       		.ascii	"\000"
+ 740 03d0 00020202 		.ascii	"\000\002\002\002\376\000\000\000\000@@@\177\000\000"
+ 740      FE000000 
+ 740      00404040 
+ 740      7F0000
+ 741 03df 00       		.ascii	"\000"
+ 742 03e0 00000402 		.ascii	"\000\000\004\002\002\002\004\000\000\000\000\000\000"
+ 742      02020400 
+ 742      00000000 
+ 742      00
+ 743 03ed 000000   		.ascii	"\000\000\000"
+ 744 03f0 00000000 		.ascii	"\000\000\000\000\000\000\000\000\200\200\200\200\200"
+ 744      00000000 
+ 744      80808080 
+ 744      80
+ 745 03fd 808080   		.ascii	"\200\200\200"
+ 746 0400 00020204 		.ascii	"\000\002\002\004\000\000\000\000\000\000\000\000\000"
+ 746      00000000 
+ 746      00000000 
+ 746      00
+ 747 040d 000000   		.ascii	"\000\000\000"
+ 748 0410 00008080 		.ascii	"\000\000\200\200\200\200\000\000\000\031$\"\"\"? "
+ 748      80800000 
+ 748      00192422 
+ 748      22223F20 
+ARM GAS  C:\Users\FASCIN~1\AppData\Local\Temp\ccWLTOhY.s 			page 17
+
+
+ 749 0420 08F80080 		.ascii	"\010\370\000\200\200\000\000\000\000?\021  \021\016"
+ 749      80000000 
+ 749      003F1120 
+ 749      20110E
+ 750 042f 00       		.ascii	"\000"
+ 751 0430 00000080 		.ascii	"\000\000\000\200\200\200\000\000\000\016\021   \021"
+ 751      80800000 
+ 751      000E1120 
+ 751      202011
+ 752 043f 00       		.ascii	"\000"
+ 753 0440 00000080 		.ascii	"\000\000\000\200\200\210\370\000\000\016\021  \020?"
+ 753      8088F800 
+ 753      000E1120 
+ 753      20103F
+ 754 044f 20       		.ascii	" "
+ 755 0450 00008080 		.ascii	"\000\000\200\200\200\200\000\000\000\037\"\"\"\"\023"
+ 755      80800000 
+ 755      001F2222 
+ 755      222213
+ 756 045f 00       		.ascii	"\000"
+ 757 0460 008080F0 		.ascii	"\000\200\200\360\210\210\210\030\000  ?  \000\000"
+ 757      88888818 
+ 757      0020203F 
+ 757      20200000 
+ 758 0470 00008080 		.ascii	"\000\000\200\200\200\200\200\000\000k\224\224\224\223"
+ 758      80808000 
+ 758      006B9494 
+ 758      9493
+ 759 047e 6000     		.ascii	"`\000"
+ 760 0480 08F80080 		.ascii	"\010\370\000\200\200\200\000\000 ?!\000\000 ? "
+ 760      80800000 
+ 760      203F2100 
+ 760      00203F20 
+ 761 0490 00809898 		.ascii	"\000\200\230\230\000\000\000\000\000  ?  \000\000"
+ 761      00000000 
+ 761      0020203F 
+ 761      20200000 
+ 762 04a0 00000080 		.ascii	"\000\000\000\200\230\230\000\000\000\300\200\200\200"
+ 762      98980000 
+ 762      00C08080 
+ 762      80
+ 763 04ad 7F0000   		.ascii	"\177\000\000"
+ 764 04b0 08F80000 		.ascii	"\010\370\000\000\200\200\200\000 ?$\002-0 \000"
+ 764      80808000 
+ 764      203F2402 
+ 764      2D302000 
+ 765 04c0 000808F8 		.ascii	"\000\010\010\370\000\000\000\000\000  ?  \000\000"
+ 765      00000000 
+ 765      0020203F 
+ 765      20200000 
+ 766 04d0 80808080 		.ascii	"\200\200\200\200\200\200\200\000 ? \000? \000?"
+ 766      80808000 
+ 766      203F2000 
+ 766      3F20003F 
+ 767 04e0 80800080 		.ascii	"\200\200\000\200\200\200\000\000 ?!\000\000 ? "
+ 767      80800000 
+ 767      203F2100 
+ARM GAS  C:\Users\FASCIN~1\AppData\Local\Temp\ccWLTOhY.s 			page 18
+
+
+ 767      00203F20 
+ 768 04f0 00008080 		.ascii	"\000\000\200\200\200\200\000\000\000\037    \037\000"
+ 768      80800000 
+ 768      001F2020 
+ 768      20201F00 
+ 769 0500 80800080 		.ascii	"\200\200\000\200\200\000\000\000\200\377\241  \021\016"
+ 769      80000000 
+ 769      80FFA120 
+ 769      20110E
+ 770 050f 00       		.ascii	"\000"
+ 771 0510 00000080 		.ascii	"\000\000\000\200\200\200\200\000\000\016\021  \240\377"
+ 771      80808000 
+ 771      000E1120 
+ 771      20A0FF
+ 772 051f 80       		.ascii	"\200"
+ 773 0520 80808000 		.ascii	"\200\200\200\000\200\200\200\000  ?! \000\001\000"
+ 773      80808000 
+ 773      20203F21 
+ 773      20000100 
+ 774 0530 00008080 		.ascii	"\000\000\200\200\200\200\200\000\0003$$$$\031\000"
+ 774      80808000 
+ 774      00332424 
+ 774      24241900 
+ 775 0540 008080E0 		.ascii	"\000\200\200\340\200\200\000\000\000\000\000\037  \000"
+ 775      80800000 
+ 775      0000001F 
+ 775      202000
+ 776 054f 00       		.ascii	"\000"
+ 777 0550 80800000 		.ascii	"\200\200\000\000\000\200\200\000\000\037   \020? "
+ 777      00808000 
+ 777      001F2020 
+ 777      20103F20 
+ 778 0560 80808000 		.ascii	"\200\200\200\000\000\200\200\200\000\001\0160\010\006"
+ 778      00808080 
+ 778      00010E30 
+ 778      0806
+ 779 056e 0100     		.ascii	"\001\000"
+ 780 0570 80800080 		.ascii	"\200\200\000\200\000\200\200\200\0170\014\003\0140\017"
+ 780      00808080 
+ 780      0F300C03 
+ 780      0C300F
+ 781 057f 00       		.ascii	"\000"
+ 782 0580 00808000 		.ascii	"\000\200\200\000\200\200\200\000\000 1.\0161 \000"
+ 782      80808000 
+ 782      0020312E 
+ 782      0E312000 
+ 783 0590 80808000 		.ascii	"\200\200\200\000\000\200\200\200\200\201\216p\030\006"
+ 783      00808080 
+ 783      80818E70 
+ 783      1806
+ 784 059e 0100     		.ascii	"\001\000"
+ 785 05a0 00808080 		.ascii	"\000\200\200\200\200\200\200\000\000!0,\"!0\000"
+ 785      80808000 
+ 785      0021302C 
+ 785      22213000 
+ 786 05b0 00000000 		.ascii	"\000\000\000\000\200|\002\002\000\000\000\000\000?@"
+ 786      807C0202 
+ARM GAS  C:\Users\FASCIN~1\AppData\Local\Temp\ccWLTOhY.s 			page 19
+
+
+ 786      00000000 
+ 786      003F40
+ 787 05bf 40       		.ascii	"@"
+ 788 05c0 00000000 		.ascii	"\000\000\000\000\377\000\000\000\000\000\000\000\377"
+ 788      FF000000 
+ 788      00000000 
+ 788      FF
+ 789 05cd 000000   		.ascii	"\000\000\000"
+ 790 05d0 0002027C 		.ascii	"\000\002\002|\200\000\000\000\000@@?\000\000\000\000"
+ 790      80000000 
+ 790      0040403F 
+ 790      00000000 
+ 791 05e0 00060101 		.ascii	"\000\006\001\001\002\002\004\004\000\000\000\000\000"
+ 791      02020404 
+ 791      00000000 
+ 791      00
+ 792 05ed 000000   		.ascii	"\000\000\000"
+ 793              		.ident	"GCC: (GNU Arm Embedded Toolchain 10-2020-q4-major) 10.2.1 20201103 (release)"
+ARM GAS  C:\Users\FASCIN~1\AppData\Local\Temp\ccWLTOhY.s 			page 20
+
+
+DEFINED SYMBOLS
+                            *ABS*:00000000 OLED.c
+C:\Users\FASCIN~1\AppData\Local\Temp\ccWLTOhY.s:14     .text.OLED_I2C_Init:00000000 $t
+C:\Users\FASCIN~1\AppData\Local\Temp\ccWLTOhY.s:22     .text.OLED_I2C_Init:00000000 OLED_I2C_Init
+C:\Users\FASCIN~1\AppData\Local\Temp\ccWLTOhY.s:39     .text.OLED_I2C_Init:00000020 $d
+C:\Users\FASCIN~1\AppData\Local\Temp\ccWLTOhY.s:42     .text.OLED_I2C_Start:00000000 $t
+C:\Users\FASCIN~1\AppData\Local\Temp\ccWLTOhY.s:49     .text.OLED_I2C_Start:00000000 OLED_I2C_Start
+C:\Users\FASCIN~1\AppData\Local\Temp\ccWLTOhY.s:74     .text.OLED_I2C_Start:00000038 $d
+C:\Users\FASCIN~1\AppData\Local\Temp\ccWLTOhY.s:77     .text.OLED_I2C_Stop:00000000 $t
+C:\Users\FASCIN~1\AppData\Local\Temp\ccWLTOhY.s:84     .text.OLED_I2C_Stop:00000000 OLED_I2C_Stop
+C:\Users\FASCIN~1\AppData\Local\Temp\ccWLTOhY.s:105    .text.OLED_I2C_Stop:0000002c $d
+C:\Users\FASCIN~1\AppData\Local\Temp\ccWLTOhY.s:108    .text.OLED_I2C_SendByte:00000000 $t
+C:\Users\FASCIN~1\AppData\Local\Temp\ccWLTOhY.s:115    .text.OLED_I2C_SendByte:00000000 OLED_I2C_SendByte
+C:\Users\FASCIN~1\AppData\Local\Temp\ccWLTOhY.s:159    .text.OLED_I2C_SendByte:0000005c $d
+C:\Users\FASCIN~1\AppData\Local\Temp\ccWLTOhY.s:162    .text.OLED_WriteCommand:00000000 $t
+C:\Users\FASCIN~1\AppData\Local\Temp\ccWLTOhY.s:169    .text.OLED_WriteCommand:00000000 OLED_WriteCommand
+C:\Users\FASCIN~1\AppData\Local\Temp\ccWLTOhY.s:185    .text.OLED_WriteData:00000000 $t
+C:\Users\FASCIN~1\AppData\Local\Temp\ccWLTOhY.s:192    .text.OLED_WriteData:00000000 OLED_WriteData
+C:\Users\FASCIN~1\AppData\Local\Temp\ccWLTOhY.s:208    .text.OLED_SetCursor:00000000 $t
+C:\Users\FASCIN~1\AppData\Local\Temp\ccWLTOhY.s:215    .text.OLED_SetCursor:00000000 OLED_SetCursor
+C:\Users\FASCIN~1\AppData\Local\Temp\ccWLTOhY.s:230    .text.OLED_Clear:00000000 $t
+C:\Users\FASCIN~1\AppData\Local\Temp\ccWLTOhY.s:237    .text.OLED_Clear:00000000 OLED_Clear
+C:\Users\FASCIN~1\AppData\Local\Temp\ccWLTOhY.s:265    .text.OLED_ShowChar:00000000 $t
+C:\Users\FASCIN~1\AppData\Local\Temp\ccWLTOhY.s:272    .text.OLED_ShowChar:00000000 OLED_ShowChar
+C:\Users\FASCIN~1\AppData\Local\Temp\ccWLTOhY.s:321    .text.OLED_ShowChar:00000060 $d
+C:\Users\FASCIN~1\AppData\Local\Temp\ccWLTOhY.s:324    .text.OLED_ShowString:00000000 $t
+C:\Users\FASCIN~1\AppData\Local\Temp\ccWLTOhY.s:331    .text.OLED_ShowString:00000000 OLED_ShowString
+C:\Users\FASCIN~1\AppData\Local\Temp\ccWLTOhY.s:354    .text.OLED_Pow:00000000 $t
+C:\Users\FASCIN~1\AppData\Local\Temp\ccWLTOhY.s:361    .text.OLED_Pow:00000000 OLED_Pow
+C:\Users\FASCIN~1\AppData\Local\Temp\ccWLTOhY.s:378    .text.OLED_ShowNum:00000000 $t
+C:\Users\FASCIN~1\AppData\Local\Temp\ccWLTOhY.s:385    .text.OLED_ShowNum:00000000 OLED_ShowNum
+C:\Users\FASCIN~1\AppData\Local\Temp\ccWLTOhY.s:422    .text.OLED_ShowNum:0000004c $d
+C:\Users\FASCIN~1\AppData\Local\Temp\ccWLTOhY.s:425    .text.OLED_ShowSignedNum:00000000 $t
+C:\Users\FASCIN~1\AppData\Local\Temp\ccWLTOhY.s:432    .text.OLED_ShowSignedNum:00000000 OLED_ShowSignedNum
+C:\Users\FASCIN~1\AppData\Local\Temp\ccWLTOhY.s:479    .text.OLED_ShowSignedNum:00000060 $d
+C:\Users\FASCIN~1\AppData\Local\Temp\ccWLTOhY.s:482    .text.OLED_ShowHexNum:00000000 $t
+C:\Users\FASCIN~1\AppData\Local\Temp\ccWLTOhY.s:489    .text.OLED_ShowHexNum:00000000 OLED_ShowHexNum
+C:\Users\FASCIN~1\AppData\Local\Temp\ccWLTOhY.s:529    .text.OLED_ShowBinNum:00000000 $t
+C:\Users\FASCIN~1\AppData\Local\Temp\ccWLTOhY.s:536    .text.OLED_ShowBinNum:00000000 OLED_ShowBinNum
+C:\Users\FASCIN~1\AppData\Local\Temp\ccWLTOhY.s:567    .text.OLED_Init:00000000 $t
+C:\Users\FASCIN~1\AppData\Local\Temp\ccWLTOhY.s:574    .text.OLED_Init:00000000 OLED_Init
+C:\Users\FASCIN~1\AppData\Local\Temp\ccWLTOhY.s:648    .rodata.OLED_F8x16:00000000 OLED_F8x16
+C:\Users\FASCIN~1\AppData\Local\Temp\ccWLTOhY.s:644    .rodata.OLED_F8x16:00000000 $d
+
+UNDEFINED SYMBOLS
+HAL_GPIO_WritePin

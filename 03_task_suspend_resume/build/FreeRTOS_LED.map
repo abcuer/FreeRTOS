@@ -1,0 +1,2184 @@
+Archive member included to satisfy reference by file (symbol)
+
+c:/users/fascinating_sea/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/10.2.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(lib_a-errno.o)
+                              build/release/syscalls.o (__errno)
+c:/users/fascinating_sea/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/10.2.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(lib_a-exit.o)
+                              c:/users/fascinating_sea/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/10.2.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp/crt0.o (exit)
+c:/users/fascinating_sea/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/10.2.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(lib_a-impure.o)
+                              c:/users/fascinating_sea/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/10.2.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(lib_a-exit.o) (_global_impure_ptr)
+c:/users/fascinating_sea/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/10.2.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(lib_a-init.o)
+                              c:/users/fascinating_sea/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/10.2.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp/crt0.o (__libc_init_array)
+c:/users/fascinating_sea/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/10.2.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(lib_a-memcpy-stub.o)
+                              build/release/queue.o (memcpy)
+c:/users/fascinating_sea/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/10.2.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(lib_a-memset.o)
+                              c:/users/fascinating_sea/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/10.2.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp/crt0.o (memset)
+
+Discarded input sections
+
+ .text          0x00000000        0x0 c:/users/fascinating_sea/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/10.2.1/thumb/v7-m/nofp/crti.o
+ .data          0x00000000        0x0 c:/users/fascinating_sea/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/10.2.1/thumb/v7-m/nofp/crti.o
+ .bss           0x00000000        0x0 c:/users/fascinating_sea/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/10.2.1/thumb/v7-m/nofp/crti.o
+ .data          0x00000000        0x4 c:/users/fascinating_sea/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/10.2.1/thumb/v7-m/nofp/crtbegin.o
+ .rodata        0x00000000       0x24 c:/users/fascinating_sea/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/10.2.1/thumb/v7-m/nofp/crtbegin.o
+ .text          0x00000000       0x7c c:/users/fascinating_sea/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/10.2.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp/crt0.o
+ .data          0x00000000        0x0 c:/users/fascinating_sea/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/10.2.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp/crt0.o
+ .bss           0x00000000        0x0 c:/users/fascinating_sea/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/10.2.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp/crt0.o
+ .ARM.extab     0x00000000        0x0 c:/users/fascinating_sea/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/10.2.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp/crt0.o
+ .ARM.exidx     0x00000000       0x10 c:/users/fascinating_sea/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/10.2.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp/crt0.o
+ .ARM.attributes
+                0x00000000       0x1b c:/users/fascinating_sea/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/10.2.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp/crt0.o
+ .text          0x00000000        0x0 build/release/OLED.o
+ .data          0x00000000        0x0 build/release/OLED.o
+ .bss           0x00000000        0x0 build/release/OLED.o
+ .text.OLED_Pow
+                0x00000000       0x14 build/release/OLED.o
+ .text.OLED_ShowNum
+                0x00000000       0x50 build/release/OLED.o
+ .text.OLED_ShowSignedNum
+                0x00000000       0x64 build/release/OLED.o
+ .text.OLED_ShowHexNum
+                0x00000000       0x4c build/release/OLED.o
+ .text.OLED_ShowBinNum
+                0x00000000       0x3e build/release/OLED.o
+ .text          0x00000000        0x0 build/release/beep.o
+ .data          0x00000000        0x0 build/release/beep.o
+ .bss           0x00000000        0x0 build/release/beep.o
+ .text          0x00000000        0x0 build/release/cmsis_os.o
+ .data          0x00000000        0x0 build/release/cmsis_os.o
+ .bss           0x00000000        0x0 build/release/cmsis_os.o
+ .text.makeCmsisPriority
+                0x00000000        0xe build/release/cmsis_os.o
+ .text.inHandlerMode
+                0x00000000        0xc build/release/cmsis_os.o
+ .text.osKernelRunning
+                0x00000000       0x12 build/release/cmsis_os.o
+ .text.osKernelSysTick
+                0x00000000       0x14 build/release/cmsis_os.o
+ .text.osThreadGetId
+                0x00000000        0x8 build/release/cmsis_os.o
+ .text.osThreadTerminate
+                0x00000000        0xa build/release/cmsis_os.o
+ .text.osThreadYield
+                0x00000000       0x18 build/release/cmsis_os.o
+ .text.osThreadSetPriority
+                0x00000000       0x16 build/release/cmsis_os.o
+ .text.osThreadGetPriority
+                0x00000000       0x22 build/release/cmsis_os.o
+ .text.osTimerCreate
+                0x00000000        0x4 build/release/cmsis_os.o
+ .text.osTimerStart
+                0x00000000        0x4 build/release/cmsis_os.o
+ .text.osTimerStop
+                0x00000000        0x4 build/release/cmsis_os.o
+ .text.osTimerDelete
+                0x00000000        0x4 build/release/cmsis_os.o
+ .text.osSignalSet
+                0x00000000       0x64 build/release/cmsis_os.o
+ .text.osSignalWait
+                0x00000000       0x58 build/release/cmsis_os.o
+ .text.osMutexCreate
+                0x00000000       0x16 build/release/cmsis_os.o
+ .text.osMutexWait
+                0x00000000       0x60 build/release/cmsis_os.o
+ .text.osMutexRelease
+                0x00000000       0x5a build/release/cmsis_os.o
+ .text.osMutexDelete
+                0x00000000       0x18 build/release/cmsis_os.o
+ .text.osSemaphoreCreate
+                0x00000000       0x48 build/release/cmsis_os.o
+ .text.osSemaphoreWait
+                0x00000000       0x5e build/release/cmsis_os.o
+ .text.osSemaphoreRelease
+                0x00000000       0x5a build/release/cmsis_os.o
+ .text.osSemaphoreDelete
+                0x00000000       0x18 build/release/cmsis_os.o
+ .text.osPoolCreate
+                0x00000000       0x6c build/release/cmsis_os.o
+ .text.osPoolAlloc
+                0x00000000       0x6e build/release/cmsis_os.o
+ .text.osPoolCAlloc
+                0x00000000        0xe build/release/cmsis_os.o
+ .text.osPoolFree
+                0x00000000       0x40 build/release/cmsis_os.o
+ .text.osMessageCreate
+                0x00000000       0x2a build/release/cmsis_os.o
+ .text.osMessagePut
+                0x00000000       0x66 build/release/cmsis_os.o
+ .text.osMessageGet
+                0x00000000       0x88 build/release/cmsis_os.o
+ .text.osMailCreate
+                0x00000000       0x64 build/release/cmsis_os.o
+ .text.osMailAlloc
+                0x00000000        0xc build/release/cmsis_os.o
+ .text.osMailCAlloc
+                0x00000000       0x22 build/release/cmsis_os.o
+ .text.osMailPut
+                0x00000000       0x66 build/release/cmsis_os.o
+ .text.osMailGet
+                0x00000000       0x84 build/release/cmsis_os.o
+ .text.osMailFree
+                0x00000000       0x10 build/release/cmsis_os.o
+ .text.osSystickHandler
+                0x00000000       0x12 build/release/cmsis_os.o
+ .text.osThreadSuspend
+                0x00000000        0xa build/release/cmsis_os.o
+ .text.osThreadResume
+                0x00000000       0x34 build/release/cmsis_os.o
+ .text.osThreadSuspendAll
+                0x00000000        0xa build/release/cmsis_os.o
+ .text.osThreadResumeAll
+                0x00000000       0x12 build/release/cmsis_os.o
+ .text.osDelayUntil
+                0x00000000        0x4 build/release/cmsis_os.o
+ .text.osAbortDelay
+                0x00000000        0x4 build/release/cmsis_os.o
+ .text.osThreadList
+                0x00000000        0x4 build/release/cmsis_os.o
+ .text.osMessagePeek
+                0x00000000       0x44 build/release/cmsis_os.o
+ .text.osMessageWaiting
+                0x00000000       0x1a build/release/cmsis_os.o
+ .text.osMessageAvailableSpace
+                0x00000000        0x8 build/release/cmsis_os.o
+ .text.osMessageDelete
+                0x00000000       0x18 build/release/cmsis_os.o
+ .text.osRecursiveMutexCreate
+                0x00000000        0x4 build/release/cmsis_os.o
+ .text.osRecursiveMutexRelease
+                0x00000000        0x4 build/release/cmsis_os.o
+ .text.osRecursiveMutexWait
+                0x00000000        0x4 build/release/cmsis_os.o
+ .text.osSemaphoreGetCount
+                0x00000000        0x8 build/release/cmsis_os.o
+ .text          0x00000000        0x0 build/release/croutine.o
+ .data          0x00000000        0x0 build/release/croutine.o
+ .bss           0x00000000        0x0 build/release/croutine.o
+ .comment       0x00000000       0x4e build/release/croutine.o
+ .ARM.attributes
+                0x00000000       0x33 build/release/croutine.o
+ .text          0x00000000        0x0 build/release/event_groups.o
+ .data          0x00000000        0x0 build/release/event_groups.o
+ .bss           0x00000000        0x0 build/release/event_groups.o
+ .text.prvTestWaitCondition
+                0x00000000       0x1c build/release/event_groups.o
+ .text.xEventGroupCreateStatic
+                0x00000000       0x4a build/release/event_groups.o
+ .text.xEventGroupCreate
+                0x00000000       0x1c build/release/event_groups.o
+ .text.xEventGroupWaitBits
+                0x00000000      0x108 build/release/event_groups.o
+ .text.xEventGroupClearBits
+                0x00000000       0x46 build/release/event_groups.o
+ .text.xEventGroupGetBitsFromISR
+                0x00000000       0x1c build/release/event_groups.o
+ .text.xEventGroupSetBits
+                0x00000000       0x8c build/release/event_groups.o
+ .text.xEventGroupSync
+                0x00000000       0xd8 build/release/event_groups.o
+ .text.vEventGroupDelete
+                0x00000000       0x44 build/release/event_groups.o
+ .text.vEventGroupSetBitsCallback
+                0x00000000        0x8 build/release/event_groups.o
+ .text.vEventGroupClearBitsCallback
+                0x00000000        0x8 build/release/event_groups.o
+ .comment       0x00000000       0x4e build/release/event_groups.o
+ .ARM.attributes
+                0x00000000       0x2d build/release/event_groups.o
+ .text          0x00000000        0x0 build/release/freertos.o
+ .data          0x00000000        0x0 build/release/freertos.o
+ .bss           0x00000000        0x0 build/release/freertos.o
+ .text          0x00000000        0x0 build/release/gpio.o
+ .data          0x00000000        0x0 build/release/gpio.o
+ .bss           0x00000000        0x0 build/release/gpio.o
+ .text          0x00000000        0x0 build/release/heap_4.o
+ .data          0x00000000        0x0 build/release/heap_4.o
+ .bss           0x00000000        0x0 build/release/heap_4.o
+ .text.xPortGetFreeHeapSize
+                0x00000000        0xc build/release/heap_4.o
+ .text.xPortGetMinimumEverFreeHeapSize
+                0x00000000        0xc build/release/heap_4.o
+ .text.vPortInitialiseBlocks
+                0x00000000        0x2 build/release/heap_4.o
+ .text.vPortGetHeapStats
+                0x00000000       0x80 build/release/heap_4.o
+ .text          0x00000000        0x0 build/release/key.o
+ .data          0x00000000        0x0 build/release/key.o
+ .bss           0x00000000        0x0 build/release/key.o
+ .text          0x00000000        0x0 build/release/led.o
+ .data          0x00000000        0x0 build/release/led.o
+ .bss           0x00000000        0x0 build/release/led.o
+ .text          0x00000000        0x0 build/release/list.o
+ .data          0x00000000        0x0 build/release/list.o
+ .bss           0x00000000        0x0 build/release/list.o
+ .text          0x00000000        0x0 build/release/main.o
+ .data          0x00000000        0x0 build/release/main.o
+ .bss           0x00000000        0x0 build/release/main.o
+ .text          0x00000000        0x0 build/release/port.o
+ .data          0x00000000        0x0 build/release/port.o
+ .bss           0x00000000        0x0 build/release/port.o
+ .text.vPortEndScheduler
+                0x00000000       0x24 build/release/port.o
+ .text.vPortValidateInterruptPriority
+                0x00000000       0x5c build/release/port.o
+ .text          0x00000000        0x0 build/release/queue.o
+ .data          0x00000000        0x0 build/release/queue.o
+ .bss           0x00000000        0x0 build/release/queue.o
+ .text.prvGetDisinheritPriorityAfterTimeout
+                0x00000000       0x10 build/release/queue.o
+ .text.prvIsQueueFull
+                0x00000000       0x1e build/release/queue.o
+ .text.prvIsQueueEmpty
+                0x00000000       0x1a build/release/queue.o
+ .text.prvCopyDataToQueue
+                0x00000000       0x76 build/release/queue.o
+ .text.prvCopyDataFromQueue
+                0x00000000       0x24 build/release/queue.o
+ .text.prvUnlockQueue
+                0x00000000       0x6e build/release/queue.o
+ .text.xQueueGenericReset
+                0x00000000       0x84 build/release/queue.o
+ .text.prvInitialiseNewQueue
+                0x00000000       0x1c build/release/queue.o
+ .text.xQueueGenericCreateStatic
+                0x00000000       0x94 build/release/queue.o
+ .text.xQueueGenericCreate
+                0x00000000       0x48 build/release/queue.o
+ .text.xQueueGenericSend
+                0x00000000      0x188 build/release/queue.o
+ .text.prvInitialiseMutex
+                0x00000000       0x18 build/release/queue.o
+ .text.xQueueCreateMutex
+                0x00000000       0x16 build/release/queue.o
+ .text.xQueueCreateMutexStatic
+                0x00000000       0x1e build/release/queue.o
+ .text.xQueueGenericSendFromISR
+                0x00000000       0xce build/release/queue.o
+ .text.xQueueGiveFromISR
+                0x00000000       0xb2 build/release/queue.o
+ .text.xQueueReceive
+                0x00000000      0x15e build/release/queue.o
+ .text.xQueueSemaphoreTake
+                0x00000000      0x1a6 build/release/queue.o
+ .text.xQueuePeek
+                0x00000000      0x15e build/release/queue.o
+ .text.xQueueReceiveFromISR
+                0x00000000       0xa8 build/release/queue.o
+ .text.xQueuePeekFromISR
+                0x00000000       0x7e build/release/queue.o
+ .text.uxQueueMessagesWaiting
+                0x00000000       0x26 build/release/queue.o
+ .text.uxQueueSpacesAvailable
+                0x00000000       0x2a build/release/queue.o
+ .text.uxQueueMessagesWaitingFromISR
+                0x00000000       0x18 build/release/queue.o
+ .text.xQueueIsQueueEmptyFromISR
+                0x00000000       0x20 build/release/queue.o
+ .text.xQueueIsQueueFullFromISR
+                0x00000000       0x24 build/release/queue.o
+ .text.vQueueAddToRegistry
+                0x00000000       0x28 build/release/queue.o
+ .text.pcQueueGetName
+                0x00000000       0x28 build/release/queue.o
+ .text.vQueueUnregisterQueue
+                0x00000000       0x2c build/release/queue.o
+ .text.vQueueDelete
+                0x00000000       0x2c build/release/queue.o
+ .bss.xQueueRegistry
+                0x00000000       0x40 build/release/queue.o
+ .comment       0x00000000       0x4e build/release/queue.o
+ .ARM.attributes
+                0x00000000       0x2d build/release/queue.o
+ .text          0x00000000        0x0 build/release/stm32f1xx_hal.o
+ .data          0x00000000        0x0 build/release/stm32f1xx_hal.o
+ .bss           0x00000000        0x0 build/release/stm32f1xx_hal.o
+ .text.HAL_MspInit
+                0x00000000        0x2 build/release/stm32f1xx_hal.o
+ .text.HAL_MspDeInit
+                0x00000000        0x2 build/release/stm32f1xx_hal.o
+ .text.HAL_DeInit
+                0x00000000       0x20 build/release/stm32f1xx_hal.o
+ .text.HAL_GetTickPrio
+                0x00000000        0xc build/release/stm32f1xx_hal.o
+ .text.HAL_SetTickFreq
+                0x00000000       0x2c build/release/stm32f1xx_hal.o
+ .text.HAL_GetTickFreq
+                0x00000000        0xc build/release/stm32f1xx_hal.o
+ .text.HAL_SuspendTick
+                0x00000000        0xe build/release/stm32f1xx_hal.o
+ .text.HAL_ResumeTick
+                0x00000000        0xe build/release/stm32f1xx_hal.o
+ .text.HAL_GetHalVersion
+                0x00000000        0x8 build/release/stm32f1xx_hal.o
+ .text.HAL_GetREVID
+                0x00000000        0xc build/release/stm32f1xx_hal.o
+ .text.HAL_GetDEVID
+                0x00000000       0x10 build/release/stm32f1xx_hal.o
+ .text.HAL_GetUIDw0
+                0x00000000        0xc build/release/stm32f1xx_hal.o
+ .text.HAL_GetUIDw1
+                0x00000000        0xc build/release/stm32f1xx_hal.o
+ .text.HAL_GetUIDw2
+                0x00000000        0xc build/release/stm32f1xx_hal.o
+ .text.HAL_DBGMCU_EnableDBGSleepMode
+                0x00000000       0x10 build/release/stm32f1xx_hal.o
+ .text.HAL_DBGMCU_DisableDBGSleepMode
+                0x00000000       0x10 build/release/stm32f1xx_hal.o
+ .text.HAL_DBGMCU_EnableDBGStopMode
+                0x00000000       0x10 build/release/stm32f1xx_hal.o
+ .text.HAL_DBGMCU_DisableDBGStopMode
+                0x00000000       0x10 build/release/stm32f1xx_hal.o
+ .text.HAL_DBGMCU_EnableDBGStandbyMode
+                0x00000000       0x10 build/release/stm32f1xx_hal.o
+ .text.HAL_DBGMCU_DisableDBGStandbyMode
+                0x00000000       0x10 build/release/stm32f1xx_hal.o
+ .text          0x00000000        0x0 build/release/stm32f1xx_hal_cortex.o
+ .data          0x00000000        0x0 build/release/stm32f1xx_hal_cortex.o
+ .bss           0x00000000        0x0 build/release/stm32f1xx_hal_cortex.o
+ .text.HAL_NVIC_EnableIRQ
+                0x00000000       0x1c build/release/stm32f1xx_hal_cortex.o
+ .text.HAL_NVIC_DisableIRQ
+                0x00000000       0x24 build/release/stm32f1xx_hal_cortex.o
+ .text.HAL_NVIC_SystemReset
+                0x00000000       0x24 build/release/stm32f1xx_hal_cortex.o
+ .text.HAL_NVIC_GetPriorityGrouping
+                0x00000000       0x10 build/release/stm32f1xx_hal_cortex.o
+ .text.HAL_NVIC_GetPriority
+                0x00000000       0x60 build/release/stm32f1xx_hal_cortex.o
+ .text.HAL_NVIC_SetPendingIRQ
+                0x00000000       0x1c build/release/stm32f1xx_hal_cortex.o
+ .text.HAL_NVIC_GetPendingIRQ
+                0x00000000       0x24 build/release/stm32f1xx_hal_cortex.o
+ .text.HAL_NVIC_ClearPendingIRQ
+                0x00000000       0x1c build/release/stm32f1xx_hal_cortex.o
+ .text.HAL_NVIC_GetActive
+                0x00000000       0x24 build/release/stm32f1xx_hal_cortex.o
+ .text.HAL_SYSTICK_CLKSourceConfig
+                0x00000000       0x20 build/release/stm32f1xx_hal_cortex.o
+ .text.HAL_SYSTICK_Callback
+                0x00000000        0x2 build/release/stm32f1xx_hal_cortex.o
+ .text.HAL_SYSTICK_IRQHandler
+                0x00000000        0x8 build/release/stm32f1xx_hal_cortex.o
+ .text          0x00000000        0x0 build/release/stm32f1xx_hal_dma.o
+ .data          0x00000000        0x0 build/release/stm32f1xx_hal_dma.o
+ .bss           0x00000000        0x0 build/release/stm32f1xx_hal_dma.o
+ .text.DMA_SetConfig
+                0x00000000       0x2c build/release/stm32f1xx_hal_dma.o
+ .text.HAL_DMA_Init
+                0x00000000       0x6c build/release/stm32f1xx_hal_dma.o
+ .text.HAL_DMA_DeInit
+                0x00000000       0x68 build/release/stm32f1xx_hal_dma.o
+ .text.HAL_DMA_Start
+                0x00000000       0x52 build/release/stm32f1xx_hal_dma.o
+ .text.HAL_DMA_Start_IT
+                0x00000000       0x76 build/release/stm32f1xx_hal_dma.o
+ .text.HAL_DMA_Abort
+                0x00000000       0x46 build/release/stm32f1xx_hal_dma.o
+ .text.HAL_DMA_Abort_IT
+                0x00000000       0x98 build/release/stm32f1xx_hal_dma.o
+ .text.HAL_DMA_PollForTransfer
+                0x00000000      0x22c build/release/stm32f1xx_hal_dma.o
+ .text.HAL_DMA_IRQHandler
+                0x00000000      0x144 build/release/stm32f1xx_hal_dma.o
+ .text.HAL_DMA_RegisterCallback
+                0x00000000       0x4c build/release/stm32f1xx_hal_dma.o
+ .text.HAL_DMA_UnRegisterCallback
+                0x00000000       0x5c build/release/stm32f1xx_hal_dma.o
+ .text.HAL_DMA_GetState
+                0x00000000        0x6 build/release/stm32f1xx_hal_dma.o
+ .text.HAL_DMA_GetError
+                0x00000000        0x4 build/release/stm32f1xx_hal_dma.o
+ .comment       0x00000000       0x4e build/release/stm32f1xx_hal_dma.o
+ .ARM.attributes
+                0x00000000       0x2d build/release/stm32f1xx_hal_dma.o
+ .text          0x00000000        0x0 build/release/stm32f1xx_hal_exti.o
+ .data          0x00000000        0x0 build/release/stm32f1xx_hal_exti.o
+ .bss           0x00000000        0x0 build/release/stm32f1xx_hal_exti.o
+ .text.HAL_EXTI_SetConfigLine
+                0x00000000       0xd8 build/release/stm32f1xx_hal_exti.o
+ .text.HAL_EXTI_GetConfigLine
+                0x00000000       0xac build/release/stm32f1xx_hal_exti.o
+ .text.HAL_EXTI_ClearConfigLine
+                0x00000000       0x88 build/release/stm32f1xx_hal_exti.o
+ .text.HAL_EXTI_RegisterCallback
+                0x00000000        0xe build/release/stm32f1xx_hal_exti.o
+ .text.HAL_EXTI_GetHandle
+                0x00000000        0xc build/release/stm32f1xx_hal_exti.o
+ .text.HAL_EXTI_IRQHandler
+                0x00000000       0x24 build/release/stm32f1xx_hal_exti.o
+ .text.HAL_EXTI_GetPending
+                0x00000000       0x1c build/release/stm32f1xx_hal_exti.o
+ .text.HAL_EXTI_ClearPending
+                0x00000000       0x14 build/release/stm32f1xx_hal_exti.o
+ .text.HAL_EXTI_GenerateSWI
+                0x00000000       0x14 build/release/stm32f1xx_hal_exti.o
+ .comment       0x00000000       0x4e build/release/stm32f1xx_hal_exti.o
+ .ARM.attributes
+                0x00000000       0x2d build/release/stm32f1xx_hal_exti.o
+ .text          0x00000000        0x0 build/release/stm32f1xx_hal_flash.o
+ .data          0x00000000        0x0 build/release/stm32f1xx_hal_flash.o
+ .bss           0x00000000        0x0 build/release/stm32f1xx_hal_flash.o
+ .text.FLASH_Program_HalfWord
+                0x00000000       0x1c build/release/stm32f1xx_hal_flash.o
+ .text.FLASH_SetErrorCode
+                0x00000000       0x70 build/release/stm32f1xx_hal_flash.o
+ .text.HAL_FLASH_Program_IT
+                0x00000000       0x5c build/release/stm32f1xx_hal_flash.o
+ .text.HAL_FLASH_EndOfOperationCallback
+                0x00000000        0x2 build/release/stm32f1xx_hal_flash.o
+ .text.HAL_FLASH_OperationErrorCallback
+                0x00000000        0x2 build/release/stm32f1xx_hal_flash.o
+ .text.HAL_FLASH_IRQHandler
+                0x00000000      0x150 build/release/stm32f1xx_hal_flash.o
+ .text.HAL_FLASH_Unlock
+                0x00000000       0x34 build/release/stm32f1xx_hal_flash.o
+ .text.HAL_FLASH_Lock
+                0x00000000       0x14 build/release/stm32f1xx_hal_flash.o
+ .text.HAL_FLASH_OB_Unlock
+                0x00000000       0x28 build/release/stm32f1xx_hal_flash.o
+ .text.HAL_FLASH_OB_Lock
+                0x00000000       0x14 build/release/stm32f1xx_hal_flash.o
+ .text.HAL_FLASH_OB_Launch
+                0x00000000        0x8 build/release/stm32f1xx_hal_flash.o
+ .text.HAL_FLASH_GetError
+                0x00000000        0xc build/release/stm32f1xx_hal_flash.o
+ .text.FLASH_WaitForLastOperation
+                0x00000000       0x68 build/release/stm32f1xx_hal_flash.o
+ .text.HAL_FLASH_Program
+                0x00000000       0xa0 build/release/stm32f1xx_hal_flash.o
+ .bss.pFlash    0x00000000       0x20 build/release/stm32f1xx_hal_flash.o
+ .comment       0x00000000       0x4e build/release/stm32f1xx_hal_flash.o
+ .ARM.attributes
+                0x00000000       0x2d build/release/stm32f1xx_hal_flash.o
+ .text          0x00000000        0x0 build/release/stm32f1xx_hal_flash_ex.o
+ .data          0x00000000        0x0 build/release/stm32f1xx_hal_flash_ex.o
+ .bss           0x00000000        0x0 build/release/stm32f1xx_hal_flash_ex.o
+ .text.FLASH_MassErase
+                0x00000000       0x24 build/release/stm32f1xx_hal_flash_ex.o
+ .text.FLASH_OB_GetWRP
+                0x00000000        0xc build/release/stm32f1xx_hal_flash_ex.o
+ .text.FLASH_OB_GetRDP
+                0x00000000       0x18 build/release/stm32f1xx_hal_flash_ex.o
+ .text.FLASH_OB_GetUser
+                0x00000000       0x10 build/release/stm32f1xx_hal_flash_ex.o
+ .text.FLASH_OB_RDP_LevelConfig
+                0x00000000       0x68 build/release/stm32f1xx_hal_flash_ex.o
+ .text.FLASH_OB_UserConfig
+                0x00000000       0x48 build/release/stm32f1xx_hal_flash_ex.o
+ .text.FLASH_OB_ProgramData
+                0x00000000       0x40 build/release/stm32f1xx_hal_flash_ex.o
+ .text.HAL_FLASHEx_OBErase
+                0x00000000       0x50 build/release/stm32f1xx_hal_flash_ex.o
+ .text.FLASH_OB_EnableWRP
+                0x00000000       0xc0 build/release/stm32f1xx_hal_flash_ex.o
+ .text.FLASH_OB_DisableWRP
+                0x00000000       0xc8 build/release/stm32f1xx_hal_flash_ex.o
+ .text.HAL_FLASHEx_OBProgram
+                0x00000000       0x9c build/release/stm32f1xx_hal_flash_ex.o
+ .text.HAL_FLASHEx_OBGetConfig
+                0x00000000       0x1c build/release/stm32f1xx_hal_flash_ex.o
+ .text.HAL_FLASHEx_OBGetUserData
+                0x00000000       0x24 build/release/stm32f1xx_hal_flash_ex.o
+ .text.FLASH_PageErase
+                0x00000000       0x24 build/release/stm32f1xx_hal_flash_ex.o
+ .text.HAL_FLASHEx_Erase
+                0x00000000       0xa4 build/release/stm32f1xx_hal_flash_ex.o
+ .text.HAL_FLASHEx_Erase_IT
+                0x00000000       0x50 build/release/stm32f1xx_hal_flash_ex.o
+ .comment       0x00000000       0x4e build/release/stm32f1xx_hal_flash_ex.o
+ .ARM.attributes
+                0x00000000       0x2d build/release/stm32f1xx_hal_flash_ex.o
+ .text          0x00000000        0x0 build/release/stm32f1xx_hal_gpio.o
+ .data          0x00000000        0x0 build/release/stm32f1xx_hal_gpio.o
+ .bss           0x00000000        0x0 build/release/stm32f1xx_hal_gpio.o
+ .text.HAL_GPIO_DeInit
+                0x00000000      0x100 build/release/stm32f1xx_hal_gpio.o
+ .text.HAL_GPIO_TogglePin
+                0x00000000       0x12 build/release/stm32f1xx_hal_gpio.o
+ .text.HAL_GPIO_LockPin
+                0x00000000       0x2e build/release/stm32f1xx_hal_gpio.o
+ .text.HAL_GPIO_EXTI_Callback
+                0x00000000        0x2 build/release/stm32f1xx_hal_gpio.o
+ .text.HAL_GPIO_EXTI_IRQHandler
+                0x00000000       0x1c build/release/stm32f1xx_hal_gpio.o
+ .text          0x00000000        0x0 build/release/stm32f1xx_hal_gpio_ex.o
+ .data          0x00000000        0x0 build/release/stm32f1xx_hal_gpio_ex.o
+ .bss           0x00000000        0x0 build/release/stm32f1xx_hal_gpio_ex.o
+ .text.HAL_GPIOEx_ConfigEventout
+                0x00000000       0x14 build/release/stm32f1xx_hal_gpio_ex.o
+ .text.HAL_GPIOEx_EnableEventout
+                0x00000000       0x10 build/release/stm32f1xx_hal_gpio_ex.o
+ .text.HAL_GPIOEx_DisableEventout
+                0x00000000       0x10 build/release/stm32f1xx_hal_gpio_ex.o
+ .comment       0x00000000       0x4e build/release/stm32f1xx_hal_gpio_ex.o
+ .ARM.attributes
+                0x00000000       0x2d build/release/stm32f1xx_hal_gpio_ex.o
+ .text          0x00000000        0x0 build/release/stm32f1xx_hal_msp.o
+ .data          0x00000000        0x0 build/release/stm32f1xx_hal_msp.o
+ .bss           0x00000000        0x0 build/release/stm32f1xx_hal_msp.o
+ .text          0x00000000        0x0 build/release/stm32f1xx_hal_pwr.o
+ .data          0x00000000        0x0 build/release/stm32f1xx_hal_pwr.o
+ .bss           0x00000000        0x0 build/release/stm32f1xx_hal_pwr.o
+ .text.PWR_OverloadWfe
+                0x00000000        0x6 build/release/stm32f1xx_hal_pwr.o
+ .text.HAL_PWR_DeInit
+                0x00000000       0x18 build/release/stm32f1xx_hal_pwr.o
+ .text.HAL_PWR_EnableBkUpAccess
+                0x00000000        0xc build/release/stm32f1xx_hal_pwr.o
+ .text.HAL_PWR_DisableBkUpAccess
+                0x00000000        0xc build/release/stm32f1xx_hal_pwr.o
+ .text.HAL_PWR_ConfigPVD
+                0x00000000       0x84 build/release/stm32f1xx_hal_pwr.o
+ .text.HAL_PWR_EnablePVD
+                0x00000000        0xc build/release/stm32f1xx_hal_pwr.o
+ .text.HAL_PWR_DisablePVD
+                0x00000000        0xc build/release/stm32f1xx_hal_pwr.o
+ .text.HAL_PWR_EnableWakeUpPin
+                0x00000000       0x18 build/release/stm32f1xx_hal_pwr.o
+ .text.HAL_PWR_DisableWakeUpPin
+                0x00000000       0x18 build/release/stm32f1xx_hal_pwr.o
+ .text.HAL_PWR_EnterSLEEPMode
+                0x00000000       0x20 build/release/stm32f1xx_hal_pwr.o
+ .text.HAL_PWR_EnterSTOPMode
+                0x00000000       0x48 build/release/stm32f1xx_hal_pwr.o
+ .text.HAL_PWR_EnterSTANDBYMode
+                0x00000000       0x20 build/release/stm32f1xx_hal_pwr.o
+ .text.HAL_PWR_EnableSleepOnExit
+                0x00000000       0x10 build/release/stm32f1xx_hal_pwr.o
+ .text.HAL_PWR_DisableSleepOnExit
+                0x00000000       0x10 build/release/stm32f1xx_hal_pwr.o
+ .text.HAL_PWR_EnableSEVOnPend
+                0x00000000       0x10 build/release/stm32f1xx_hal_pwr.o
+ .text.HAL_PWR_DisableSEVOnPend
+                0x00000000       0x10 build/release/stm32f1xx_hal_pwr.o
+ .text.HAL_PWR_PVDCallback
+                0x00000000        0x2 build/release/stm32f1xx_hal_pwr.o
+ .text.HAL_PWR_PVD_IRQHandler
+                0x00000000       0x20 build/release/stm32f1xx_hal_pwr.o
+ .comment       0x00000000       0x4e build/release/stm32f1xx_hal_pwr.o
+ .ARM.attributes
+                0x00000000       0x2d build/release/stm32f1xx_hal_pwr.o
+ .text          0x00000000        0x0 build/release/stm32f1xx_hal_rcc.o
+ .data          0x00000000        0x0 build/release/stm32f1xx_hal_rcc.o
+ .bss           0x00000000        0x0 build/release/stm32f1xx_hal_rcc.o
+ .text.HAL_RCC_DeInit
+                0x00000000       0xf4 build/release/stm32f1xx_hal_rcc.o
+ .text.HAL_RCC_MCOConfig
+                0x00000000       0x50 build/release/stm32f1xx_hal_rcc.o
+ .text.HAL_RCC_EnableCSS
+                0x00000000        0xc build/release/stm32f1xx_hal_rcc.o
+ .text.HAL_RCC_DisableCSS
+                0x00000000        0xc build/release/stm32f1xx_hal_rcc.o
+ .text.HAL_RCC_GetHCLKFreq
+                0x00000000        0xc build/release/stm32f1xx_hal_rcc.o
+ .text.HAL_RCC_GetPCLK1Freq
+                0x00000000       0x20 build/release/stm32f1xx_hal_rcc.o
+ .text.HAL_RCC_GetPCLK2Freq
+                0x00000000       0x20 build/release/stm32f1xx_hal_rcc.o
+ .text.HAL_RCC_GetOscConfig
+                0x00000000       0xb4 build/release/stm32f1xx_hal_rcc.o
+ .text.HAL_RCC_GetClockConfig
+                0x00000000       0x3c build/release/stm32f1xx_hal_rcc.o
+ .text.HAL_RCC_CSSCallback
+                0x00000000        0x2 build/release/stm32f1xx_hal_rcc.o
+ .text.HAL_RCC_NMI_IRQHandler
+                0x00000000       0x20 build/release/stm32f1xx_hal_rcc.o
+ .text          0x00000000        0x0 build/release/stm32f1xx_hal_rcc_ex.o
+ .data          0x00000000        0x0 build/release/stm32f1xx_hal_rcc_ex.o
+ .bss           0x00000000        0x0 build/release/stm32f1xx_hal_rcc_ex.o
+ .text.HAL_RCCEx_PeriphCLKConfig
+                0x00000000      0x118 build/release/stm32f1xx_hal_rcc_ex.o
+ .text.HAL_RCCEx_GetPeriphCLKConfig
+                0x00000000       0x2c build/release/stm32f1xx_hal_rcc_ex.o
+ .text.HAL_RCCEx_GetPeriphCLKFreq
+                0x00000000       0xd8 build/release/stm32f1xx_hal_rcc_ex.o
+ .rodata.aPLLMULFactorTable.1
+                0x00000000       0x10 build/release/stm32f1xx_hal_rcc_ex.o
+ .rodata.aPredivFactorTable.0
+                0x00000000        0x2 build/release/stm32f1xx_hal_rcc_ex.o
+ .comment       0x00000000       0x4e build/release/stm32f1xx_hal_rcc_ex.o
+ .ARM.attributes
+                0x00000000       0x2d build/release/stm32f1xx_hal_rcc_ex.o
+ .text          0x00000000        0x0 build/release/stm32f1xx_it.o
+ .data          0x00000000        0x0 build/release/stm32f1xx_it.o
+ .bss           0x00000000        0x0 build/release/stm32f1xx_it.o
+ .text          0x00000000        0x0 build/release/stream_buffer.o
+ .data          0x00000000        0x0 build/release/stream_buffer.o
+ .bss           0x00000000        0x0 build/release/stream_buffer.o
+ .text.prvBytesInBuffer
+                0x00000000       0x12 build/release/stream_buffer.o
+ .text.prvInitialiseNewStreamBuffer
+                0x00000000       0x40 build/release/stream_buffer.o
+ .text.prvWriteBytesToBuffer
+                0x00000000       0x8c build/release/stream_buffer.o
+ .text.prvWriteMessageToBuffer
+                0x00000000       0x44 build/release/stream_buffer.o
+ .text.prvReadBytesFromBuffer
+                0x00000000       0x9c build/release/stream_buffer.o
+ .text.prvReadMessageFromBuffer
+                0x00000000       0x4c build/release/stream_buffer.o
+ .text.xStreamBufferGenericCreate
+                0x00000000       0x74 build/release/stream_buffer.o
+ .text.xStreamBufferGenericCreateStatic
+                0x00000000       0xa6 build/release/stream_buffer.o
+ .text.vStreamBufferDelete
+                0x00000000       0x2e build/release/stream_buffer.o
+ .text.xStreamBufferReset
+                0x00000000       0x4a build/release/stream_buffer.o
+ .text.xStreamBufferSetTriggerLevel
+                0x00000000       0x2a build/release/stream_buffer.o
+ .text.xStreamBufferSpacesAvailable
+                0x00000000       0x2a build/release/stream_buffer.o
+ .text.xStreamBufferBytesAvailable
+                0x00000000       0x1c build/release/stream_buffer.o
+ .text.xStreamBufferSend
+                0x00000000      0x108 build/release/stream_buffer.o
+ .text.xStreamBufferSendFromISR
+                0x00000000       0xa4 build/release/stream_buffer.o
+ .text.xStreamBufferReceive
+                0x00000000       0xea build/release/stream_buffer.o
+ .text.xStreamBufferNextMessageLengthBytes
+                0x00000000       0x5c build/release/stream_buffer.o
+ .text.xStreamBufferReceiveFromISR
+                0x00000000       0xa2 build/release/stream_buffer.o
+ .text.xStreamBufferIsEmpty
+                0x00000000       0x24 build/release/stream_buffer.o
+ .text.xStreamBufferIsFull
+                0x00000000       0x38 build/release/stream_buffer.o
+ .text.xStreamBufferSendCompletedFromISR
+                0x00000000       0x52 build/release/stream_buffer.o
+ .text.xStreamBufferReceiveCompletedFromISR
+                0x00000000       0x52 build/release/stream_buffer.o
+ .comment       0x00000000       0x4e build/release/stream_buffer.o
+ .ARM.attributes
+                0x00000000       0x2d build/release/stream_buffer.o
+ .text          0x00000000        0x0 build/release/syscalls.o
+ .data          0x00000000        0x0 build/release/syscalls.o
+ .bss           0x00000000        0x0 build/release/syscalls.o
+ .text.initialise_monitor_handles
+                0x00000000        0x2 build/release/syscalls.o
+ .text._getpid  0x00000000        0x4 build/release/syscalls.o
+ .text._kill    0x00000000       0x10 build/release/syscalls.o
+ .text._exit    0x00000000        0xc build/release/syscalls.o
+ .text._read    0x00000000       0x20 build/release/syscalls.o
+ .text._write   0x00000000       0x1c build/release/syscalls.o
+ .text._close   0x00000000        0x6 build/release/syscalls.o
+ .text._fstat   0x00000000        0xa build/release/syscalls.o
+ .text._isatty  0x00000000        0x4 build/release/syscalls.o
+ .text._lseek   0x00000000        0x4 build/release/syscalls.o
+ .text._open    0x00000000        0xa build/release/syscalls.o
+ .text._wait    0x00000000       0x10 build/release/syscalls.o
+ .text._unlink  0x00000000       0x10 build/release/syscalls.o
+ .text._times   0x00000000        0x6 build/release/syscalls.o
+ .text._stat    0x00000000        0xa build/release/syscalls.o
+ .text._link    0x00000000       0x10 build/release/syscalls.o
+ .text._fork    0x00000000       0x10 build/release/syscalls.o
+ .text._execve  0x00000000       0x10 build/release/syscalls.o
+ .bss.__env     0x00000000        0x4 build/release/syscalls.o
+ .data.environ  0x00000000        0x4 build/release/syscalls.o
+ .comment       0x00000000       0x4e build/release/syscalls.o
+ .ARM.attributes
+                0x00000000       0x2d build/release/syscalls.o
+ .text          0x00000000        0x0 build/release/sysmem.o
+ .data          0x00000000        0x0 build/release/sysmem.o
+ .bss           0x00000000        0x0 build/release/sysmem.o
+ .text._sbrk    0x00000000       0x48 build/release/sysmem.o
+ .bss.__sbrk_heap_end
+                0x00000000        0x4 build/release/sysmem.o
+ .comment       0x00000000       0x4e build/release/sysmem.o
+ .ARM.attributes
+                0x00000000       0x2d build/release/sysmem.o
+ .text          0x00000000        0x0 build/release/system_stm32f1xx.o
+ .data          0x00000000        0x0 build/release/system_stm32f1xx.o
+ .bss           0x00000000        0x0 build/release/system_stm32f1xx.o
+ .text.SystemCoreClockUpdate
+                0x00000000       0x94 build/release/system_stm32f1xx.o
+ .rodata.APBPrescTable
+                0x00000000        0x8 build/release/system_stm32f1xx.o
+ .text          0x00000000        0x0 build/release/tasks.o
+ .data          0x00000000        0x0 build/release/tasks.o
+ .bss           0x00000000        0x0 build/release/tasks.o
+ .text.uxTaskPriorityGet
+                0x00000000       0x20 build/release/tasks.o
+ .text.uxTaskPriorityGetFromISR
+                0x00000000       0x30 build/release/tasks.o
+ .text.vTaskPrioritySet
+                0x00000000       0xe8 build/release/tasks.o
+ .text.xTaskResumeFromISR
+                0x00000000       0xa4 build/release/tasks.o
+ .text.vTaskEndScheduler
+                0x00000000       0x24 build/release/tasks.o
+ .text.xTaskGetTickCount
+                0x00000000        0xc build/release/tasks.o
+ .text.xTaskGetTickCountFromISR
+                0x00000000       0x10 build/release/tasks.o
+ .text.uxTaskGetNumberOfTasks
+                0x00000000        0xc build/release/tasks.o
+ .text.pcTaskGetName
+                0x00000000       0x28 build/release/tasks.o
+ .text.xTaskCatchUpTicks
+                0x00000000       0x38 build/release/tasks.o
+ .text.vTaskPlaceOnEventList
+                0x00000000       0x30 build/release/tasks.o
+ .text.vTaskPlaceOnUnorderedEventList
+                0x00000000       0x58 build/release/tasks.o
+ .text.xTaskRemoveFromEventList
+                0x00000000       0x8c build/release/tasks.o
+ .text.vTaskRemoveFromUnorderedEventList
+                0x00000000       0x88 build/release/tasks.o
+ .text.vTaskSetTimeOutState
+                0x00000000       0x38 build/release/tasks.o
+ .text.vTaskInternalSetTimeOutState
+                0x00000000       0x18 build/release/tasks.o
+ .text.xTaskCheckForTimeOut
+                0x00000000       0x84 build/release/tasks.o
+ .text.vTaskMissedYield
+                0x00000000        0xc build/release/tasks.o
+ .text.xTaskGetCurrentTaskHandle
+                0x00000000        0xc build/release/tasks.o
+ .text.xTaskPriorityInherit
+                0x00000000       0xac build/release/tasks.o
+ .text.xTaskPriorityDisinherit
+                0x00000000       0xb4 build/release/tasks.o
+ .text.vTaskPriorityDisinheritAfterTimeout
+                0x00000000       0xb4 build/release/tasks.o
+ .text.uxTaskResetEventItemValue
+                0x00000000       0x18 build/release/tasks.o
+ .text.pvTaskIncrementMutexHeldCount
+                0x00000000       0x1c build/release/tasks.o
+ .text.ulTaskNotifyTake
+                0x00000000       0x78 build/release/tasks.o
+ .text.xTaskNotifyWait
+                0x00000000       0x98 build/release/tasks.o
+ .text.xTaskGenericNotify
+                0x00000000      0x100 build/release/tasks.o
+ .text.xTaskGenericNotifyFromISR
+                0x00000000      0x134 build/release/tasks.o
+ .text.vTaskNotifyGiveFromISR
+                0x00000000       0xd0 build/release/tasks.o
+ .text.xTaskNotifyStateClear
+                0x00000000       0x34 build/release/tasks.o
+ .text.ulTaskNotifyValueClear
+                0x00000000       0x2c build/release/tasks.o
+ .text          0x00000000        0x0 build/release/timers.o
+ .data          0x00000000        0x0 build/release/timers.o
+ .bss           0x00000000        0x0 build/release/timers.o
+ .comment       0x00000000       0x4e build/release/timers.o
+ .ARM.attributes
+                0x00000000       0x33 build/release/timers.o
+ .text          0x00000000       0x14 build/release/startup_stm32f103xb.o
+ .data          0x00000000        0x0 build/release/startup_stm32f103xb.o
+ .bss           0x00000000        0x0 build/release/startup_stm32f103xb.o
+ .text          0x00000000        0x0 c:/users/fascinating_sea/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/10.2.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(lib_a-errno.o)
+ .data          0x00000000        0x0 c:/users/fascinating_sea/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/10.2.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(lib_a-errno.o)
+ .bss           0x00000000        0x0 c:/users/fascinating_sea/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/10.2.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(lib_a-errno.o)
+ .text.__errno  0x00000000        0xc c:/users/fascinating_sea/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/10.2.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(lib_a-errno.o)
+ .debug_frame   0x00000000       0x20 c:/users/fascinating_sea/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/10.2.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(lib_a-errno.o)
+ .ARM.attributes
+                0x00000000       0x2d c:/users/fascinating_sea/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/10.2.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(lib_a-errno.o)
+ .text          0x00000000        0x0 c:/users/fascinating_sea/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/10.2.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(lib_a-exit.o)
+ .data          0x00000000        0x0 c:/users/fascinating_sea/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/10.2.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(lib_a-exit.o)
+ .bss           0x00000000        0x0 c:/users/fascinating_sea/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/10.2.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(lib_a-exit.o)
+ .text.exit     0x00000000       0x28 c:/users/fascinating_sea/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/10.2.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(lib_a-exit.o)
+ .debug_frame   0x00000000       0x28 c:/users/fascinating_sea/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/10.2.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(lib_a-exit.o)
+ .ARM.attributes
+                0x00000000       0x2d c:/users/fascinating_sea/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/10.2.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(lib_a-exit.o)
+ .text          0x00000000        0x0 c:/users/fascinating_sea/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/10.2.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(lib_a-impure.o)
+ .data          0x00000000        0x0 c:/users/fascinating_sea/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/10.2.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(lib_a-impure.o)
+ .bss           0x00000000        0x0 c:/users/fascinating_sea/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/10.2.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(lib_a-impure.o)
+ .data._impure_ptr
+                0x00000000        0x4 c:/users/fascinating_sea/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/10.2.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(lib_a-impure.o)
+ .data.impure_data
+                0x00000000       0x60 c:/users/fascinating_sea/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/10.2.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(lib_a-impure.o)
+ .rodata._global_impure_ptr
+                0x00000000        0x4 c:/users/fascinating_sea/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/10.2.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(lib_a-impure.o)
+ .ARM.attributes
+                0x00000000       0x2d c:/users/fascinating_sea/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/10.2.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(lib_a-impure.o)
+ .text          0x00000000        0x0 c:/users/fascinating_sea/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/10.2.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(lib_a-init.o)
+ .data          0x00000000        0x0 c:/users/fascinating_sea/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/10.2.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(lib_a-init.o)
+ .bss           0x00000000        0x0 c:/users/fascinating_sea/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/10.2.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(lib_a-init.o)
+ .text          0x00000000        0x0 c:/users/fascinating_sea/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/10.2.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(lib_a-memcpy-stub.o)
+ .data          0x00000000        0x0 c:/users/fascinating_sea/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/10.2.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(lib_a-memcpy-stub.o)
+ .bss           0x00000000        0x0 c:/users/fascinating_sea/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/10.2.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(lib_a-memcpy-stub.o)
+ .text.memcpy   0x00000000       0x1c c:/users/fascinating_sea/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/10.2.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(lib_a-memcpy-stub.o)
+ .debug_frame   0x00000000       0x28 c:/users/fascinating_sea/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/10.2.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(lib_a-memcpy-stub.o)
+ .ARM.attributes
+                0x00000000       0x2d c:/users/fascinating_sea/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/10.2.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(lib_a-memcpy-stub.o)
+ .text          0x00000000        0x0 c:/users/fascinating_sea/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/10.2.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(lib_a-memset.o)
+ .data          0x00000000        0x0 c:/users/fascinating_sea/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/10.2.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(lib_a-memset.o)
+ .bss           0x00000000        0x0 c:/users/fascinating_sea/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/10.2.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(lib_a-memset.o)
+ .text          0x00000000        0x0 c:/users/fascinating_sea/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/10.2.1/thumb/v7-m/nofp/crtend.o
+ .data          0x00000000        0x0 c:/users/fascinating_sea/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/10.2.1/thumb/v7-m/nofp/crtend.o
+ .bss           0x00000000        0x0 c:/users/fascinating_sea/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/10.2.1/thumb/v7-m/nofp/crtend.o
+ .rodata        0x00000000       0x24 c:/users/fascinating_sea/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/10.2.1/thumb/v7-m/nofp/crtend.o
+ .eh_frame      0x00000000        0x4 c:/users/fascinating_sea/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/10.2.1/thumb/v7-m/nofp/crtend.o
+ .ARM.attributes
+                0x00000000       0x2d c:/users/fascinating_sea/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/10.2.1/thumb/v7-m/nofp/crtend.o
+ .text          0x00000000        0x0 c:/users/fascinating_sea/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/10.2.1/thumb/v7-m/nofp/crtn.o
+ .data          0x00000000        0x0 c:/users/fascinating_sea/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/10.2.1/thumb/v7-m/nofp/crtn.o
+ .bss           0x00000000        0x0 c:/users/fascinating_sea/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/10.2.1/thumb/v7-m/nofp/crtn.o
+
+Memory Configuration
+
+Name             Origin             Length             Attributes
+RAM              0x20000000         0x00005000         xrw
+FLASH            0x08000000         0x00010000         xr
+*default*        0x00000000         0xffffffff
+
+Linker script and memory map
+
+LOAD c:/users/fascinating_sea/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/10.2.1/thumb/v7-m/nofp/crti.o
+LOAD c:/users/fascinating_sea/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/10.2.1/thumb/v7-m/nofp/crtbegin.o
+LOAD c:/users/fascinating_sea/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/10.2.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp/crt0.o
+LOAD build/release/OLED.o
+LOAD build/release/beep.o
+LOAD build/release/cmsis_os.o
+LOAD build/release/croutine.o
+LOAD build/release/event_groups.o
+LOAD build/release/freertos.o
+LOAD build/release/gpio.o
+LOAD build/release/heap_4.o
+LOAD build/release/key.o
+LOAD build/release/led.o
+LOAD build/release/list.o
+LOAD build/release/main.o
+LOAD build/release/port.o
+LOAD build/release/queue.o
+LOAD build/release/stm32f1xx_hal.o
+LOAD build/release/stm32f1xx_hal_cortex.o
+LOAD build/release/stm32f1xx_hal_dma.o
+LOAD build/release/stm32f1xx_hal_exti.o
+LOAD build/release/stm32f1xx_hal_flash.o
+LOAD build/release/stm32f1xx_hal_flash_ex.o
+LOAD build/release/stm32f1xx_hal_gpio.o
+LOAD build/release/stm32f1xx_hal_gpio_ex.o
+LOAD build/release/stm32f1xx_hal_msp.o
+LOAD build/release/stm32f1xx_hal_pwr.o
+LOAD build/release/stm32f1xx_hal_rcc.o
+LOAD build/release/stm32f1xx_hal_rcc_ex.o
+LOAD build/release/stm32f1xx_it.o
+LOAD build/release/stream_buffer.o
+LOAD build/release/syscalls.o
+LOAD build/release/sysmem.o
+LOAD build/release/system_stm32f1xx.o
+LOAD build/release/tasks.o
+LOAD build/release/timers.o
+LOAD build/release/startup_stm32f103xb.o
+LOAD c:/users/fascinating_sea/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/10.2.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a
+LOAD c:/users/fascinating_sea/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/10.2.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libm.a
+LOAD c:/users/fascinating_sea/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/10.2.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libnosys.a
+START GROUP
+LOAD c:/users/fascinating_sea/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/10.2.1/thumb/v7-m/nofp\libgcc.a
+LOAD c:/users/fascinating_sea/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/10.2.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a
+END GROUP
+START GROUP
+LOAD c:/users/fascinating_sea/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/10.2.1/thumb/v7-m/nofp\libgcc.a
+LOAD c:/users/fascinating_sea/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/10.2.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a
+END GROUP
+LOAD c:/users/fascinating_sea/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/10.2.1/thumb/v7-m/nofp/crtend.o
+LOAD c:/users/fascinating_sea/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/10.2.1/thumb/v7-m/nofp/crtn.o
+                0x20005000                _estack = (ORIGIN (RAM) + LENGTH (RAM))
+                0x00000200                _Min_Heap_Size = 0x200
+                0x00000400                _Min_Stack_Size = 0x400
+
+.isr_vector     0x08000000      0x10c
+                0x08000000                . = ALIGN (0x4)
+ *(.isr_vector)
+ .isr_vector    0x08000000      0x10c build/release/startup_stm32f103xb.o
+                0x08000000                g_pfnVectors
+                0x0800010c                . = ALIGN (0x4)
+
+.text           0x08000110     0x225c
+                0x08000110                . = ALIGN (0x4)
+ *(.text)
+ .text          0x08000110       0x40 c:/users/fascinating_sea/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/10.2.1/thumb/v7-m/nofp/crtbegin.o
+ *(.text*)
+ .text.OLED_I2C_Init
+                0x08000150       0x24 build/release/OLED.o
+                0x08000150                OLED_I2C_Init
+ .text.OLED_I2C_Start
+                0x08000174       0x3c build/release/OLED.o
+                0x08000174                OLED_I2C_Start
+ .text.OLED_I2C_Stop
+                0x080001b0       0x30 build/release/OLED.o
+                0x080001b0                OLED_I2C_Stop
+ .text.OLED_I2C_SendByte
+                0x080001e0       0x60 build/release/OLED.o
+                0x080001e0                OLED_I2C_SendByte
+ .text.OLED_WriteCommand
+                0x08000240       0x20 build/release/OLED.o
+                0x08000240                OLED_WriteCommand
+ .text.OLED_WriteData
+                0x08000260       0x20 build/release/OLED.o
+                0x08000260                OLED_WriteData
+ .text.OLED_SetCursor
+                0x08000280       0x20 build/release/OLED.o
+                0x08000280                OLED_SetCursor
+ .text.OLED_Clear
+                0x080002a0       0x2c build/release/OLED.o
+                0x080002a0                OLED_Clear
+ .text.OLED_ShowChar
+                0x080002cc       0x64 build/release/OLED.o
+                0x080002cc                OLED_ShowChar
+ .text.OLED_ShowString
+                0x08000330       0x22 build/release/OLED.o
+                0x08000330                OLED_ShowString
+ .text.OLED_Init
+                0x08000352       0xae build/release/OLED.o
+                0x08000352                OLED_Init
+ .text.beep     0x08000400       0x20 build/release/beep.o
+                0x08000400                beep
+ .text.beep_task
+                0x08000420       0x1c build/release/beep.o
+                0x08000420                beep_task
+ .text.create_beep_task
+                0x0800043c       0x30 build/release/beep.o
+                0x0800043c                create_beep_task
+ .text.makeFreeRtosPriority
+                0x0800046c        0xc build/release/cmsis_os.o
+ .text.osKernelStart
+                0x08000478        0xa build/release/cmsis_os.o
+                0x08000478                osKernelStart
+ .text.osThreadCreate
+                0x08000482       0x6a build/release/cmsis_os.o
+                0x08000482                osThreadCreate
+ .text.osDelay  0x080004ec        0xe build/release/cmsis_os.o
+                0x080004ec                osDelay
+ .text.StartDefaultTask
+                0x080004fa        0xa build/release/freertos.o
+                0x080004fa                StartDefaultTask
+ .text.vApplicationGetIdleTaskMemory
+                0x08000504       0x18 build/release/freertos.o
+                0x08000504                vApplicationGetIdleTaskMemory
+ .text.MX_FREERTOS_Init
+                0x0800051c       0x5c build/release/freertos.o
+                0x0800051c                MX_FREERTOS_Init
+ .text.MX_GPIO_Init
+                0x08000578       0xe4 build/release/gpio.o
+                0x08000578                MX_GPIO_Init
+ .text.prvHeapInit
+                0x0800065c       0x64 build/release/heap_4.o
+ .text.prvInsertBlockIntoFreeList
+                0x080006c0       0x60 build/release/heap_4.o
+ .text.pvPortMalloc
+                0x08000720       0xfc build/release/heap_4.o
+                0x08000720                pvPortMalloc
+ .text.vPortFree
+                0x0800081c       0x7c build/release/heap_4.o
+                0x0800081c                vPortFree
+ .text.key_scan
+                0x08000898       0x58 build/release/key.o
+                0x08000898                key_scan
+ .text.key_scan_task
+                0x080008f0      0x12c build/release/key.o
+                0x080008f0                key_scan_task
+ .text.led_green
+                0x08000a1c       0x24 build/release/led.o
+                0x08000a1c                led_green
+ .text.led_green_task
+                0x08000a40       0x1c build/release/led.o
+                0x08000a40                led_green_task
+ .text.led_red  0x08000a5c       0x24 build/release/led.o
+                0x08000a5c                led_red
+ .text.create_led_green_task
+                0x08000a80       0x30 build/release/led.o
+                0x08000a80                create_led_green_task
+ .text.vListInitialise
+                0x08000ab0       0x16 build/release/list.o
+                0x08000ab0                vListInitialise
+ .text.vListInitialiseItem
+                0x08000ac6        0x6 build/release/list.o
+                0x08000ac6                vListInitialiseItem
+ .text.vListInsertEnd
+                0x08000acc       0x16 build/release/list.o
+                0x08000acc                vListInsertEnd
+ .text.vListInsert
+                0x08000ae2       0x32 build/release/list.o
+                0x08000ae2                vListInsert
+ .text.uxListRemove
+                0x08000b14       0x26 build/release/list.o
+                0x08000b14                uxListRemove
+ .text.Error_Handler
+                0x08000b3a        0x4 build/release/main.o
+                0x08000b3a                Error_Handler
+ .text.SystemClock_Config
+                0x08000b3e       0x64 build/release/main.o
+                0x08000b3e                SystemClock_Config
+ *fill*         0x08000ba2        0x2 
+ .text.main     0x08000ba4       0x30 build/release/main.o
+                0x08000ba4                main
+ .text.prvTaskExitError
+                0x08000bd4       0x40 build/release/port.o
+ .text.prvPortStartFirstTask
+                0x08000c14       0x20 build/release/port.o
+ .text.pxPortInitialiseStack
+                0x08000c34       0x24 build/release/port.o
+                0x08000c34                pxPortInitialiseStack
+ *fill*         0x08000c58        0x8 
+ .text.SVC_Handler
+                0x08000c60       0x24 build/release/port.o
+                0x08000c60                SVC_Handler
+ .text.vPortEnterCritical
+                0x08000c84       0x44 build/release/port.o
+                0x08000c84                vPortEnterCritical
+ .text.vPortExitCritical
+                0x08000cc8       0x2c build/release/port.o
+                0x08000cc8                vPortExitCritical
+ *fill*         0x08000cf4        0xc 
+ .text.PendSV_Handler
+                0x08000d00       0x44 build/release/port.o
+                0x08000d00                PendSV_Handler
+ .text.xPortSysTickHandler
+                0x08000d44       0x2c build/release/port.o
+                0x08000d44                xPortSysTickHandler
+ .text.vPortSetupTimerInterrupt
+                0x08000d70       0x28 build/release/port.o
+                0x08000d70                vPortSetupTimerInterrupt
+ .text.xPortStartScheduler
+                0x08000d98       0xc0 build/release/port.o
+                0x08000d98                xPortStartScheduler
+ .text.HAL_InitTick
+                0x08000e58       0x4c build/release/stm32f1xx_hal.o
+                0x08000e58                HAL_InitTick
+ .text.HAL_Init
+                0x08000ea4       0x24 build/release/stm32f1xx_hal.o
+                0x08000ea4                HAL_Init
+ .text.HAL_IncTick
+                0x08000ec8       0x18 build/release/stm32f1xx_hal.o
+                0x08000ec8                HAL_IncTick
+ .text.HAL_GetTick
+                0x08000ee0        0xc build/release/stm32f1xx_hal.o
+                0x08000ee0                HAL_GetTick
+ .text.HAL_Delay
+                0x08000eec       0x28 build/release/stm32f1xx_hal.o
+                0x08000eec                HAL_Delay
+ .text.HAL_NVIC_SetPriorityGrouping
+                0x08000f14       0x24 build/release/stm32f1xx_hal_cortex.o
+                0x08000f14                HAL_NVIC_SetPriorityGrouping
+ .text.HAL_NVIC_SetPriority
+                0x08000f38       0x70 build/release/stm32f1xx_hal_cortex.o
+                0x08000f38                HAL_NVIC_SetPriority
+ .text.HAL_SYSTICK_Config
+                0x08000fa8       0x28 build/release/stm32f1xx_hal_cortex.o
+                0x08000fa8                HAL_SYSTICK_Config
+ .text.HAL_GPIO_Init
+                0x08000fd0      0x224 build/release/stm32f1xx_hal_gpio.o
+                0x08000fd0                HAL_GPIO_Init
+ .text.HAL_GPIO_ReadPin
+                0x080011f4        0xe build/release/stm32f1xx_hal_gpio.o
+                0x080011f4                HAL_GPIO_ReadPin
+ .text.HAL_GPIO_WritePin
+                0x08001202        0xc build/release/stm32f1xx_hal_gpio.o
+                0x08001202                HAL_GPIO_WritePin
+ *fill*         0x0800120e        0x2 
+ .text.HAL_MspInit
+                0x08001210       0x54 build/release/stm32f1xx_hal_msp.o
+                0x08001210                HAL_MspInit
+ .text.RCC_Delay
+                0x08001264       0x2c build/release/stm32f1xx_hal_rcc.o
+ .text.HAL_RCC_OscConfig
+                0x08001290      0x410 build/release/stm32f1xx_hal_rcc.o
+                0x08001290                HAL_RCC_OscConfig
+ .text.HAL_RCC_GetSysClockFreq
+                0x080016a0       0x54 build/release/stm32f1xx_hal_rcc.o
+                0x080016a0                HAL_RCC_GetSysClockFreq
+ .text.HAL_RCC_ClockConfig
+                0x080016f4      0x16c build/release/stm32f1xx_hal_rcc.o
+                0x080016f4                HAL_RCC_ClockConfig
+ .text.NMI_Handler
+                0x08001860        0x2 build/release/stm32f1xx_it.o
+                0x08001860                NMI_Handler
+ .text.HardFault_Handler
+                0x08001862        0x2 build/release/stm32f1xx_it.o
+                0x08001862                HardFault_Handler
+ .text.MemManage_Handler
+                0x08001864        0x2 build/release/stm32f1xx_it.o
+                0x08001864                MemManage_Handler
+ .text.BusFault_Handler
+                0x08001866        0x2 build/release/stm32f1xx_it.o
+                0x08001866                BusFault_Handler
+ .text.UsageFault_Handler
+                0x08001868        0x2 build/release/stm32f1xx_it.o
+                0x08001868                UsageFault_Handler
+ .text.DebugMon_Handler
+                0x0800186a        0x2 build/release/stm32f1xx_it.o
+                0x0800186a                DebugMon_Handler
+ .text.SysTick_Handler
+                0x0800186c       0x16 build/release/stm32f1xx_it.o
+                0x0800186c                SysTick_Handler
+ .text.SystemInit
+                0x08001882        0x2 build/release/system_stm32f1xx.o
+                0x08001882                SystemInit
+ .text.prvTaskIsTaskSuspended
+                0x08001884       0x40 build/release/tasks.o
+ .text.prvResetNextTaskUnblockTime
+                0x080018c4       0x2c build/release/tasks.o
+ .text.prvInitialiseNewTask
+                0x080018f0       0xa2 build/release/tasks.o
+ *fill*         0x08001992        0x2 
+ .text.prvInitialiseTaskLists
+                0x08001994       0x68 build/release/tasks.o
+ .text.prvAddNewTaskToReadyList
+                0x080019fc       0xa8 build/release/tasks.o
+ .text.prvDeleteTCB
+                0x08001aa4       0x38 build/release/tasks.o
+ .text.prvCheckTasksWaitingTermination
+                0x08001adc       0x4c build/release/tasks.o
+ .text.prvIdleTask
+                0x08001b28       0x28 build/release/tasks.o
+ .text.prvAddCurrentTaskToDelayedList
+                0x08001b50       0x98 build/release/tasks.o
+ .text.xTaskCreateStatic
+                0x08001be8       0x76 build/release/tasks.o
+                0x08001be8                xTaskCreateStatic
+ .text.xTaskCreate
+                0x08001c5e       0x68 build/release/tasks.o
+                0x08001c5e                xTaskCreate
+ *fill*         0x08001cc6        0x2 
+ .text.vTaskDelete
+                0x08001cc8       0xe0 build/release/tasks.o
+                0x08001cc8                vTaskDelete
+ .text.vTaskResume
+                0x08001da8       0x88 build/release/tasks.o
+                0x08001da8                vTaskResume
+ .text.vTaskStartScheduler
+                0x08001e30       0x74 build/release/tasks.o
+                0x08001e30                vTaskStartScheduler
+ .text.vTaskSuspendAll
+                0x08001ea4       0x10 build/release/tasks.o
+                0x08001ea4                vTaskSuspendAll
+ .text.xTaskIncrementTick
+                0x08001eb4      0x118 build/release/tasks.o
+                0x08001eb4                xTaskIncrementTick
+ .text.xTaskResumeAll
+                0x08001fcc       0xf8 build/release/tasks.o
+                0x08001fcc                xTaskResumeAll
+ .text.vTaskDelay
+                0x080020c4       0x4c build/release/tasks.o
+                0x080020c4                vTaskDelay
+ .text.vTaskSwitchContext
+                0x08002110       0x98 build/release/tasks.o
+                0x08002110                vTaskSwitchContext
+ .text.vTaskSuspend
+                0x080021a8       0xe8 build/release/tasks.o
+                0x080021a8                vTaskSuspend
+ .text.xTaskGetSchedulerState
+                0x08002290       0x20 build/release/tasks.o
+                0x08002290                xTaskGetSchedulerState
+ .text.Reset_Handler
+                0x080022b0       0x48 build/release/startup_stm32f103xb.o
+                0x080022b0                Reset_Handler
+ .text.Default_Handler
+                0x080022f8        0x2 build/release/startup_stm32f103xb.o
+                0x080022f8                RTC_Alarm_IRQHandler
+                0x080022f8                EXTI2_IRQHandler
+                0x080022f8                TIM1_CC_IRQHandler
+                0x080022f8                PVD_IRQHandler
+                0x080022f8                EXTI3_IRQHandler
+                0x080022f8                EXTI0_IRQHandler
+                0x080022f8                I2C2_EV_IRQHandler
+                0x080022f8                ADC1_2_IRQHandler
+                0x080022f8                SPI1_IRQHandler
+                0x080022f8                TAMPER_IRQHandler
+                0x080022f8                DMA1_Channel4_IRQHandler
+                0x080022f8                USART3_IRQHandler
+                0x080022f8                RTC_IRQHandler
+                0x080022f8                DMA1_Channel7_IRQHandler
+                0x080022f8                CAN1_RX1_IRQHandler
+                0x080022f8                TIM4_IRQHandler
+                0x080022f8                I2C1_EV_IRQHandler
+                0x080022f8                DMA1_Channel6_IRQHandler
+                0x080022f8                TIM3_IRQHandler
+                0x080022f8                RCC_IRQHandler
+                0x080022f8                TIM1_TRG_COM_IRQHandler
+                0x080022f8                DMA1_Channel1_IRQHandler
+                0x080022f8                Default_Handler
+                0x080022f8                EXTI15_10_IRQHandler
+                0x080022f8                EXTI9_5_IRQHandler
+                0x080022f8                SPI2_IRQHandler
+                0x080022f8                DMA1_Channel5_IRQHandler
+                0x080022f8                EXTI4_IRQHandler
+                0x080022f8                USB_LP_CAN1_RX0_IRQHandler
+                0x080022f8                USB_HP_CAN1_TX_IRQHandler
+                0x080022f8                DMA1_Channel3_IRQHandler
+                0x080022f8                TIM1_UP_IRQHandler
+                0x080022f8                WWDG_IRQHandler
+                0x080022f8                TIM2_IRQHandler
+                0x080022f8                TIM1_BRK_IRQHandler
+                0x080022f8                EXTI1_IRQHandler
+                0x080022f8                USART2_IRQHandler
+                0x080022f8                I2C2_ER_IRQHandler
+                0x080022f8                DMA1_Channel2_IRQHandler
+                0x080022f8                CAN1_SCE_IRQHandler
+                0x080022f8                FLASH_IRQHandler
+                0x080022f8                USART1_IRQHandler
+                0x080022f8                I2C1_ER_IRQHandler
+                0x080022f8                USBWakeUp_IRQHandler
+ *fill*         0x080022fa        0x2 
+ .text.__libc_init_array
+                0x080022fc       0x48 c:/users/fascinating_sea/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/10.2.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(lib_a-init.o)
+                0x080022fc                __libc_init_array
+ .text.memset   0x08002344       0x10 c:/users/fascinating_sea/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/10.2.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(lib_a-memset.o)
+                0x08002344                memset
+ *(.glue_7)
+ .glue_7        0x08002354        0x0 linker stubs
+ *(.glue_7t)
+ .glue_7t       0x08002354        0x0 linker stubs
+ *(.eh_frame)
+ .eh_frame      0x08002354        0x0 c:/users/fascinating_sea/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/10.2.1/thumb/v7-m/nofp/crtbegin.o
+ *(.init)
+ .init          0x08002354        0x4 c:/users/fascinating_sea/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/10.2.1/thumb/v7-m/nofp/crti.o
+                0x08002354                _init
+ .init          0x08002358        0x8 c:/users/fascinating_sea/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/10.2.1/thumb/v7-m/nofp/crtn.o
+ *(.fini)
+ .fini          0x08002360        0x4 c:/users/fascinating_sea/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/10.2.1/thumb/v7-m/nofp/crti.o
+                0x08002360                _fini
+ .fini          0x08002364        0x8 c:/users/fascinating_sea/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/10.2.1/thumb/v7-m/nofp/crtn.o
+                0x0800236c                . = ALIGN (0x4)
+                0x0800236c                _etext = .
+
+.vfp11_veneer   0x0800236c        0x0
+ .vfp11_veneer  0x0800236c        0x0 linker stubs
+
+.v4_bx          0x0800236c        0x0
+ .v4_bx         0x0800236c        0x0 linker stubs
+
+.iplt           0x0800236c        0x0
+ .iplt          0x0800236c        0x0 c:/users/fascinating_sea/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/10.2.1/thumb/v7-m/nofp/crtbegin.o
+
+.rodata         0x0800236c      0x70c
+                0x0800236c                . = ALIGN (0x4)
+ *(.rodata)
+ .rodata        0x0800236c       0x1c build/release/beep.o
+ .rodata        0x08002388       0x38 build/release/freertos.o
+ .rodata        0x080023c0       0x1c build/release/led.o
+ *(.rodata*)
+ .rodata.OLED_F8x16
+                0x080023dc      0x5f0 build/release/OLED.o
+                0x080023dc                OLED_F8x16
+ .rodata.str1.4
+                0x080029cc        0x5 build/release/beep.o
+ *fill*         0x080029d1        0x3 
+ .rodata.str1.4
+                0x080029d4       0x15 build/release/freertos.o
+ *fill*         0x080029e9        0x3 
+ .rodata.key_scan_task.str1.4
+                0x080029ec       0x41 build/release/key.o
+ *fill*         0x08002a2d        0x3 
+ .rodata.str1.4
+                0x08002a30        0xa build/release/led.o
+ *fill*         0x08002a3a        0x2 
+ .rodata.main.str1.4
+                0x08002a3c        0xd build/release/main.o
+ *fill*         0x08002a49        0x3 
+ .rodata.aPLLMULFactorTable.1
+                0x08002a4c       0x10 build/release/stm32f1xx_hal_rcc.o
+ .rodata.aPredivFactorTable.0
+                0x08002a5c        0x2 build/release/stm32f1xx_hal_rcc.o
+ *fill*         0x08002a5e        0x2 
+ .rodata.AHBPrescTable
+                0x08002a60       0x10 build/release/system_stm32f1xx.o
+                0x08002a60                AHBPrescTable
+ .rodata.vTaskStartScheduler.str1.4
+                0x08002a70        0x5 build/release/tasks.o
+                0x08002a78                . = ALIGN (0x4)
+ *fill*         0x08002a75        0x3 
+
+.rel.dyn        0x08002a78        0x0
+ .rel.iplt      0x08002a78        0x0 c:/users/fascinating_sea/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/10.2.1/thumb/v7-m/nofp/crtbegin.o
+
+.ARM.extab      0x08002a78        0x0
+                0x08002a78                . = ALIGN (0x4)
+ *(.ARM.extab* .gnu.linkonce.armextab.*)
+                0x08002a78                . = ALIGN (0x4)
+
+.ARM            0x08002a78        0x0
+                0x08002a78                . = ALIGN (0x4)
+                0x08002a78                __exidx_start = .
+ *(.ARM.exidx*)
+                0x08002a78                __exidx_end = .
+                0x08002a78                . = ALIGN (0x4)
+
+.preinit_array  0x08002a78        0x0
+                0x08002a78                . = ALIGN (0x4)
+                0x08002a78                PROVIDE (__preinit_array_start = .)
+ *(.preinit_array*)
+                0x08002a78                PROVIDE (__preinit_array_end = .)
+                0x08002a78                . = ALIGN (0x4)
+
+.init_array     0x08002a78        0x4
+                0x08002a78                . = ALIGN (0x4)
+                0x08002a78                PROVIDE (__init_array_start = .)
+ *(SORT_BY_NAME(.init_array.*))
+ *(.init_array*)
+ .init_array    0x08002a78        0x4 c:/users/fascinating_sea/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/10.2.1/thumb/v7-m/nofp/crtbegin.o
+                0x08002a7c                PROVIDE (__init_array_end = .)
+                0x08002a7c                . = ALIGN (0x4)
+
+.fini_array     0x08002a7c        0x4
+                0x08002a7c                . = ALIGN (0x4)
+                [!provide]                PROVIDE (__fini_array_start = .)
+ *(SORT_BY_NAME(.fini_array.*))
+ *(.fini_array*)
+ .fini_array    0x08002a7c        0x4 c:/users/fascinating_sea/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/10.2.1/thumb/v7-m/nofp/crtbegin.o
+                [!provide]                PROVIDE (__fini_array_end = .)
+                0x08002a80                . = ALIGN (0x4)
+                0x08002a80                _sidata = LOADADDR (.data)
+
+.data           0x20000000       0x10 load address 0x08002a80
+                0x20000000                . = ALIGN (0x4)
+                0x20000000                _sdata = .
+ *(.data)
+ *(.data*)
+ .data.uxCriticalNesting
+                0x20000000        0x4 build/release/port.o
+ .data.uwTickFreq
+                0x20000004        0x1 build/release/stm32f1xx_hal.o
+                0x20000004                uwTickFreq
+ *fill*         0x20000005        0x3 
+ .data.uwTickPrio
+                0x20000008        0x4 build/release/stm32f1xx_hal.o
+                0x20000008                uwTickPrio
+ .data.SystemCoreClock
+                0x2000000c        0x4 build/release/system_stm32f1xx.o
+                0x2000000c                SystemCoreClock
+ *(.RamFunc)
+ *(.RamFunc*)
+                0x20000010                . = ALIGN (0x4)
+                0x20000010                _edata = .
+
+.igot.plt       0x20000010        0x0 load address 0x08002a90
+ .igot.plt      0x20000010        0x0 c:/users/fascinating_sea/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/10.2.1/thumb/v7-m/nofp/crtbegin.o
+                0x20000010                . = ALIGN (0x4)
+
+.bss            0x20000010      0xfd8 load address 0x08002a90
+                0x20000010                _sbss = .
+                0x20000010                __bss_start__ = _sbss
+ *(.bss)
+ .bss           0x20000010       0x1c c:/users/fascinating_sea/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/10.2.1/thumb/v7-m/nofp/crtbegin.o
+ *(.bss*)
+ .bss.beepHandle
+                0x2000002c        0x4 build/release/freertos.o
+                0x2000002c                beepHandle
+ .bss.defaultTaskHandle
+                0x20000030        0x4 build/release/freertos.o
+                0x20000030                defaultTaskHandle
+ .bss.key_scanHandle
+                0x20000034        0x4 build/release/freertos.o
+                0x20000034                key_scanHandle
+ .bss.led_greenHandle
+                0x20000038        0x4 build/release/freertos.o
+                0x20000038                led_greenHandle
+ .bss.xIdleStack
+                0x2000003c      0x200 build/release/freertos.o
+ .bss.xIdleTaskTCBBuffer
+                0x2000023c       0x54 build/release/freertos.o
+ .bss.pxEnd     0x20000290        0x4 build/release/heap_4.o
+ .bss.ucHeap    0x20000294      0xc00 build/release/heap_4.o
+ .bss.xBlockAllocatedBit
+                0x20000e94        0x4 build/release/heap_4.o
+ .bss.xFreeBytesRemaining
+                0x20000e98        0x4 build/release/heap_4.o
+ .bss.xMinimumEverFreeBytesRemaining
+                0x20000e9c        0x4 build/release/heap_4.o
+ .bss.xNumberOfSuccessfulAllocations
+                0x20000ea0        0x4 build/release/heap_4.o
+ .bss.xNumberOfSuccessfulFrees
+                0x20000ea4        0x4 build/release/heap_4.o
+ .bss.xStart    0x20000ea8        0x8 build/release/heap_4.o
+ .bss.brunning  0x20000eb0        0x1 build/release/key.o
+                0x20000eb0                brunning
+ .bss.ucMaxSysCallPriority
+                0x20000eb1        0x1 build/release/port.o
+ *fill*         0x20000eb2        0x2 
+ .bss.ulMaxPRIGROUPValue
+                0x20000eb4        0x4 build/release/port.o
+ .bss.uwTick    0x20000eb8        0x4 build/release/stm32f1xx_hal.o
+                0x20000eb8                uwTick
+ .bss.pxCurrentTCB
+                0x20000ebc        0x4 build/release/tasks.o
+                0x20000ebc                pxCurrentTCB
+ .bss.pxDelayedTaskList
+                0x20000ec0        0x4 build/release/tasks.o
+ .bss.pxOverflowDelayedTaskList
+                0x20000ec4        0x4 build/release/tasks.o
+ .bss.pxReadyTasksLists
+                0x20000ec8       0x8c build/release/tasks.o
+ .bss.uxCurrentNumberOfTasks
+                0x20000f54        0x4 build/release/tasks.o
+ .bss.uxDeletedTasksWaitingCleanUp
+                0x20000f58        0x4 build/release/tasks.o
+ .bss.uxSchedulerSuspended
+                0x20000f5c        0x4 build/release/tasks.o
+ .bss.uxTaskNumber
+                0x20000f60        0x4 build/release/tasks.o
+ .bss.uxTopReadyPriority
+                0x20000f64        0x4 build/release/tasks.o
+ .bss.xDelayedTaskList1
+                0x20000f68       0x14 build/release/tasks.o
+ .bss.xDelayedTaskList2
+                0x20000f7c       0x14 build/release/tasks.o
+ .bss.xIdleTaskHandle
+                0x20000f90        0x4 build/release/tasks.o
+ .bss.xNextTaskUnblockTime
+                0x20000f94        0x4 build/release/tasks.o
+ .bss.xNumOfOverflows
+                0x20000f98        0x4 build/release/tasks.o
+ .bss.xPendedTicks
+                0x20000f9c        0x4 build/release/tasks.o
+ .bss.xPendingReadyList
+                0x20000fa0       0x14 build/release/tasks.o
+ .bss.xSchedulerRunning
+                0x20000fb4        0x4 build/release/tasks.o
+ .bss.xSuspendedTaskList
+                0x20000fb8       0x14 build/release/tasks.o
+ .bss.xTasksWaitingTermination
+                0x20000fcc       0x14 build/release/tasks.o
+ .bss.xTickCount
+                0x20000fe0        0x4 build/release/tasks.o
+ .bss.xYieldPending
+                0x20000fe4        0x4 build/release/tasks.o
+ *(COMMON)
+                0x20000fe8                . = ALIGN (0x4)
+                0x20000fe8                _ebss = .
+                0x20000fe8                __bss_end__ = _ebss
+
+._user_heap_stack
+                0x20000fe8      0x600 load address 0x08002a90
+                0x20000fe8                . = ALIGN (0x8)
+                [!provide]                PROVIDE (end = .)
+                0x20000fe8                PROVIDE (_end = .)
+                0x200011e8                . = (. + _Min_Heap_Size)
+ *fill*         0x20000fe8      0x200 
+                0x200015e8                . = (. + _Min_Stack_Size)
+ *fill*         0x200011e8      0x400 
+                0x200015e8                . = ALIGN (0x8)
+
+/DISCARD/
+ libc.a(*)
+ libm.a(*)
+ libgcc.a(*)
+OUTPUT(build/release/FreeRTOS_LED.elf elf32-littlearm)
+LOAD linker stubs
+LOAD c:/users/fascinating_sea/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/10.2.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc.a
+LOAD c:/users/fascinating_sea/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/10.2.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libm.a
+LOAD c:/users/fascinating_sea/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/10.2.1/thumb/v7-m/nofp\libgcc.a
+
+.ARM.attributes
+                0x00000000       0x29
+ .ARM.attributes
+                0x00000000       0x1d c:/users/fascinating_sea/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/10.2.1/thumb/v7-m/nofp/crti.o
+ .ARM.attributes
+                0x0000001d       0x2d c:/users/fascinating_sea/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/10.2.1/thumb/v7-m/nofp/crtbegin.o
+ .ARM.attributes
+                0x0000004a       0x2d build/release/OLED.o
+ .ARM.attributes
+                0x00000077       0x2d build/release/beep.o
+ .ARM.attributes
+                0x000000a4       0x2d build/release/cmsis_os.o
+ .ARM.attributes
+                0x000000d1       0x2d build/release/freertos.o
+ .ARM.attributes
+                0x000000fe       0x2d build/release/gpio.o
+ .ARM.attributes
+                0x0000012b       0x2d build/release/heap_4.o
+ .ARM.attributes
+                0x00000158       0x2d build/release/key.o
+ .ARM.attributes
+                0x00000185       0x2d build/release/led.o
+ .ARM.attributes
+                0x000001b2       0x2d build/release/list.o
+ .ARM.attributes
+                0x000001df       0x2d build/release/main.o
+ .ARM.attributes
+                0x0000020c       0x2d build/release/port.o
+ .ARM.attributes
+                0x00000239       0x2d build/release/stm32f1xx_hal.o
+ .ARM.attributes
+                0x00000266       0x2d build/release/stm32f1xx_hal_cortex.o
+ .ARM.attributes
+                0x00000293       0x2d build/release/stm32f1xx_hal_gpio.o
+ .ARM.attributes
+                0x000002c0       0x2d build/release/stm32f1xx_hal_msp.o
+ .ARM.attributes
+                0x000002ed       0x2d build/release/stm32f1xx_hal_rcc.o
+ .ARM.attributes
+                0x0000031a       0x2d build/release/stm32f1xx_it.o
+ .ARM.attributes
+                0x00000347       0x2d build/release/system_stm32f1xx.o
+ .ARM.attributes
+                0x00000374       0x2d build/release/tasks.o
+ .ARM.attributes
+                0x000003a1       0x21 build/release/startup_stm32f103xb.o
+ .ARM.attributes
+                0x000003c2       0x2d c:/users/fascinating_sea/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/10.2.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(lib_a-init.o)
+ .ARM.attributes
+                0x000003ef       0x2d c:/users/fascinating_sea/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/10.2.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(lib_a-memset.o)
+ .ARM.attributes
+                0x0000041c       0x1d c:/users/fascinating_sea/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/10.2.1/thumb/v7-m/nofp/crtn.o
+
+.comment        0x00000000       0x4d
+ .comment       0x00000000       0x4d build/release/OLED.o
+                                 0x4e (size before relaxing)
+ .comment       0x0000004d       0x4e build/release/beep.o
+ .comment       0x0000004d       0x4e build/release/cmsis_os.o
+ .comment       0x0000004d       0x4e build/release/freertos.o
+ .comment       0x0000004d       0x4e build/release/gpio.o
+ .comment       0x0000004d       0x4e build/release/heap_4.o
+ .comment       0x0000004d       0x4e build/release/key.o
+ .comment       0x0000004d       0x4e build/release/led.o
+ .comment       0x0000004d       0x4e build/release/list.o
+ .comment       0x0000004d       0x4e build/release/main.o
+ .comment       0x0000004d       0x4e build/release/port.o
+ .comment       0x0000004d       0x4e build/release/stm32f1xx_hal.o
+ .comment       0x0000004d       0x4e build/release/stm32f1xx_hal_cortex.o
+ .comment       0x0000004d       0x4e build/release/stm32f1xx_hal_gpio.o
+ .comment       0x0000004d       0x4e build/release/stm32f1xx_hal_msp.o
+ .comment       0x0000004d       0x4e build/release/stm32f1xx_hal_rcc.o
+ .comment       0x0000004d       0x4e build/release/stm32f1xx_it.o
+ .comment       0x0000004d       0x4e build/release/system_stm32f1xx.o
+ .comment       0x0000004d       0x4e build/release/tasks.o
+
+.debug_frame    0x00000000       0x4c
+ .debug_frame   0x00000000       0x2c c:/users/fascinating_sea/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/10.2.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(lib_a-init.o)
+ .debug_frame   0x0000002c       0x20 c:/users/fascinating_sea/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/10.2.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(lib_a-memset.o)
+
+Cross Reference Table
+
+Symbol                                            File
+ADC1_2_IRQHandler                                 build/release/startup_stm32f103xb.o
+AHBPrescTable                                     build/release/system_stm32f1xx.o
+                                                  build/release/stm32f1xx_hal_rcc.o
+APBPrescTable                                     build/release/system_stm32f1xx.o
+                                                  build/release/stm32f1xx_hal_rcc.o
+BusFault_Handler                                  build/release/stm32f1xx_it.o
+CAN1_RX1_IRQHandler                               build/release/startup_stm32f103xb.o
+CAN1_SCE_IRQHandler                               build/release/startup_stm32f103xb.o
+DMA1_Channel1_IRQHandler                          build/release/startup_stm32f103xb.o
+DMA1_Channel2_IRQHandler                          build/release/startup_stm32f103xb.o
+DMA1_Channel3_IRQHandler                          build/release/startup_stm32f103xb.o
+DMA1_Channel4_IRQHandler                          build/release/startup_stm32f103xb.o
+DMA1_Channel5_IRQHandler                          build/release/startup_stm32f103xb.o
+DMA1_Channel6_IRQHandler                          build/release/startup_stm32f103xb.o
+DMA1_Channel7_IRQHandler                          build/release/startup_stm32f103xb.o
+DebugMon_Handler                                  build/release/stm32f1xx_it.o
+Default_Handler                                   build/release/startup_stm32f103xb.o
+EXTI0_IRQHandler                                  build/release/startup_stm32f103xb.o
+EXTI15_10_IRQHandler                              build/release/startup_stm32f103xb.o
+EXTI1_IRQHandler                                  build/release/startup_stm32f103xb.o
+EXTI2_IRQHandler                                  build/release/startup_stm32f103xb.o
+EXTI3_IRQHandler                                  build/release/startup_stm32f103xb.o
+EXTI4_IRQHandler                                  build/release/startup_stm32f103xb.o
+EXTI9_5_IRQHandler                                build/release/startup_stm32f103xb.o
+Error_Handler                                     build/release/main.o
+FLASH_IRQHandler                                  build/release/startup_stm32f103xb.o
+FLASH_PageErase                                   build/release/stm32f1xx_hal_flash_ex.o
+                                                  build/release/stm32f1xx_hal_flash.o
+FLASH_WaitForLastOperation                        build/release/stm32f1xx_hal_flash.o
+                                                  build/release/stm32f1xx_hal_flash_ex.o
+HAL_DBGMCU_DisableDBGSleepMode                    build/release/stm32f1xx_hal.o
+HAL_DBGMCU_DisableDBGStandbyMode                  build/release/stm32f1xx_hal.o
+HAL_DBGMCU_DisableDBGStopMode                     build/release/stm32f1xx_hal.o
+HAL_DBGMCU_EnableDBGSleepMode                     build/release/stm32f1xx_hal.o
+HAL_DBGMCU_EnableDBGStandbyMode                   build/release/stm32f1xx_hal.o
+HAL_DBGMCU_EnableDBGStopMode                      build/release/stm32f1xx_hal.o
+HAL_DMA_Abort                                     build/release/stm32f1xx_hal_dma.o
+HAL_DMA_Abort_IT                                  build/release/stm32f1xx_hal_dma.o
+HAL_DMA_DeInit                                    build/release/stm32f1xx_hal_dma.o
+HAL_DMA_GetError                                  build/release/stm32f1xx_hal_dma.o
+HAL_DMA_GetState                                  build/release/stm32f1xx_hal_dma.o
+HAL_DMA_IRQHandler                                build/release/stm32f1xx_hal_dma.o
+HAL_DMA_Init                                      build/release/stm32f1xx_hal_dma.o
+HAL_DMA_PollForTransfer                           build/release/stm32f1xx_hal_dma.o
+HAL_DMA_RegisterCallback                          build/release/stm32f1xx_hal_dma.o
+HAL_DMA_Start                                     build/release/stm32f1xx_hal_dma.o
+HAL_DMA_Start_IT                                  build/release/stm32f1xx_hal_dma.o
+HAL_DMA_UnRegisterCallback                        build/release/stm32f1xx_hal_dma.o
+HAL_DeInit                                        build/release/stm32f1xx_hal.o
+HAL_Delay                                         build/release/stm32f1xx_hal.o
+                                                  build/release/key.o
+HAL_EXTI_ClearConfigLine                          build/release/stm32f1xx_hal_exti.o
+HAL_EXTI_ClearPending                             build/release/stm32f1xx_hal_exti.o
+HAL_EXTI_GenerateSWI                              build/release/stm32f1xx_hal_exti.o
+HAL_EXTI_GetConfigLine                            build/release/stm32f1xx_hal_exti.o
+HAL_EXTI_GetHandle                                build/release/stm32f1xx_hal_exti.o
+HAL_EXTI_GetPending                               build/release/stm32f1xx_hal_exti.o
+HAL_EXTI_IRQHandler                               build/release/stm32f1xx_hal_exti.o
+HAL_EXTI_RegisterCallback                         build/release/stm32f1xx_hal_exti.o
+HAL_EXTI_SetConfigLine                            build/release/stm32f1xx_hal_exti.o
+HAL_FLASHEx_Erase                                 build/release/stm32f1xx_hal_flash_ex.o
+HAL_FLASHEx_Erase_IT                              build/release/stm32f1xx_hal_flash_ex.o
+HAL_FLASHEx_OBErase                               build/release/stm32f1xx_hal_flash_ex.o
+HAL_FLASHEx_OBGetConfig                           build/release/stm32f1xx_hal_flash_ex.o
+HAL_FLASHEx_OBGetUserData                         build/release/stm32f1xx_hal_flash_ex.o
+HAL_FLASHEx_OBProgram                             build/release/stm32f1xx_hal_flash_ex.o
+HAL_FLASH_EndOfOperationCallback                  build/release/stm32f1xx_hal_flash.o
+HAL_FLASH_GetError                                build/release/stm32f1xx_hal_flash.o
+HAL_FLASH_IRQHandler                              build/release/stm32f1xx_hal_flash.o
+HAL_FLASH_Lock                                    build/release/stm32f1xx_hal_flash.o
+HAL_FLASH_OB_Launch                               build/release/stm32f1xx_hal_flash.o
+HAL_FLASH_OB_Lock                                 build/release/stm32f1xx_hal_flash.o
+HAL_FLASH_OB_Unlock                               build/release/stm32f1xx_hal_flash.o
+HAL_FLASH_OperationErrorCallback                  build/release/stm32f1xx_hal_flash.o
+HAL_FLASH_Program                                 build/release/stm32f1xx_hal_flash.o
+HAL_FLASH_Program_IT                              build/release/stm32f1xx_hal_flash.o
+HAL_FLASH_Unlock                                  build/release/stm32f1xx_hal_flash.o
+HAL_GPIOEx_ConfigEventout                         build/release/stm32f1xx_hal_gpio_ex.o
+HAL_GPIOEx_DisableEventout                        build/release/stm32f1xx_hal_gpio_ex.o
+HAL_GPIOEx_EnableEventout                         build/release/stm32f1xx_hal_gpio_ex.o
+HAL_GPIO_DeInit                                   build/release/stm32f1xx_hal_gpio.o
+HAL_GPIO_EXTI_Callback                            build/release/stm32f1xx_hal_gpio.o
+HAL_GPIO_EXTI_IRQHandler                          build/release/stm32f1xx_hal_gpio.o
+HAL_GPIO_Init                                     build/release/stm32f1xx_hal_gpio.o
+                                                  build/release/stm32f1xx_hal_rcc.o
+                                                  build/release/gpio.o
+HAL_GPIO_LockPin                                  build/release/stm32f1xx_hal_gpio.o
+HAL_GPIO_ReadPin                                  build/release/stm32f1xx_hal_gpio.o
+                                                  build/release/key.o
+HAL_GPIO_TogglePin                                build/release/stm32f1xx_hal_gpio.o
+HAL_GPIO_WritePin                                 build/release/stm32f1xx_hal_gpio.o
+                                                  build/release/led.o
+                                                  build/release/gpio.o
+                                                  build/release/beep.o
+                                                  build/release/OLED.o
+HAL_GetDEVID                                      build/release/stm32f1xx_hal.o
+HAL_GetHalVersion                                 build/release/stm32f1xx_hal.o
+HAL_GetREVID                                      build/release/stm32f1xx_hal.o
+HAL_GetTick                                       build/release/stm32f1xx_hal.o
+                                                  build/release/stm32f1xx_hal_rcc_ex.o
+                                                  build/release/stm32f1xx_hal_rcc.o
+                                                  build/release/stm32f1xx_hal_flash.o
+                                                  build/release/stm32f1xx_hal_dma.o
+HAL_GetTickFreq                                   build/release/stm32f1xx_hal.o
+HAL_GetTickPrio                                   build/release/stm32f1xx_hal.o
+HAL_GetUIDw0                                      build/release/stm32f1xx_hal.o
+HAL_GetUIDw1                                      build/release/stm32f1xx_hal.o
+HAL_GetUIDw2                                      build/release/stm32f1xx_hal.o
+HAL_IncTick                                       build/release/stm32f1xx_hal.o
+                                                  build/release/stm32f1xx_it.o
+HAL_Init                                          build/release/stm32f1xx_hal.o
+                                                  build/release/main.o
+HAL_InitTick                                      build/release/stm32f1xx_hal.o
+                                                  build/release/stm32f1xx_hal_rcc.o
+HAL_MspDeInit                                     build/release/stm32f1xx_hal.o
+HAL_MspInit                                       build/release/stm32f1xx_hal_msp.o
+                                                  build/release/stm32f1xx_hal.o
+HAL_NVIC_ClearPendingIRQ                          build/release/stm32f1xx_hal_cortex.o
+HAL_NVIC_DisableIRQ                               build/release/stm32f1xx_hal_cortex.o
+HAL_NVIC_EnableIRQ                                build/release/stm32f1xx_hal_cortex.o
+HAL_NVIC_GetActive                                build/release/stm32f1xx_hal_cortex.o
+HAL_NVIC_GetPendingIRQ                            build/release/stm32f1xx_hal_cortex.o
+HAL_NVIC_GetPriority                              build/release/stm32f1xx_hal_cortex.o
+HAL_NVIC_GetPriorityGrouping                      build/release/stm32f1xx_hal_cortex.o
+HAL_NVIC_SetPendingIRQ                            build/release/stm32f1xx_hal_cortex.o
+HAL_NVIC_SetPriority                              build/release/stm32f1xx_hal_cortex.o
+                                                  build/release/stm32f1xx_hal_msp.o
+                                                  build/release/stm32f1xx_hal.o
+HAL_NVIC_SetPriorityGrouping                      build/release/stm32f1xx_hal_cortex.o
+                                                  build/release/stm32f1xx_hal.o
+HAL_NVIC_SystemReset                              build/release/stm32f1xx_hal_cortex.o
+                                                  build/release/stm32f1xx_hal_flash.o
+HAL_PWR_ConfigPVD                                 build/release/stm32f1xx_hal_pwr.o
+HAL_PWR_DeInit                                    build/release/stm32f1xx_hal_pwr.o
+HAL_PWR_DisableBkUpAccess                         build/release/stm32f1xx_hal_pwr.o
+HAL_PWR_DisablePVD                                build/release/stm32f1xx_hal_pwr.o
+HAL_PWR_DisableSEVOnPend                          build/release/stm32f1xx_hal_pwr.o
+HAL_PWR_DisableSleepOnExit                        build/release/stm32f1xx_hal_pwr.o
+HAL_PWR_DisableWakeUpPin                          build/release/stm32f1xx_hal_pwr.o
+HAL_PWR_EnableBkUpAccess                          build/release/stm32f1xx_hal_pwr.o
+HAL_PWR_EnablePVD                                 build/release/stm32f1xx_hal_pwr.o
+HAL_PWR_EnableSEVOnPend                           build/release/stm32f1xx_hal_pwr.o
+HAL_PWR_EnableSleepOnExit                         build/release/stm32f1xx_hal_pwr.o
+HAL_PWR_EnableWakeUpPin                           build/release/stm32f1xx_hal_pwr.o
+HAL_PWR_EnterSLEEPMode                            build/release/stm32f1xx_hal_pwr.o
+HAL_PWR_EnterSTANDBYMode                          build/release/stm32f1xx_hal_pwr.o
+HAL_PWR_EnterSTOPMode                             build/release/stm32f1xx_hal_pwr.o
+HAL_PWR_PVDCallback                               build/release/stm32f1xx_hal_pwr.o
+HAL_PWR_PVD_IRQHandler                            build/release/stm32f1xx_hal_pwr.o
+HAL_RCCEx_GetPeriphCLKConfig                      build/release/stm32f1xx_hal_rcc_ex.o
+HAL_RCCEx_GetPeriphCLKFreq                        build/release/stm32f1xx_hal_rcc_ex.o
+HAL_RCCEx_PeriphCLKConfig                         build/release/stm32f1xx_hal_rcc_ex.o
+HAL_RCC_CSSCallback                               build/release/stm32f1xx_hal_rcc.o
+HAL_RCC_ClockConfig                               build/release/stm32f1xx_hal_rcc.o
+                                                  build/release/main.o
+HAL_RCC_DeInit                                    build/release/stm32f1xx_hal_rcc.o
+HAL_RCC_DisableCSS                                build/release/stm32f1xx_hal_rcc.o
+HAL_RCC_EnableCSS                                 build/release/stm32f1xx_hal_rcc.o
+HAL_RCC_GetClockConfig                            build/release/stm32f1xx_hal_rcc.o
+HAL_RCC_GetHCLKFreq                               build/release/stm32f1xx_hal_rcc.o
+HAL_RCC_GetOscConfig                              build/release/stm32f1xx_hal_rcc.o
+HAL_RCC_GetPCLK1Freq                              build/release/stm32f1xx_hal_rcc.o
+HAL_RCC_GetPCLK2Freq                              build/release/stm32f1xx_hal_rcc.o
+                                                  build/release/stm32f1xx_hal_rcc_ex.o
+HAL_RCC_GetSysClockFreq                           build/release/stm32f1xx_hal_rcc.o
+HAL_RCC_MCOConfig                                 build/release/stm32f1xx_hal_rcc.o
+HAL_RCC_NMI_IRQHandler                            build/release/stm32f1xx_hal_rcc.o
+HAL_RCC_OscConfig                                 build/release/stm32f1xx_hal_rcc.o
+                                                  build/release/main.o
+HAL_ResumeTick                                    build/release/stm32f1xx_hal.o
+HAL_SYSTICK_CLKSourceConfig                       build/release/stm32f1xx_hal_cortex.o
+HAL_SYSTICK_Callback                              build/release/stm32f1xx_hal_cortex.o
+HAL_SYSTICK_Config                                build/release/stm32f1xx_hal_cortex.o
+                                                  build/release/stm32f1xx_hal.o
+HAL_SYSTICK_IRQHandler                            build/release/stm32f1xx_hal_cortex.o
+HAL_SetTickFreq                                   build/release/stm32f1xx_hal.o
+HAL_SuspendTick                                   build/release/stm32f1xx_hal.o
+HardFault_Handler                                 build/release/stm32f1xx_it.o
+I2C1_ER_IRQHandler                                build/release/startup_stm32f103xb.o
+I2C1_EV_IRQHandler                                build/release/startup_stm32f103xb.o
+I2C2_ER_IRQHandler                                build/release/startup_stm32f103xb.o
+I2C2_EV_IRQHandler                                build/release/startup_stm32f103xb.o
+MX_FREERTOS_Init                                  build/release/freertos.o
+                                                  build/release/main.o
+MX_GPIO_Init                                      build/release/gpio.o
+                                                  build/release/main.o
+MemManage_Handler                                 build/release/stm32f1xx_it.o
+NMI_Handler                                       build/release/stm32f1xx_it.o
+OLED_Clear                                        build/release/OLED.o
+                                                  build/release/main.o
+                                                  build/release/key.o
+OLED_F8x16                                        build/release/OLED.o
+OLED_I2C_Init                                     build/release/OLED.o
+OLED_I2C_SendByte                                 build/release/OLED.o
+OLED_I2C_Start                                    build/release/OLED.o
+OLED_I2C_Stop                                     build/release/OLED.o
+OLED_Init                                         build/release/OLED.o
+                                                  build/release/main.o
+OLED_Pow                                          build/release/OLED.o
+OLED_SetCursor                                    build/release/OLED.o
+OLED_ShowBinNum                                   build/release/OLED.o
+OLED_ShowChar                                     build/release/OLED.o
+OLED_ShowHexNum                                   build/release/OLED.o
+OLED_ShowNum                                      build/release/OLED.o
+OLED_ShowSignedNum                                build/release/OLED.o
+OLED_ShowString                                   build/release/OLED.o
+                                                  build/release/main.o
+                                                  build/release/key.o
+OLED_WriteCommand                                 build/release/OLED.o
+OLED_WriteData                                    build/release/OLED.o
+PVD_IRQHandler                                    build/release/startup_stm32f103xb.o
+PendSV_Handler                                    build/release/port.o
+RCC_IRQHandler                                    build/release/startup_stm32f103xb.o
+RTC_Alarm_IRQHandler                              build/release/startup_stm32f103xb.o
+RTC_IRQHandler                                    build/release/startup_stm32f103xb.o
+Reset_Handler                                     build/release/startup_stm32f103xb.o
+SPI1_IRQHandler                                   build/release/startup_stm32f103xb.o
+SPI2_IRQHandler                                   build/release/startup_stm32f103xb.o
+SVC_Handler                                       build/release/port.o
+StartDefaultTask                                  build/release/freertos.o
+SysTick_Handler                                   build/release/stm32f1xx_it.o
+SystemClock_Config                                build/release/main.o
+SystemCoreClock                                   build/release/system_stm32f1xx.o
+                                                  build/release/stm32f1xx_hal_rcc.o
+                                                  build/release/stm32f1xx_hal.o
+                                                  build/release/port.o
+SystemCoreClockUpdate                             build/release/system_stm32f1xx.o
+SystemInit                                        build/release/system_stm32f1xx.o
+                                                  build/release/startup_stm32f103xb.o
+TAMPER_IRQHandler                                 build/release/startup_stm32f103xb.o
+TIM1_BRK_IRQHandler                               build/release/startup_stm32f103xb.o
+TIM1_CC_IRQHandler                                build/release/startup_stm32f103xb.o
+TIM1_TRG_COM_IRQHandler                           build/release/startup_stm32f103xb.o
+TIM1_UP_IRQHandler                                build/release/startup_stm32f103xb.o
+TIM2_IRQHandler                                   build/release/startup_stm32f103xb.o
+TIM3_IRQHandler                                   build/release/startup_stm32f103xb.o
+TIM4_IRQHandler                                   build/release/startup_stm32f103xb.o
+USART1_IRQHandler                                 build/release/startup_stm32f103xb.o
+USART2_IRQHandler                                 build/release/startup_stm32f103xb.o
+USART3_IRQHandler                                 build/release/startup_stm32f103xb.o
+USBWakeUp_IRQHandler                              build/release/startup_stm32f103xb.o
+USB_HP_CAN1_TX_IRQHandler                         build/release/startup_stm32f103xb.o
+USB_LP_CAN1_RX0_IRQHandler                        build/release/startup_stm32f103xb.o
+UsageFault_Handler                                build/release/stm32f1xx_it.o
+WWDG_IRQHandler                                   build/release/startup_stm32f103xb.o
+_Min_Stack_Size                                   build/release/sysmem.o
+__bss_end__                                       c:/users/fascinating_sea/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/10.2.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp/crt0.o
+__bss_start__                                     c:/users/fascinating_sea/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/10.2.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp/crt0.o
+__call_exitprocs                                  c:/users/fascinating_sea/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/10.2.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(lib_a-exit.o)
+__deregister_frame_info                           c:/users/fascinating_sea/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/10.2.1/thumb/v7-m/nofp/crtbegin.o
+__dso_handle                                      c:/users/fascinating_sea/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/10.2.1/thumb/v7-m/nofp/crtbegin.o
+__env                                             build/release/syscalls.o
+__errno                                           c:/users/fascinating_sea/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/10.2.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(lib_a-errno.o)
+                                                  build/release/sysmem.o
+                                                  build/release/syscalls.o
+__init_array_end                                  c:/users/fascinating_sea/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/10.2.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(lib_a-init.o)
+__init_array_start                                c:/users/fascinating_sea/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/10.2.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(lib_a-init.o)
+__io_getchar                                      build/release/syscalls.o
+__io_putchar                                      build/release/syscalls.o
+__libc_fini_array                                 c:/users/fascinating_sea/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/10.2.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp/crt0.o
+__libc_init_array                                 c:/users/fascinating_sea/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/10.2.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(lib_a-init.o)
+                                                  build/release/startup_stm32f103xb.o
+                                                  c:/users/fascinating_sea/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/10.2.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp/crt0.o
+__preinit_array_end                               c:/users/fascinating_sea/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/10.2.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(lib_a-init.o)
+__preinit_array_start                             c:/users/fascinating_sea/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/10.2.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(lib_a-init.o)
+__register_frame_info                             c:/users/fascinating_sea/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/10.2.1/thumb/v7-m/nofp/crtbegin.o
+__sf_fake_stderr                                  c:/users/fascinating_sea/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/10.2.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(lib_a-impure.o)
+__sf_fake_stdin                                   c:/users/fascinating_sea/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/10.2.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(lib_a-impure.o)
+__sf_fake_stdout                                  c:/users/fascinating_sea/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/10.2.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(lib_a-impure.o)
+__stack                                           c:/users/fascinating_sea/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/10.2.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp/crt0.o
+_close                                            build/release/syscalls.o
+_ebss                                             build/release/startup_stm32f103xb.o
+_edata                                            build/release/startup_stm32f103xb.o
+_end                                              build/release/sysmem.o
+_estack                                           build/release/startup_stm32f103xb.o
+                                                  build/release/sysmem.o
+_execve                                           build/release/syscalls.o
+_exit                                             build/release/syscalls.o
+                                                  c:/users/fascinating_sea/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/10.2.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(lib_a-exit.o)
+_fini                                             c:/users/fascinating_sea/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/10.2.1/thumb/v7-m/nofp/crti.o
+_fork                                             build/release/syscalls.o
+_fstat                                            build/release/syscalls.o
+_getpid                                           build/release/syscalls.o
+_global_impure_ptr                                c:/users/fascinating_sea/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/10.2.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(lib_a-impure.o)
+                                                  c:/users/fascinating_sea/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/10.2.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(lib_a-exit.o)
+_impure_ptr                                       c:/users/fascinating_sea/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/10.2.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(lib_a-impure.o)
+                                                  c:/users/fascinating_sea/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/10.2.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(lib_a-errno.o)
+_init                                             c:/users/fascinating_sea/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/10.2.1/thumb/v7-m/nofp/crti.o
+                                                  c:/users/fascinating_sea/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/10.2.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(lib_a-init.o)
+_isatty                                           build/release/syscalls.o
+_kill                                             build/release/syscalls.o
+_link                                             build/release/syscalls.o
+_lseek                                            build/release/syscalls.o
+_mainCRTStartup                                   c:/users/fascinating_sea/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/10.2.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp/crt0.o
+_open                                             build/release/syscalls.o
+_read                                             build/release/syscalls.o
+_sbrk                                             build/release/sysmem.o
+_sbss                                             build/release/startup_stm32f103xb.o
+_sdata                                            build/release/startup_stm32f103xb.o
+_sidata                                           build/release/startup_stm32f103xb.o
+_stack_init                                       c:/users/fascinating_sea/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/10.2.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp/crt0.o
+_start                                            c:/users/fascinating_sea/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/10.2.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp/crt0.o
+_stat                                             build/release/syscalls.o
+_times                                            build/release/syscalls.o
+_unlink                                           build/release/syscalls.o
+_wait                                             build/release/syscalls.o
+_write                                            build/release/syscalls.o
+atexit                                            c:/users/fascinating_sea/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/10.2.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp/crt0.o
+beep                                              build/release/beep.o
+                                                  build/release/key.o
+beepHandle                                        build/release/freertos.o
+                                                  build/release/key.o
+                                                  build/release/beep.o
+beep_task                                         build/release/beep.o
+brunning                                          build/release/key.o
+create_beep_task                                  build/release/beep.o
+                                                  build/release/key.o
+create_led_green_task                             build/release/led.o
+                                                  build/release/key.o
+defaultTaskHandle                                 build/release/freertos.o
+environ                                           build/release/syscalls.o
+exit                                              c:/users/fascinating_sea/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/10.2.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(lib_a-exit.o)
+                                                  c:/users/fascinating_sea/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/10.2.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp/crt0.o
+g_pfnVectors                                      build/release/startup_stm32f103xb.o
+hardware_init_hook                                c:/users/fascinating_sea/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/10.2.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp/crt0.o
+initialise_monitor_handles                        build/release/syscalls.o
+key_scan                                          build/release/key.o
+key_scanHandle                                    build/release/freertos.o
+key_scan_task                                     build/release/key.o
+                                                  build/release/freertos.o
+led_green                                         build/release/led.o
+                                                  build/release/key.o
+led_greenHandle                                   build/release/freertos.o
+                                                  build/release/led.o
+                                                  build/release/key.o
+led_green_task                                    build/release/led.o
+led_red                                           build/release/led.o
+                                                  build/release/key.o
+main                                              build/release/main.o
+                                                  build/release/startup_stm32f103xb.o
+                                                  c:/users/fascinating_sea/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/10.2.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp/crt0.o
+memcpy                                            c:/users/fascinating_sea/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/10.2.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(lib_a-memcpy-stub.o)
+                                                  build/release/stream_buffer.o
+                                                  build/release/queue.o
+memset                                            c:/users/fascinating_sea/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/10.2.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(lib_a-memset.o)
+                                                  build/release/stream_buffer.o
+                                                  build/release/main.o
+                                                  c:/users/fascinating_sea/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/10.2.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp/crt0.o
+osAbortDelay                                      build/release/cmsis_os.o
+osDelay                                           build/release/cmsis_os.o
+                                                  build/release/freertos.o
+osDelayUntil                                      build/release/cmsis_os.o
+osKernelRunning                                   build/release/cmsis_os.o
+osKernelStart                                     build/release/cmsis_os.o
+                                                  build/release/main.o
+osKernelSysTick                                   build/release/cmsis_os.o
+osMailAlloc                                       build/release/cmsis_os.o
+osMailCAlloc                                      build/release/cmsis_os.o
+osMailCreate                                      build/release/cmsis_os.o
+osMailFree                                        build/release/cmsis_os.o
+osMailGet                                         build/release/cmsis_os.o
+osMailPut                                         build/release/cmsis_os.o
+osMessageAvailableSpace                           build/release/cmsis_os.o
+osMessageCreate                                   build/release/cmsis_os.o
+osMessageDelete                                   build/release/cmsis_os.o
+osMessageGet                                      build/release/cmsis_os.o
+osMessagePeek                                     build/release/cmsis_os.o
+osMessagePut                                      build/release/cmsis_os.o
+osMessageWaiting                                  build/release/cmsis_os.o
+osMutexCreate                                     build/release/cmsis_os.o
+osMutexDelete                                     build/release/cmsis_os.o
+osMutexRelease                                    build/release/cmsis_os.o
+osMutexWait                                       build/release/cmsis_os.o
+osPoolAlloc                                       build/release/cmsis_os.o
+osPoolCAlloc                                      build/release/cmsis_os.o
+osPoolCreate                                      build/release/cmsis_os.o
+osPoolFree                                        build/release/cmsis_os.o
+osRecursiveMutexCreate                            build/release/cmsis_os.o
+osRecursiveMutexRelease                           build/release/cmsis_os.o
+osRecursiveMutexWait                              build/release/cmsis_os.o
+osSemaphoreCreate                                 build/release/cmsis_os.o
+osSemaphoreDelete                                 build/release/cmsis_os.o
+osSemaphoreGetCount                               build/release/cmsis_os.o
+osSemaphoreRelease                                build/release/cmsis_os.o
+osSemaphoreWait                                   build/release/cmsis_os.o
+osSignalSet                                       build/release/cmsis_os.o
+osSignalWait                                      build/release/cmsis_os.o
+osSystickHandler                                  build/release/cmsis_os.o
+osThreadCreate                                    build/release/cmsis_os.o
+                                                  build/release/led.o
+                                                  build/release/freertos.o
+                                                  build/release/beep.o
+osThreadGetId                                     build/release/cmsis_os.o
+osThreadGetPriority                               build/release/cmsis_os.o
+osThreadList                                      build/release/cmsis_os.o
+osThreadResume                                    build/release/cmsis_os.o
+osThreadResumeAll                                 build/release/cmsis_os.o
+osThreadSetPriority                               build/release/cmsis_os.o
+osThreadSuspend                                   build/release/cmsis_os.o
+osThreadSuspendAll                                build/release/cmsis_os.o
+osThreadTerminate                                 build/release/cmsis_os.o
+osThreadYield                                     build/release/cmsis_os.o
+osTimerCreate                                     build/release/cmsis_os.o
+osTimerDelete                                     build/release/cmsis_os.o
+osTimerStart                                      build/release/cmsis_os.o
+osTimerStop                                       build/release/cmsis_os.o
+pFlash                                            build/release/stm32f1xx_hal_flash.o
+                                                  build/release/stm32f1xx_hal_flash_ex.o
+pcQueueGetName                                    build/release/queue.o
+pcTaskGetName                                     build/release/tasks.o
+pvPortMalloc                                      build/release/heap_4.o
+                                                  build/release/tasks.o
+                                                  build/release/stream_buffer.o
+                                                  build/release/queue.o
+                                                  build/release/event_groups.o
+                                                  build/release/cmsis_os.o
+pvTaskIncrementMutexHeldCount                     build/release/tasks.o
+                                                  build/release/queue.o
+pxCurrentTCB                                      build/release/tasks.o
+                                                  build/release/port.o
+pxPortInitialiseStack                             build/release/port.o
+                                                  build/release/tasks.o
+software_init_hook                                c:/users/fascinating_sea/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/10.2.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp/crt0.o
+ulTaskNotifyTake                                  build/release/tasks.o
+ulTaskNotifyValueClear                            build/release/tasks.o
+uwTick                                            build/release/stm32f1xx_hal.o
+uwTickFreq                                        build/release/stm32f1xx_hal.o
+uwTickPrio                                        build/release/stm32f1xx_hal.o
+                                                  build/release/stm32f1xx_hal_rcc.o
+uxListRemove                                      build/release/list.o
+                                                  build/release/tasks.o
+uxQueueMessagesWaiting                            build/release/queue.o
+                                                  build/release/cmsis_os.o
+uxQueueMessagesWaitingFromISR                     build/release/queue.o
+                                                  build/release/cmsis_os.o
+uxQueueSpacesAvailable                            build/release/queue.o
+                                                  build/release/cmsis_os.o
+uxTaskGetNumberOfTasks                            build/release/tasks.o
+uxTaskPriorityGet                                 build/release/tasks.o
+                                                  build/release/cmsis_os.o
+uxTaskPriorityGetFromISR                          build/release/tasks.o
+                                                  build/release/cmsis_os.o
+uxTaskResetEventItemValue                         build/release/tasks.o
+                                                  build/release/event_groups.o
+vApplicationGetIdleTaskMemory                     build/release/freertos.o
+                                                  build/release/tasks.o
+vEventGroupClearBitsCallback                      build/release/event_groups.o
+vEventGroupDelete                                 build/release/event_groups.o
+vEventGroupSetBitsCallback                        build/release/event_groups.o
+vListInitialise                                   build/release/list.o
+                                                  build/release/tasks.o
+                                                  build/release/queue.o
+                                                  build/release/event_groups.o
+vListInitialiseItem                               build/release/list.o
+                                                  build/release/tasks.o
+vListInsert                                       build/release/list.o
+                                                  build/release/tasks.o
+vListInsertEnd                                    build/release/list.o
+                                                  build/release/tasks.o
+vPortEndScheduler                                 build/release/port.o
+                                                  build/release/tasks.o
+vPortEnterCritical                                build/release/port.o
+                                                  build/release/tasks.o
+                                                  build/release/stream_buffer.o
+                                                  build/release/queue.o
+                                                  build/release/heap_4.o
+                                                  build/release/event_groups.o
+                                                  build/release/cmsis_os.o
+vPortExitCritical                                 build/release/port.o
+                                                  build/release/tasks.o
+                                                  build/release/stream_buffer.o
+                                                  build/release/queue.o
+                                                  build/release/heap_4.o
+                                                  build/release/event_groups.o
+                                                  build/release/cmsis_os.o
+vPortFree                                         build/release/heap_4.o
+                                                  build/release/tasks.o
+                                                  build/release/stream_buffer.o
+                                                  build/release/queue.o
+                                                  build/release/event_groups.o
+                                                  build/release/cmsis_os.o
+vPortGetHeapStats                                 build/release/heap_4.o
+vPortInitialiseBlocks                             build/release/heap_4.o
+vPortSetupTimerInterrupt                          build/release/port.o
+vPortValidateInterruptPriority                    build/release/port.o
+                                                  build/release/tasks.o
+                                                  build/release/queue.o
+vQueueAddToRegistry                               build/release/queue.o
+vQueueDelete                                      build/release/queue.o
+                                                  build/release/cmsis_os.o
+vQueueUnregisterQueue                             build/release/queue.o
+vStreamBufferDelete                               build/release/stream_buffer.o
+vTaskDelay                                        build/release/tasks.o
+                                                  build/release/led.o
+                                                  build/release/key.o
+                                                  build/release/cmsis_os.o
+                                                  build/release/beep.o
+vTaskDelete                                       build/release/tasks.o
+                                                  build/release/key.o
+                                                  build/release/cmsis_os.o
+vTaskEndScheduler                                 build/release/tasks.o
+vTaskInternalSetTimeOutState                      build/release/tasks.o
+                                                  build/release/queue.o
+vTaskMissedYield                                  build/release/tasks.o
+                                                  build/release/queue.o
+vTaskNotifyGiveFromISR                            build/release/tasks.o
+vTaskPlaceOnEventList                             build/release/tasks.o
+                                                  build/release/queue.o
+vTaskPlaceOnUnorderedEventList                    build/release/tasks.o
+                                                  build/release/event_groups.o
+vTaskPriorityDisinheritAfterTimeout               build/release/tasks.o
+                                                  build/release/queue.o
+vTaskPrioritySet                                  build/release/tasks.o
+                                                  build/release/cmsis_os.o
+vTaskRemoveFromUnorderedEventList                 build/release/tasks.o
+                                                  build/release/event_groups.o
+vTaskResume                                       build/release/tasks.o
+                                                  build/release/key.o
+                                                  build/release/cmsis_os.o
+vTaskSetTimeOutState                              build/release/tasks.o
+                                                  build/release/stream_buffer.o
+vTaskStartScheduler                               build/release/tasks.o
+                                                  build/release/cmsis_os.o
+vTaskSuspend                                      build/release/tasks.o
+                                                  build/release/key.o
+                                                  build/release/cmsis_os.o
+vTaskSuspendAll                                   build/release/tasks.o
+                                                  build/release/stream_buffer.o
+                                                  build/release/queue.o
+                                                  build/release/heap_4.o
+                                                  build/release/event_groups.o
+                                                  build/release/cmsis_os.o
+vTaskSwitchContext                                build/release/tasks.o
+                                                  build/release/port.o
+xEventGroupClearBits                              build/release/event_groups.o
+xEventGroupCreate                                 build/release/event_groups.o
+xEventGroupCreateStatic                           build/release/event_groups.o
+xEventGroupGetBitsFromISR                         build/release/event_groups.o
+xEventGroupSetBits                                build/release/event_groups.o
+xEventGroupSync                                   build/release/event_groups.o
+xEventGroupWaitBits                               build/release/event_groups.o
+xPortGetFreeHeapSize                              build/release/heap_4.o
+xPortGetMinimumEverFreeHeapSize                   build/release/heap_4.o
+xPortStartScheduler                               build/release/port.o
+                                                  build/release/tasks.o
+xPortSysTickHandler                               build/release/port.o
+                                                  build/release/stm32f1xx_it.o
+                                                  build/release/cmsis_os.o
+xQueueCreateMutex                                 build/release/queue.o
+                                                  build/release/cmsis_os.o
+xQueueCreateMutexStatic                           build/release/queue.o
+                                                  build/release/cmsis_os.o
+xQueueGenericCreate                               build/release/queue.o
+                                                  build/release/cmsis_os.o
+xQueueGenericCreateStatic                         build/release/queue.o
+                                                  build/release/cmsis_os.o
+xQueueGenericReset                                build/release/queue.o
+xQueueGenericSend                                 build/release/queue.o
+                                                  build/release/cmsis_os.o
+xQueueGenericSendFromISR                          build/release/queue.o
+                                                  build/release/cmsis_os.o
+xQueueGiveFromISR                                 build/release/queue.o
+                                                  build/release/cmsis_os.o
+xQueueIsQueueEmptyFromISR                         build/release/queue.o
+xQueueIsQueueFullFromISR                          build/release/queue.o
+xQueuePeek                                        build/release/queue.o
+                                                  build/release/cmsis_os.o
+xQueuePeekFromISR                                 build/release/queue.o
+xQueueReceive                                     build/release/queue.o
+                                                  build/release/cmsis_os.o
+xQueueReceiveFromISR                              build/release/queue.o
+                                                  build/release/cmsis_os.o
+xQueueRegistry                                    build/release/queue.o
+xQueueSemaphoreTake                               build/release/queue.o
+                                                  build/release/cmsis_os.o
+xStreamBufferBytesAvailable                       build/release/stream_buffer.o
+xStreamBufferGenericCreate                        build/release/stream_buffer.o
+xStreamBufferGenericCreateStatic                  build/release/stream_buffer.o
+xStreamBufferIsEmpty                              build/release/stream_buffer.o
+xStreamBufferIsFull                               build/release/stream_buffer.o
+xStreamBufferNextMessageLengthBytes               build/release/stream_buffer.o
+xStreamBufferReceive                              build/release/stream_buffer.o
+xStreamBufferReceiveCompletedFromISR              build/release/stream_buffer.o
+xStreamBufferReceiveFromISR                       build/release/stream_buffer.o
+xStreamBufferReset                                build/release/stream_buffer.o
+xStreamBufferSend                                 build/release/stream_buffer.o
+xStreamBufferSendCompletedFromISR                 build/release/stream_buffer.o
+xStreamBufferSendFromISR                          build/release/stream_buffer.o
+xStreamBufferSetTriggerLevel                      build/release/stream_buffer.o
+xStreamBufferSpacesAvailable                      build/release/stream_buffer.o
+xTaskCatchUpTicks                                 build/release/tasks.o
+xTaskCheckForTimeOut                              build/release/tasks.o
+                                                  build/release/stream_buffer.o
+                                                  build/release/queue.o
+xTaskCreate                                       build/release/tasks.o
+                                                  build/release/cmsis_os.o
+xTaskCreateStatic                                 build/release/tasks.o
+                                                  build/release/cmsis_os.o
+xTaskGenericNotify                                build/release/tasks.o
+                                                  build/release/stream_buffer.o
+                                                  build/release/cmsis_os.o
+xTaskGenericNotifyFromISR                         build/release/tasks.o
+                                                  build/release/stream_buffer.o
+                                                  build/release/cmsis_os.o
+xTaskGetCurrentTaskHandle                         build/release/tasks.o
+                                                  build/release/stream_buffer.o
+                                                  build/release/cmsis_os.o
+xTaskGetSchedulerState                            build/release/tasks.o
+                                                  build/release/stm32f1xx_it.o
+                                                  build/release/queue.o
+                                                  build/release/event_groups.o
+                                                  build/release/cmsis_os.o
+xTaskGetTickCount                                 build/release/tasks.o
+                                                  build/release/cmsis_os.o
+xTaskGetTickCountFromISR                          build/release/tasks.o
+                                                  build/release/cmsis_os.o
+xTaskIncrementTick                                build/release/tasks.o
+                                                  build/release/port.o
+xTaskNotifyStateClear                             build/release/tasks.o
+                                                  build/release/stream_buffer.o
+xTaskNotifyWait                                   build/release/tasks.o
+                                                  build/release/stream_buffer.o
+                                                  build/release/cmsis_os.o
+xTaskPriorityDisinherit                           build/release/tasks.o
+                                                  build/release/queue.o
+xTaskPriorityInherit                              build/release/tasks.o
+                                                  build/release/queue.o
+xTaskRemoveFromEventList                          build/release/tasks.o
+                                                  build/release/queue.o
+xTaskResumeAll                                    build/release/tasks.o
+                                                  build/release/stream_buffer.o
+                                                  build/release/queue.o
+                                                  build/release/heap_4.o
+                                                  build/release/event_groups.o
+                                                  build/release/cmsis_os.o
+xTaskResumeFromISR                                build/release/tasks.o
+                                                  build/release/cmsis_os.o

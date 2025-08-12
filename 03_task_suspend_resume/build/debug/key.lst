@@ -1,0 +1,560 @@
+ARM GAS  C:\Users\FASCIN~1\AppData\Local\Temp\cc0thB4g.s 			page 1
+
+
+   1              		.cpu cortex-m3
+   2              		.eabi_attribute 20, 1
+   3              		.eabi_attribute 21, 1
+   4              		.eabi_attribute 23, 3
+   5              		.eabi_attribute 24, 1
+   6              		.eabi_attribute 25, 1
+   7              		.eabi_attribute 26, 1
+   8              		.eabi_attribute 30, 1
+   9              		.eabi_attribute 34, 1
+  10              		.eabi_attribute 18, 4
+  11              		.file	"key.c"
+  12              		.section	.rodata.str1.4,"aMS",%progbits,1
+  13              		.align	2
+  14              	.LC0:
+  15 0000 6C65645F 		.ascii	"led_green\000"
+  15      67726565 
+  15      6E00
+  16              		.text
+  17              	.Ltext0:
+  18              		.cfi_sections	.debug_frame
+  19              		.section	.text.key_scan,"ax",%progbits
+  20              		.align	1
+  21              		.global	key_scan
+  22              		.arch armv7-m
+  23              		.syntax unified
+  24              		.thumb
+  25              		.thumb_func
+  26              		.fpu softvfp
+  28              	key_scan:
+  29              	.LFB73:
+  30              		.file 1 "Hardware/key.c"
+   1:Hardware/key.c **** #include "key.h"
+   2:Hardware/key.c **** uint8_t brunning = 0;
+   3:Hardware/key.c **** uint8_t key_scan(void)
+   4:Hardware/key.c **** {
+  31              		.loc 1 4 1 view -0
+  32              		.cfi_startproc
+  33              		@ args = 0, pretend = 0, frame = 0
+  34              		@ frame_needed = 0, uses_anonymous_args = 0
+  35 0000 08B5     		push	{r3, lr}
+  36              		.cfi_def_cfa_offset 8
+  37              		.cfi_offset 3, -8
+  38              		.cfi_offset 14, -4
+   5:Hardware/key.c ****     if (HAL_GPIO_ReadPin(GPIOA, GPIO_PIN_7) == GPIO_PIN_RESET)  // 按键按下，低电平有效
+  39              		.loc 1 5 5 view .LVU1
+  40              		.loc 1 5 9 is_stmt 0 view .LVU2
+  41 0002 8021     		movs	r1, #128
+  42 0004 1348     		ldr	r0, .L10
+  43 0006 FFF7FEFF 		bl	HAL_GPIO_ReadPin
+  44              	.LVL0:
+  45              		.loc 1 5 8 view .LVU3
+  46 000a 30B1     		cbz	r0, .L8
+   6:Hardware/key.c ****     {
+   7:Hardware/key.c ****         HAL_Delay(40);  // 按键消抖
+   8:Hardware/key.c ****         while(HAL_GPIO_ReadPin(GPIOA, GPIO_PIN_7) == GPIO_PIN_RESET);  // 等待按键松开
+   9:Hardware/key.c ****         HAL_Delay(40);
+  10:Hardware/key.c ****         return 1;  // 返回按键1
+ARM GAS  C:\Users\FASCIN~1\AppData\Local\Temp\cc0thB4g.s 			page 2
+
+
+  11:Hardware/key.c ****     }
+  12:Hardware/key.c ****     else if (HAL_GPIO_ReadPin(GPIOA, GPIO_PIN_5) == GPIO_PIN_RESET)
+  47              		.loc 1 12 10 is_stmt 1 view .LVU4
+  48              		.loc 1 12 14 is_stmt 0 view .LVU5
+  49 000c 2021     		movs	r1, #32
+  50 000e 1148     		ldr	r0, .L10
+  51 0010 FFF7FEFF 		bl	HAL_GPIO_ReadPin
+  52              	.LVL1:
+  53              		.loc 1 12 13 view .LVU6
+  54 0014 78B1     		cbz	r0, .L9
+  13:Hardware/key.c ****     {
+  14:Hardware/key.c ****         HAL_Delay(40);
+  15:Hardware/key.c ****         while(HAL_GPIO_ReadPin(GPIOA, GPIO_PIN_5) == GPIO_PIN_RESET);
+  16:Hardware/key.c ****         HAL_Delay(40);
+  17:Hardware/key.c ****         return 2;  // 返回按键2
+  18:Hardware/key.c ****     }
+  19:Hardware/key.c ****     return 0;  // 没有按键按下
+  55              		.loc 1 19 12 view .LVU7
+  56 0016 0020     		movs	r0, #0
+  57              	.L4:
+  20:Hardware/key.c **** }
+  58              		.loc 1 20 1 view .LVU8
+  59 0018 08BD     		pop	{r3, pc}
+  60              	.L8:
+   7:Hardware/key.c ****         while(HAL_GPIO_ReadPin(GPIOA, GPIO_PIN_7) == GPIO_PIN_RESET);  // 等待按键松开
+  61              		.loc 1 7 9 is_stmt 1 view .LVU9
+  62 001a 2820     		movs	r0, #40
+  63 001c FFF7FEFF 		bl	HAL_Delay
+  64              	.LVL2:
+   8:Hardware/key.c ****         HAL_Delay(40);
+  65              		.loc 1 8 9 view .LVU10
+  66              	.L3:
+   8:Hardware/key.c ****         HAL_Delay(40);
+  67              		.loc 1 8 69 discriminator 1 view .LVU11
+   8:Hardware/key.c ****         HAL_Delay(40);
+  68              		.loc 1 8 14 discriminator 1 view .LVU12
+   8:Hardware/key.c ****         HAL_Delay(40);
+  69              		.loc 1 8 15 is_stmt 0 discriminator 1 view .LVU13
+  70 0020 8021     		movs	r1, #128
+  71 0022 0C48     		ldr	r0, .L10
+  72 0024 FFF7FEFF 		bl	HAL_GPIO_ReadPin
+  73              	.LVL3:
+   8:Hardware/key.c ****         HAL_Delay(40);
+  74              		.loc 1 8 14 discriminator 1 view .LVU14
+  75 0028 0028     		cmp	r0, #0
+  76 002a F9D0     		beq	.L3
+   9:Hardware/key.c ****         return 1;  // 返回按键1
+  77              		.loc 1 9 9 is_stmt 1 view .LVU15
+  78 002c 2820     		movs	r0, #40
+  79 002e FFF7FEFF 		bl	HAL_Delay
+  80              	.LVL4:
+  10:Hardware/key.c ****     }
+  81              		.loc 1 10 9 view .LVU16
+  10:Hardware/key.c ****     }
+  82              		.loc 1 10 16 is_stmt 0 view .LVU17
+  83 0032 0120     		movs	r0, #1
+  84 0034 F0E7     		b	.L4
+ARM GAS  C:\Users\FASCIN~1\AppData\Local\Temp\cc0thB4g.s 			page 3
+
+
+  85              	.L9:
+  14:Hardware/key.c ****         while(HAL_GPIO_ReadPin(GPIOA, GPIO_PIN_5) == GPIO_PIN_RESET);
+  86              		.loc 1 14 9 is_stmt 1 view .LVU18
+  87 0036 2820     		movs	r0, #40
+  88 0038 FFF7FEFF 		bl	HAL_Delay
+  89              	.LVL5:
+  15:Hardware/key.c ****         HAL_Delay(40);
+  90              		.loc 1 15 9 view .LVU19
+  91              	.L5:
+  15:Hardware/key.c ****         HAL_Delay(40);
+  92              		.loc 1 15 69 discriminator 1 view .LVU20
+  15:Hardware/key.c ****         HAL_Delay(40);
+  93              		.loc 1 15 14 discriminator 1 view .LVU21
+  15:Hardware/key.c ****         HAL_Delay(40);
+  94              		.loc 1 15 15 is_stmt 0 discriminator 1 view .LVU22
+  95 003c 2021     		movs	r1, #32
+  96 003e 0548     		ldr	r0, .L10
+  97 0040 FFF7FEFF 		bl	HAL_GPIO_ReadPin
+  98              	.LVL6:
+  15:Hardware/key.c ****         HAL_Delay(40);
+  99              		.loc 1 15 14 discriminator 1 view .LVU23
+ 100 0044 0028     		cmp	r0, #0
+ 101 0046 F9D0     		beq	.L5
+  16:Hardware/key.c ****         return 2;  // 返回按键2
+ 102              		.loc 1 16 9 is_stmt 1 view .LVU24
+ 103 0048 2820     		movs	r0, #40
+ 104 004a FFF7FEFF 		bl	HAL_Delay
+ 105              	.LVL7:
+  17:Hardware/key.c ****     }
+ 106              		.loc 1 17 9 view .LVU25
+  17:Hardware/key.c ****     }
+ 107              		.loc 1 17 16 is_stmt 0 view .LVU26
+ 108 004e 0220     		movs	r0, #2
+ 109 0050 E2E7     		b	.L4
+ 110              	.L11:
+ 111 0052 00BF     		.align	2
+ 112              	.L10:
+ 113 0054 00080140 		.word	1073809408
+ 114              		.cfi_endproc
+ 115              	.LFE73:
+ 117              		.section	.rodata.key_scan_task.str1.4,"aMS",%progbits,1
+ 118              		.align	2
+ 119              	.LC3:
+ 120 0000 5461736B 		.ascii	"Task Create!\000"
+ 120      20437265 
+ 120      61746521 
+ 120      00
+ 121 000d 000000   		.align	2
+ 122              	.LC4:
+ 123 0010 5461736B 		.ascii	"Task Delete!\000"
+ 123      2044656C 
+ 123      65746521 
+ 123      00
+ 124 001d 000000   		.align	2
+ 125              	.LC5:
+ 126 0020 53757370 		.ascii	"Suspend!\000"
+ 126      656E6421 
+ARM GAS  C:\Users\FASCIN~1\AppData\Local\Temp\cc0thB4g.s 			page 4
+
+
+ 126      00
+ 127 0029 000000   		.align	2
+ 128              	.LC6:
+ 129 002c 52756E6E 		.ascii	"Running!\000"
+ 129      696E6721 
+ 129      00
+ 130              		.section	.text.key_scan_task,"ax",%progbits
+ 131              		.align	1
+ 132              		.global	key_scan_task
+ 133              		.syntax unified
+ 134              		.thumb
+ 135              		.thumb_func
+ 136              		.fpu softvfp
+ 138              	key_scan_task:
+ 139              	.LFB74:
+  21:Hardware/key.c **** 
+  22:Hardware/key.c **** extern osThreadId led_greenHandle;
+  23:Hardware/key.c **** void key_scan_task(void const * argument)
+  24:Hardware/key.c **** {
+ 140              		.loc 1 24 1 is_stmt 1 view -0
+ 141              		.cfi_startproc
+ 142              		@ args = 0, pretend = 0, frame = 32
+ 143              		@ frame_needed = 0, uses_anonymous_args = 0
+ 144              	.LVL8:
+ 145              		.loc 1 24 1 is_stmt 0 view .LVU28
+ 146 0000 10B5     		push	{r4, lr}
+ 147              		.cfi_def_cfa_offset 8
+ 148              		.cfi_offset 4, -8
+ 149              		.cfi_offset 14, -4
+ 150 0002 88B0     		sub	sp, sp, #32
+ 151              		.cfi_def_cfa_offset 40
+ 152 0004 16E0     		b	.L17
+ 153              	.LVL9:
+ 154              	.L20:
+ 155              	.LBB2:
+  25:Hardware/key.c ****     while(1)
+  26:Hardware/key.c ****     {
+  27:Hardware/key.c ****         uint8_t key = key_scan();
+  28:Hardware/key.c ****         if (key == 1)
+  29:Hardware/key.c ****         {
+  30:Hardware/key.c ****             if(led_greenHandle == NULL)
+ 156              		.loc 1 30 13 is_stmt 1 view .LVU29
+ 157              		.loc 1 30 32 is_stmt 0 view .LVU30
+ 158 0006 364B     		ldr	r3, .L21
+ 159 0008 1868     		ldr	r0, [r3]
+ 160              	.LVL10:
+ 161              		.loc 1 30 15 view .LVU31
+ 162 000a 0028     		cmp	r0, #0
+ 163 000c 34D0     		beq	.L19
+  31:Hardware/key.c ****             {
+  32:Hardware/key.c ****                 osThreadDef(led_green, led_green_task, osPriorityLow, 0, 128);
+  33:Hardware/key.c ****                 led_greenHandle = osThreadCreate(osThread(led_green), NULL);
+  34:Hardware/key.c ****                 brunning = 1;
+  35:Hardware/key.c ****                 led_red(1);  
+  36:Hardware/key.c ****                 OLED_Clear();
+  37:Hardware/key.c ****                 OLED_ShowString(1, 2, "Task Create!"); 
+  38:Hardware/key.c ****             }
+ARM GAS  C:\Users\FASCIN~1\AppData\Local\Temp\cc0thB4g.s 			page 5
+
+
+  39:Hardware/key.c ****             else if(led_greenHandle != NULL)
+ 164              		.loc 1 39 18 is_stmt 1 view .LVU32
+  40:Hardware/key.c ****             {
+  41:Hardware/key.c ****                 vTaskDelete(led_greenHandle);  // 删除绿色LED任务
+ 165              		.loc 1 41 17 view .LVU33
+ 166 000e FFF7FEFF 		bl	vTaskDelete
+ 167              	.LVL11:
+  42:Hardware/key.c ****                 led_greenHandle = NULL;
+ 168              		.loc 1 42 17 view .LVU34
+ 169              		.loc 1 42 33 is_stmt 0 view .LVU35
+ 170 0012 0020     		movs	r0, #0
+ 171 0014 324B     		ldr	r3, .L21
+ 172 0016 1860     		str	r0, [r3]
+  43:Hardware/key.c ****                 brunning = 0;
+ 173              		.loc 1 43 17 is_stmt 1 view .LVU36
+ 174              		.loc 1 43 26 is_stmt 0 view .LVU37
+ 175 0018 324B     		ldr	r3, .L21+4
+ 176 001a 1870     		strb	r0, [r3]
+  44:Hardware/key.c ****                 led_red(0);
+ 177              		.loc 1 44 17 is_stmt 1 view .LVU38
+ 178 001c FFF7FEFF 		bl	led_red
+ 179              	.LVL12:
+  45:Hardware/key.c ****                 OLED_Clear();
+ 180              		.loc 1 45 17 view .LVU39
+ 181 0020 FFF7FEFF 		bl	OLED_Clear
+ 182              	.LVL13:
+  46:Hardware/key.c ****                 OLED_ShowString(1, 2, "Task Delete!"); 
+ 183              		.loc 1 46 17 view .LVU40
+ 184 0024 304A     		ldr	r2, .L21+8
+ 185 0026 0221     		movs	r1, #2
+ 186 0028 0120     		movs	r0, #1
+ 187 002a FFF7FEFF 		bl	OLED_ShowString
+ 188              	.LVL14:
+ 189              	.L15:
+  47:Hardware/key.c ****             }
+  48:Hardware/key.c ****         }
+  49:Hardware/key.c ****         else if (key == 2)
+  50:Hardware/key.c ****         {
+  51:Hardware/key.c ****             if(brunning)
+  52:Hardware/key.c ****             {
+  53:Hardware/key.c ****                 vTaskSuspend(led_greenHandle); // 暂停绿色LED任务
+  54:Hardware/key.c ****                 beep(0);
+  55:Hardware/key.c ****                 led_red(0);
+  56:Hardware/key.c ****                 led_green(0);    
+  57:Hardware/key.c ****                 brunning = 0;
+  58:Hardware/key.c ****                 OLED_Clear();
+  59:Hardware/key.c ****                 OLED_ShowString(1, 2, "Suspend!"); 
+  60:Hardware/key.c ****             }
+  61:Hardware/key.c ****             else
+  62:Hardware/key.c ****             {
+  63:Hardware/key.c ****                 vTaskResume(led_greenHandle); // 恢复绿色LED任务
+  64:Hardware/key.c ****                 beep(1);
+  65:Hardware/key.c ****                 led_red(1);
+  66:Hardware/key.c ****                 brunning = 1;
+  67:Hardware/key.c ****                 OLED_Clear();
+  68:Hardware/key.c ****                 OLED_ShowString(1, 2, "Running!"); 
+  69:Hardware/key.c ****             }
+ARM GAS  C:\Users\FASCIN~1\AppData\Local\Temp\cc0thB4g.s 			page 6
+
+
+  70:Hardware/key.c ****             
+  71:Hardware/key.c ****         }
+  72:Hardware/key.c ****         vTaskDelay(pdMS_TO_TICKS(50));  // 延时50ms
+ 190              		.loc 1 72 9 view .LVU41
+ 191 002e 3220     		movs	r0, #50
+ 192 0030 FFF7FEFF 		bl	vTaskDelay
+ 193              	.LVL15:
+ 194              	.LBE2:
+  25:Hardware/key.c ****     {
+ 195              		.loc 1 25 10 view .LVU42
+ 196              	.L17:
+  25:Hardware/key.c ****     {
+ 197              		.loc 1 25 5 view .LVU43
+ 198              	.LBB4:
+  27:Hardware/key.c ****         if (key == 1)
+ 199              		.loc 1 27 9 view .LVU44
+  27:Hardware/key.c ****         if (key == 1)
+ 200              		.loc 1 27 23 is_stmt 0 view .LVU45
+ 201 0034 FFF7FEFF 		bl	key_scan
+ 202              	.LVL16:
+  28:Hardware/key.c ****         {
+ 203              		.loc 1 28 9 is_stmt 1 view .LVU46
+  28:Hardware/key.c ****         {
+ 204              		.loc 1 28 12 is_stmt 0 view .LVU47
+ 205 0038 0128     		cmp	r0, #1
+ 206 003a E4D0     		beq	.L20
+  49:Hardware/key.c ****         {
+ 207              		.loc 1 49 14 is_stmt 1 view .LVU48
+  49:Hardware/key.c ****         {
+ 208              		.loc 1 49 17 is_stmt 0 view .LVU49
+ 209 003c 0228     		cmp	r0, #2
+ 210 003e F6D1     		bne	.L15
+  51:Hardware/key.c ****             {
+ 211              		.loc 1 51 13 is_stmt 1 view .LVU50
+  51:Hardware/key.c ****             {
+ 212              		.loc 1 51 16 is_stmt 0 view .LVU51
+ 213 0040 284B     		ldr	r3, .L21+4
+ 214 0042 1B78     		ldrb	r3, [r3]	@ zero_extendqisi2
+  51:Hardware/key.c ****             {
+ 215              		.loc 1 51 15 view .LVU52
+ 216 0044 002B     		cmp	r3, #0
+ 217 0046 35D0     		beq	.L16
+  53:Hardware/key.c ****                 beep(0);
+ 218              		.loc 1 53 17 is_stmt 1 view .LVU53
+ 219 0048 254B     		ldr	r3, .L21
+ 220 004a 1868     		ldr	r0, [r3]
+ 221              	.LVL17:
+  53:Hardware/key.c ****                 beep(0);
+ 222              		.loc 1 53 17 is_stmt 0 view .LVU54
+ 223 004c FFF7FEFF 		bl	vTaskSuspend
+ 224              	.LVL18:
+  54:Hardware/key.c ****                 led_red(0);
+ 225              		.loc 1 54 17 is_stmt 1 view .LVU55
+ 226 0050 0020     		movs	r0, #0
+ 227 0052 FFF7FEFF 		bl	beep
+ 228              	.LVL19:
+  55:Hardware/key.c ****                 led_green(0);    
+ARM GAS  C:\Users\FASCIN~1\AppData\Local\Temp\cc0thB4g.s 			page 7
+
+
+ 229              		.loc 1 55 17 view .LVU56
+ 230 0056 0020     		movs	r0, #0
+ 231 0058 FFF7FEFF 		bl	led_red
+ 232              	.LVL20:
+  56:Hardware/key.c ****                 brunning = 0;
+ 233              		.loc 1 56 17 view .LVU57
+ 234 005c 0020     		movs	r0, #0
+ 235 005e FFF7FEFF 		bl	led_green
+ 236              	.LVL21:
+  57:Hardware/key.c ****                 OLED_Clear();
+ 237              		.loc 1 57 17 view .LVU58
+  57:Hardware/key.c ****                 OLED_Clear();
+ 238              		.loc 1 57 26 is_stmt 0 view .LVU59
+ 239 0062 204B     		ldr	r3, .L21+4
+ 240 0064 0022     		movs	r2, #0
+ 241 0066 1A70     		strb	r2, [r3]
+  58:Hardware/key.c ****                 OLED_ShowString(1, 2, "Suspend!"); 
+ 242              		.loc 1 58 17 is_stmt 1 view .LVU60
+ 243 0068 FFF7FEFF 		bl	OLED_Clear
+ 244              	.LVL22:
+  59:Hardware/key.c ****             }
+ 245              		.loc 1 59 17 view .LVU61
+ 246 006c 1F4A     		ldr	r2, .L21+12
+ 247 006e 0221     		movs	r1, #2
+ 248 0070 0120     		movs	r0, #1
+ 249 0072 FFF7FEFF 		bl	OLED_ShowString
+ 250              	.LVL23:
+ 251 0076 DAE7     		b	.L15
+ 252              	.L19:
+ 253              	.LBB3:
+  32:Hardware/key.c ****                 led_greenHandle = osThreadCreate(osThread(led_green), NULL);
+ 254              		.loc 1 32 17 view .LVU62
+ 255 0078 0DF1040C 		add	ip, sp, #4
+ 256 007c 1C4C     		ldr	r4, .L21+16
+ 257 007e 0FCC     		ldmia	r4!, {r0, r1, r2, r3}
+ 258 0080 ACE80F00 		stmia	ip!, {r0, r1, r2, r3}
+ 259 0084 94E80700 		ldm	r4, {r0, r1, r2}
+ 260 0088 8CE80700 		stm	ip, {r0, r1, r2}
+  33:Hardware/key.c ****                 brunning = 1;
+ 261              		.loc 1 33 17 view .LVU63
+  33:Hardware/key.c ****                 brunning = 1;
+ 262              		.loc 1 33 35 is_stmt 0 view .LVU64
+ 263 008c 0021     		movs	r1, #0
+ 264 008e 01A8     		add	r0, sp, #4
+ 265 0090 FFF7FEFF 		bl	osThreadCreate
+ 266              	.LVL24:
+  33:Hardware/key.c ****                 brunning = 1;
+ 267              		.loc 1 33 33 view .LVU65
+ 268 0094 124B     		ldr	r3, .L21
+ 269 0096 1860     		str	r0, [r3]
+  34:Hardware/key.c ****                 led_red(1);  
+ 270              		.loc 1 34 17 is_stmt 1 view .LVU66
+  34:Hardware/key.c ****                 led_red(1);  
+ 271              		.loc 1 34 26 is_stmt 0 view .LVU67
+ 272 0098 0124     		movs	r4, #1
+ 273 009a 124B     		ldr	r3, .L21+4
+ 274 009c 1C70     		strb	r4, [r3]
+ARM GAS  C:\Users\FASCIN~1\AppData\Local\Temp\cc0thB4g.s 			page 8
+
+
+  35:Hardware/key.c ****                 OLED_Clear();
+ 275              		.loc 1 35 17 is_stmt 1 view .LVU68
+ 276 009e 2046     		mov	r0, r4
+ 277 00a0 FFF7FEFF 		bl	led_red
+ 278              	.LVL25:
+  36:Hardware/key.c ****                 OLED_ShowString(1, 2, "Task Create!"); 
+ 279              		.loc 1 36 17 view .LVU69
+ 280 00a4 FFF7FEFF 		bl	OLED_Clear
+ 281              	.LVL26:
+  37:Hardware/key.c ****             }
+ 282              		.loc 1 37 17 view .LVU70
+ 283 00a8 124A     		ldr	r2, .L21+20
+ 284 00aa 0221     		movs	r1, #2
+ 285 00ac 2046     		mov	r0, r4
+ 286 00ae FFF7FEFF 		bl	OLED_ShowString
+ 287              	.LVL27:
+ 288              	.LBE3:
+ 289 00b2 BCE7     		b	.L15
+ 290              	.LVL28:
+ 291              	.L16:
+  63:Hardware/key.c ****                 beep(1);
+ 292              		.loc 1 63 17 view .LVU71
+ 293 00b4 0A4B     		ldr	r3, .L21
+ 294 00b6 1868     		ldr	r0, [r3]
+ 295              	.LVL29:
+  63:Hardware/key.c ****                 beep(1);
+ 296              		.loc 1 63 17 is_stmt 0 view .LVU72
+ 297 00b8 FFF7FEFF 		bl	vTaskResume
+ 298              	.LVL30:
+  64:Hardware/key.c ****                 led_red(1);
+ 299              		.loc 1 64 17 is_stmt 1 view .LVU73
+ 300 00bc 0120     		movs	r0, #1
+ 301 00be FFF7FEFF 		bl	beep
+ 302              	.LVL31:
+  65:Hardware/key.c ****                 brunning = 1;
+ 303              		.loc 1 65 17 view .LVU74
+ 304 00c2 0120     		movs	r0, #1
+ 305 00c4 FFF7FEFF 		bl	led_red
+ 306              	.LVL32:
+  66:Hardware/key.c ****                 OLED_Clear();
+ 307              		.loc 1 66 17 view .LVU75
+  66:Hardware/key.c ****                 OLED_Clear();
+ 308              		.loc 1 66 26 is_stmt 0 view .LVU76
+ 309 00c8 0124     		movs	r4, #1
+ 310 00ca 064B     		ldr	r3, .L21+4
+ 311 00cc 1C70     		strb	r4, [r3]
+  67:Hardware/key.c ****                 OLED_ShowString(1, 2, "Running!"); 
+ 312              		.loc 1 67 17 is_stmt 1 view .LVU77
+ 313 00ce FFF7FEFF 		bl	OLED_Clear
+ 314              	.LVL33:
+  68:Hardware/key.c ****             }
+ 315              		.loc 1 68 17 view .LVU78
+ 316 00d2 094A     		ldr	r2, .L21+24
+ 317 00d4 0221     		movs	r1, #2
+ 318 00d6 2046     		mov	r0, r4
+ 319 00d8 FFF7FEFF 		bl	OLED_ShowString
+ 320              	.LVL34:
+ARM GAS  C:\Users\FASCIN~1\AppData\Local\Temp\cc0thB4g.s 			page 9
+
+
+ 321 00dc A7E7     		b	.L15
+ 322              	.L22:
+ 323 00de 00BF     		.align	2
+ 324              	.L21:
+ 325 00e0 00000000 		.word	led_greenHandle
+ 326 00e4 00000000 		.word	.LANCHOR1
+ 327 00e8 10000000 		.word	.LC4
+ 328 00ec 20000000 		.word	.LC5
+ 329 00f0 00000000 		.word	.LANCHOR0
+ 330 00f4 00000000 		.word	.LC3
+ 331 00f8 2C000000 		.word	.LC6
+ 332              	.LBE4:
+ 333              		.cfi_endproc
+ 334              	.LFE74:
+ 336              		.global	brunning
+ 337              		.section	.rodata
+ 338              		.align	2
+ 339              		.set	.LANCHOR0,. + 0
+ 340              	.LC2:
+ 341 0000 00000000 		.word	.LC0
+ 342 0004 00000000 		.word	led_green_task
+ 343 0008 FEFF     		.short	-2
+ 344 000a 0000     		.space	2
+ 345 000c 00000000 		.word	0
+ 346 0010 80000000 		.word	128
+ 347 0014 00000000 		.word	0
+ 348 0018 00000000 		.word	0
+ 349              		.section	.bss.brunning,"aw",%nobits
+ 350              		.set	.LANCHOR1,. + 0
+ 353              	brunning:
+ 354 0000 00       		.space	1
+ 355              		.text
+ 356              	.Letext0:
+ 357              		.file 2 "c:\\users\\fascinating_sea\\.eide\\tools\\gcc_arm\\arm-none-eabi\\include\\machine\\_defa
+ 358              		.file 3 "c:\\users\\fascinating_sea\\.eide\\tools\\gcc_arm\\arm-none-eabi\\include\\sys\\_stdint.h
+ 359              		.file 4 "Drivers/CMSIS/Device/ST/STM32F1xx/Include/stm32f103xb.h"
+ 360              		.file 5 "Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM3/portmacro.h"
+ 361              		.file 6 "Middlewares/Third_Party/FreeRTOS/Source/include/FreeRTOS.h"
+ 362              		.file 7 "Middlewares/Third_Party/FreeRTOS/Source/include/task.h"
+ 363              		.file 8 "Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_gpio.h"
+ 364              		.file 9 "Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS/cmsis_os.h"
+ 365              		.file 10 "Hardware/led.h"
+ 366              		.file 11 "Hardware/OLED.h"
+ 367              		.file 12 "Hardware/beep.h"
+ 368              		.file 13 "Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal.h"
+ARM GAS  C:\Users\FASCIN~1\AppData\Local\Temp\cc0thB4g.s 			page 10
+
+
+DEFINED SYMBOLS
+                            *ABS*:00000000 key.c
+C:\Users\FASCIN~1\AppData\Local\Temp\cc0thB4g.s:13     .rodata.str1.4:00000000 $d
+C:\Users\FASCIN~1\AppData\Local\Temp\cc0thB4g.s:20     .text.key_scan:00000000 $t
+C:\Users\FASCIN~1\AppData\Local\Temp\cc0thB4g.s:28     .text.key_scan:00000000 key_scan
+C:\Users\FASCIN~1\AppData\Local\Temp\cc0thB4g.s:113    .text.key_scan:00000054 $d
+C:\Users\FASCIN~1\AppData\Local\Temp\cc0thB4g.s:118    .rodata.key_scan_task.str1.4:00000000 $d
+C:\Users\FASCIN~1\AppData\Local\Temp\cc0thB4g.s:131    .text.key_scan_task:00000000 $t
+C:\Users\FASCIN~1\AppData\Local\Temp\cc0thB4g.s:138    .text.key_scan_task:00000000 key_scan_task
+C:\Users\FASCIN~1\AppData\Local\Temp\cc0thB4g.s:325    .text.key_scan_task:000000e0 $d
+C:\Users\FASCIN~1\AppData\Local\Temp\cc0thB4g.s:353    .bss.brunning:00000000 brunning
+C:\Users\FASCIN~1\AppData\Local\Temp\cc0thB4g.s:338    .rodata:00000000 $d
+C:\Users\FASCIN~1\AppData\Local\Temp\cc0thB4g.s:354    .bss.brunning:00000000 $d
+
+UNDEFINED SYMBOLS
+HAL_GPIO_ReadPin
+HAL_Delay
+vTaskDelete
+led_red
+OLED_Clear
+OLED_ShowString
+vTaskDelay
+vTaskSuspend
+beep
+led_green
+osThreadCreate
+vTaskResume
+led_greenHandle
+led_green_task

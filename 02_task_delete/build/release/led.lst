@@ -1,0 +1,115 @@
+ARM GAS  C:\Users\FASCIN~1\AppData\Local\Temp\cc3b3IFc.s 			page 1
+
+
+   1              		.cpu cortex-m3
+   2              		.eabi_attribute 20, 1
+   3              		.eabi_attribute 21, 1
+   4              		.eabi_attribute 23, 3
+   5              		.eabi_attribute 24, 1
+   6              		.eabi_attribute 25, 1
+   7              		.eabi_attribute 26, 1
+   8              		.eabi_attribute 30, 1
+   9              		.eabi_attribute 34, 1
+  10              		.eabi_attribute 18, 4
+  11              		.file	"led.c"
+  12              		.text
+  13              		.section	.text.led_green,"ax",%progbits
+  14              		.align	1
+  15              		.global	led_green
+  16              		.arch armv7-m
+  17              		.syntax unified
+  18              		.thumb
+  19              		.thumb_func
+  20              		.fpu softvfp
+  22              	led_green:
+  23              		@ args = 0, pretend = 0, frame = 0
+  24              		@ frame_needed = 0, uses_anonymous_args = 0
+  25 0000 08B5     		push	{r3, lr}
+  26 0002 30B1     		cbz	r0, .L2
+  27 0004 0122     		movs	r2, #1
+  28 0006 4FF40061 		mov	r1, #2048
+  29 000a 0548     		ldr	r0, .L5
+  30 000c FFF7FEFF 		bl	HAL_GPIO_WritePin
+  31              	.L1:
+  32 0010 08BD     		pop	{r3, pc}
+  33              	.L2:
+  34 0012 0022     		movs	r2, #0
+  35 0014 4FF40061 		mov	r1, #2048
+  36 0018 0148     		ldr	r0, .L5
+  37 001a FFF7FEFF 		bl	HAL_GPIO_WritePin
+  38 001e F7E7     		b	.L1
+  39              	.L6:
+  40              		.align	2
+  41              	.L5:
+  42 0020 000C0140 		.word	1073810432
+  44              		.section	.text.led_red,"ax",%progbits
+  45              		.align	1
+  46              		.global	led_red
+  47              		.syntax unified
+  48              		.thumb
+  49              		.thumb_func
+  50              		.fpu softvfp
+  52              	led_red:
+  53              		@ args = 0, pretend = 0, frame = 0
+  54              		@ frame_needed = 0, uses_anonymous_args = 0
+  55 0000 08B5     		push	{r3, lr}
+  56 0002 30B1     		cbz	r0, .L8
+  57 0004 0122     		movs	r2, #1
+  58 0006 4FF48061 		mov	r1, #1024
+  59 000a 0548     		ldr	r0, .L11
+  60 000c FFF7FEFF 		bl	HAL_GPIO_WritePin
+ARM GAS  C:\Users\FASCIN~1\AppData\Local\Temp\cc3b3IFc.s 			page 2
+
+
+  61              	.L7:
+  62 0010 08BD     		pop	{r3, pc}
+  63              	.L8:
+  64 0012 0022     		movs	r2, #0
+  65 0014 4FF48061 		mov	r1, #1024
+  66 0018 0148     		ldr	r0, .L11
+  67 001a FFF7FEFF 		bl	HAL_GPIO_WritePin
+  68 001e F7E7     		b	.L7
+  69              	.L12:
+  70              		.align	2
+  71              	.L11:
+  72 0020 00080140 		.word	1073809408
+  74              		.section	.text.led_green_task,"ax",%progbits
+  75              		.align	1
+  76              		.global	led_green_task
+  77              		.syntax unified
+  78              		.thumb
+  79              		.thumb_func
+  80              		.fpu softvfp
+  82              	led_green_task:
+  83              		@ Volatile: function does not return.
+  84              		@ args = 0, pretend = 0, frame = 0
+  85              		@ frame_needed = 0, uses_anonymous_args = 0
+  86 0000 08B5     		push	{r3, lr}
+  87              	.L14:
+  88 0002 0120     		movs	r0, #1
+  89 0004 FFF7FEFF 		bl	led_green
+  90 0008 4FF4FA70 		mov	r0, #500
+  91 000c FFF7FEFF 		bl	vTaskDelay
+  92 0010 0020     		movs	r0, #0
+  93 0012 FFF7FEFF 		bl	led_green
+  94 0016 4FF4FA70 		mov	r0, #500
+  95 001a FFF7FEFF 		bl	vTaskDelay
+  96 001e F0E7     		b	.L14
+  98              		.ident	"GCC: (GNU Arm Embedded Toolchain 10-2020-q4-major) 10.2.1 20201103 (release)"
+ARM GAS  C:\Users\FASCIN~1\AppData\Local\Temp\cc3b3IFc.s 			page 3
+
+
+DEFINED SYMBOLS
+                            *ABS*:00000000 led.c
+C:\Users\FASCIN~1\AppData\Local\Temp\cc3b3IFc.s:14     .text.led_green:00000000 $t
+C:\Users\FASCIN~1\AppData\Local\Temp\cc3b3IFc.s:22     .text.led_green:00000000 led_green
+C:\Users\FASCIN~1\AppData\Local\Temp\cc3b3IFc.s:42     .text.led_green:00000020 $d
+C:\Users\FASCIN~1\AppData\Local\Temp\cc3b3IFc.s:45     .text.led_red:00000000 $t
+C:\Users\FASCIN~1\AppData\Local\Temp\cc3b3IFc.s:52     .text.led_red:00000000 led_red
+C:\Users\FASCIN~1\AppData\Local\Temp\cc3b3IFc.s:72     .text.led_red:00000020 $d
+C:\Users\FASCIN~1\AppData\Local\Temp\cc3b3IFc.s:75     .text.led_green_task:00000000 $t
+C:\Users\FASCIN~1\AppData\Local\Temp\cc3b3IFc.s:82     .text.led_green_task:00000000 led_green_task
+
+UNDEFINED SYMBOLS
+HAL_GPIO_WritePin
+vTaskDelay

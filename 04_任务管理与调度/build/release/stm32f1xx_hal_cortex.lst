@@ -1,0 +1,528 @@
+ARM GAS  C:\Users\FASCIN~1\AppData\Local\Temp\ccVqdPIA.s 			page 1
+
+
+   1              		.cpu cortex-m3
+   2              		.eabi_attribute 20, 1
+   3              		.eabi_attribute 21, 1
+   4              		.eabi_attribute 23, 3
+   5              		.eabi_attribute 24, 1
+   6              		.eabi_attribute 25, 1
+   7              		.eabi_attribute 26, 1
+   8              		.eabi_attribute 30, 1
+   9              		.eabi_attribute 34, 1
+  10              		.eabi_attribute 18, 4
+  11              		.file	"stm32f1xx_hal_cortex.c"
+  12              		.text
+  13              		.section	.text.HAL_NVIC_SetPriorityGrouping,"ax",%progbits
+  14              		.align	1
+  15              		.global	HAL_NVIC_SetPriorityGrouping
+  16              		.arch armv7-m
+  17              		.syntax unified
+  18              		.thumb
+  19              		.thumb_func
+  20              		.fpu softvfp
+  22              	HAL_NVIC_SetPriorityGrouping:
+  23              		@ args = 0, pretend = 0, frame = 0
+  24              		@ frame_needed = 0, uses_anonymous_args = 0
+  25              		@ link register save eliminated.
+  26 0000 074A     		ldr	r2, .L2
+  27 0002 D368     		ldr	r3, [r2, #12]
+  28 0004 23F4E063 		bic	r3, r3, #1792
+  29 0008 1B04     		lsls	r3, r3, #16
+  30 000a 1B0C     		lsrs	r3, r3, #16
+  31 000c 0002     		lsls	r0, r0, #8
+  32 000e 00F4E060 		and	r0, r0, #1792
+  33 0012 0343     		orrs	r3, r3, r0
+  34 0014 43F0BF63 		orr	r3, r3, #100139008
+  35 0018 43F40033 		orr	r3, r3, #131072
+  36 001c D360     		str	r3, [r2, #12]
+  37 001e 7047     		bx	lr
+  38              	.L3:
+  39              		.align	2
+  40              	.L2:
+  41 0020 00ED00E0 		.word	-536810240
+  43              		.section	.text.HAL_NVIC_SetPriority,"ax",%progbits
+  44              		.align	1
+  45              		.global	HAL_NVIC_SetPriority
+  46              		.syntax unified
+  47              		.thumb
+  48              		.thumb_func
+  49              		.fpu softvfp
+  51              	HAL_NVIC_SetPriority:
+  52              		@ args = 0, pretend = 0, frame = 0
+  53              		@ frame_needed = 0, uses_anonymous_args = 0
+  54 0000 00B5     		push	{lr}
+  55 0002 194B     		ldr	r3, .L10
+  56 0004 DB68     		ldr	r3, [r3, #12]
+  57 0006 C3F30223 		ubfx	r3, r3, #8, #3
+  58 000a C3F1070C 		rsb	ip, r3, #7
+  59 000e BCF1040F 		cmp	ip, #4
+  60 0012 28BF     		it	cs
+ARM GAS  C:\Users\FASCIN~1\AppData\Local\Temp\ccVqdPIA.s 			page 2
+
+
+  61 0014 4FF0040C 		movcs	ip, #4
+  62 0018 03F1040E 		add	lr, r3, #4
+  63 001c BEF1060F 		cmp	lr, #6
+  64 0020 18D9     		bls	.L8
+  65 0022 033B     		subs	r3, r3, #3
+  66              	.L5:
+  67 0024 4FF0FF3E 		mov	lr, #-1
+  68 0028 0EFA0CFC 		lsl	ip, lr, ip
+  69 002c 21EA0C01 		bic	r1, r1, ip
+  70 0030 9940     		lsls	r1, r1, r3
+  71 0032 0EFA03F3 		lsl	r3, lr, r3
+  72 0036 22EA0303 		bic	r3, r2, r3
+  73 003a 1943     		orrs	r1, r1, r3
+  74 003c 0028     		cmp	r0, #0
+  75 003e 0BDB     		blt	.L6
+  76 0040 0901     		lsls	r1, r1, #4
+  77 0042 C9B2     		uxtb	r1, r1
+  78 0044 00F16040 		add	r0, r0, #-536870912
+  79 0048 00F56140 		add	r0, r0, #57600
+  80 004c 80F80013 		strb	r1, [r0, #768]
+  81              	.L4:
+  82 0050 5DF804FB 		ldr	pc, [sp], #4
+  83              	.L8:
+  84 0054 0023     		movs	r3, #0
+  85 0056 E5E7     		b	.L5
+  86              	.L6:
+  87 0058 00F00F00 		and	r0, r0, #15
+  88 005c 0901     		lsls	r1, r1, #4
+  89 005e C9B2     		uxtb	r1, r1
+  90 0060 024B     		ldr	r3, .L10+4
+  91 0062 1954     		strb	r1, [r3, r0]
+  92 0064 F4E7     		b	.L4
+  93              	.L11:
+  94 0066 00BF     		.align	2
+  95              	.L10:
+  96 0068 00ED00E0 		.word	-536810240
+  97 006c 14ED00E0 		.word	-536810220
+  99              		.section	.text.HAL_NVIC_EnableIRQ,"ax",%progbits
+ 100              		.align	1
+ 101              		.global	HAL_NVIC_EnableIRQ
+ 102              		.syntax unified
+ 103              		.thumb
+ 104              		.thumb_func
+ 105              		.fpu softvfp
+ 107              	HAL_NVIC_EnableIRQ:
+ 108              		@ args = 0, pretend = 0, frame = 0
+ 109              		@ frame_needed = 0, uses_anonymous_args = 0
+ 110              		@ link register save eliminated.
+ 111 0000 0028     		cmp	r0, #0
+ 112 0002 07DB     		blt	.L12
+ 113 0004 00F01F02 		and	r2, r0, #31
+ 114 0008 4009     		lsrs	r0, r0, #5
+ 115 000a 0123     		movs	r3, #1
+ 116 000c 9340     		lsls	r3, r3, r2
+ 117 000e 024A     		ldr	r2, .L14
+ 118 0010 42F82030 		str	r3, [r2, r0, lsl #2]
+ 119              	.L12:
+ARM GAS  C:\Users\FASCIN~1\AppData\Local\Temp\ccVqdPIA.s 			page 3
+
+
+ 120 0014 7047     		bx	lr
+ 121              	.L15:
+ 122 0016 00BF     		.align	2
+ 123              	.L14:
+ 124 0018 00E100E0 		.word	-536813312
+ 126              		.section	.text.HAL_NVIC_DisableIRQ,"ax",%progbits
+ 127              		.align	1
+ 128              		.global	HAL_NVIC_DisableIRQ
+ 129              		.syntax unified
+ 130              		.thumb
+ 131              		.thumb_func
+ 132              		.fpu softvfp
+ 134              	HAL_NVIC_DisableIRQ:
+ 135              		@ args = 0, pretend = 0, frame = 0
+ 136              		@ frame_needed = 0, uses_anonymous_args = 0
+ 137              		@ link register save eliminated.
+ 138 0000 0028     		cmp	r0, #0
+ 139 0002 0CDB     		blt	.L16
+ 140 0004 00F01F02 		and	r2, r0, #31
+ 141 0008 4009     		lsrs	r0, r0, #5
+ 142 000a 0123     		movs	r3, #1
+ 143 000c 9340     		lsls	r3, r3, r2
+ 144 000e 2030     		adds	r0, r0, #32
+ 145 0010 034A     		ldr	r2, .L18
+ 146 0012 42F82030 		str	r3, [r2, r0, lsl #2]
+ 147              		.syntax unified
+ 148              	@ 879 "Drivers/CMSIS/Include/cmsis_gcc.h" 1
+ 149 0016 BFF34F8F 		dsb 0xF
+ 150              	@ 0 "" 2
+ 151              	@ 868 "Drivers/CMSIS/Include/cmsis_gcc.h" 1
+ 152 001a BFF36F8F 		isb 0xF
+ 153              	@ 0 "" 2
+ 154              		.thumb
+ 155              		.syntax unified
+ 156              	.L16:
+ 157 001e 7047     		bx	lr
+ 158              	.L19:
+ 159              		.align	2
+ 160              	.L18:
+ 161 0020 00E100E0 		.word	-536813312
+ 163              		.section	.text.HAL_NVIC_SystemReset,"ax",%progbits
+ 164              		.align	1
+ 165              		.global	HAL_NVIC_SystemReset
+ 166              		.syntax unified
+ 167              		.thumb
+ 168              		.thumb_func
+ 169              		.fpu softvfp
+ 171              	HAL_NVIC_SystemReset:
+ 172              		@ Volatile: function does not return.
+ 173              		@ args = 0, pretend = 0, frame = 0
+ 174              		@ frame_needed = 0, uses_anonymous_args = 0
+ 175              		@ link register save eliminated.
+ 176              		.syntax unified
+ 177              	@ 879 "Drivers/CMSIS/Include/cmsis_gcc.h" 1
+ 178 0000 BFF34F8F 		dsb 0xF
+ 179              	@ 0 "" 2
+ 180              		.thumb
+ARM GAS  C:\Users\FASCIN~1\AppData\Local\Temp\ccVqdPIA.s 			page 4
+
+
+ 181              		.syntax unified
+ 182 0004 0549     		ldr	r1, .L22
+ 183 0006 CA68     		ldr	r2, [r1, #12]
+ 184 0008 02F4E062 		and	r2, r2, #1792
+ 185 000c 044B     		ldr	r3, .L22+4
+ 186 000e 1343     		orrs	r3, r3, r2
+ 187 0010 CB60     		str	r3, [r1, #12]
+ 188              		.syntax unified
+ 189              	@ 879 "Drivers/CMSIS/Include/cmsis_gcc.h" 1
+ 190 0012 BFF34F8F 		dsb 0xF
+ 191              	@ 0 "" 2
+ 192              		.thumb
+ 193              		.syntax unified
+ 194              	.L21:
+ 195              		.syntax unified
+ 196              	@ 1773 "Drivers/CMSIS/Include/core_cm3.h" 1
+ 197 0016 00BF     		nop
+ 198              	@ 0 "" 2
+ 199              		.thumb
+ 200              		.syntax unified
+ 201 0018 FDE7     		b	.L21
+ 202              	.L23:
+ 203 001a 00BF     		.align	2
+ 204              	.L22:
+ 205 001c 00ED00E0 		.word	-536810240
+ 206 0020 0400FA05 		.word	100270084
+ 208              		.section	.text.HAL_SYSTICK_Config,"ax",%progbits
+ 209              		.align	1
+ 210              		.global	HAL_SYSTICK_Config
+ 211              		.syntax unified
+ 212              		.thumb
+ 213              		.thumb_func
+ 214              		.fpu softvfp
+ 216              	HAL_SYSTICK_Config:
+ 217              		@ args = 0, pretend = 0, frame = 0
+ 218              		@ frame_needed = 0, uses_anonymous_args = 0
+ 219              		@ link register save eliminated.
+ 220 0000 0138     		subs	r0, r0, #1
+ 221 0002 B0F1807F 		cmp	r0, #16777216
+ 222 0006 0BD2     		bcs	.L26
+ 223 0008 4FF0E023 		mov	r3, #-536813568
+ 224 000c 5861     		str	r0, [r3, #20]
+ 225 000e 054A     		ldr	r2, .L27
+ 226 0010 F021     		movs	r1, #240
+ 227 0012 82F82310 		strb	r1, [r2, #35]
+ 228 0016 0020     		movs	r0, #0
+ 229 0018 9861     		str	r0, [r3, #24]
+ 230 001a 0722     		movs	r2, #7
+ 231 001c 1A61     		str	r2, [r3, #16]
+ 232 001e 7047     		bx	lr
+ 233              	.L26:
+ 234 0020 0120     		movs	r0, #1
+ 235 0022 7047     		bx	lr
+ 236              	.L28:
+ 237              		.align	2
+ 238              	.L27:
+ 239 0024 00ED00E0 		.word	-536810240
+ARM GAS  C:\Users\FASCIN~1\AppData\Local\Temp\ccVqdPIA.s 			page 5
+
+
+ 241              		.section	.text.HAL_NVIC_GetPriorityGrouping,"ax",%progbits
+ 242              		.align	1
+ 243              		.global	HAL_NVIC_GetPriorityGrouping
+ 244              		.syntax unified
+ 245              		.thumb
+ 246              		.thumb_func
+ 247              		.fpu softvfp
+ 249              	HAL_NVIC_GetPriorityGrouping:
+ 250              		@ args = 0, pretend = 0, frame = 0
+ 251              		@ frame_needed = 0, uses_anonymous_args = 0
+ 252              		@ link register save eliminated.
+ 253 0000 024B     		ldr	r3, .L30
+ 254 0002 D868     		ldr	r0, [r3, #12]
+ 255 0004 C0F30220 		ubfx	r0, r0, #8, #3
+ 256 0008 7047     		bx	lr
+ 257              	.L31:
+ 258 000a 00BF     		.align	2
+ 259              	.L30:
+ 260 000c 00ED00E0 		.word	-536810240
+ 262              		.section	.text.HAL_NVIC_GetPriority,"ax",%progbits
+ 263              		.align	1
+ 264              		.global	HAL_NVIC_GetPriority
+ 265              		.syntax unified
+ 266              		.thumb
+ 267              		.thumb_func
+ 268              		.fpu softvfp
+ 270              	HAL_NVIC_GetPriority:
+ 271              		@ args = 0, pretend = 0, frame = 0
+ 272              		@ frame_needed = 0, uses_anonymous_args = 0
+ 273 0000 10B5     		push	{r4, lr}
+ 274 0002 0028     		cmp	r0, #0
+ 275 0004 22DB     		blt	.L33
+ 276 0006 00F16040 		add	r0, r0, #-536870912
+ 277 000a 00F56140 		add	r0, r0, #57600
+ 278 000e 90F80003 		ldrb	r0, [r0, #768]	@ zero_extendqisi2
+ 279 0012 0009     		lsrs	r0, r0, #4
+ 280              	.L34:
+ 281 0014 01F00701 		and	r1, r1, #7
+ 282 0018 C1F1070C 		rsb	ip, r1, #7
+ 283 001c BCF1040F 		cmp	ip, #4
+ 284 0020 28BF     		it	cs
+ 285 0022 4FF0040C 		movcs	ip, #4
+ 286 0026 0C1D     		adds	r4, r1, #4
+ 287 0028 062C     		cmp	r4, #6
+ 288 002a 15D9     		bls	.L36
+ 289 002c 0339     		subs	r1, r1, #3
+ 290              	.L35:
+ 291 002e 20FA01F4 		lsr	r4, r0, r1
+ 292 0032 4FF0FF3E 		mov	lr, #-1
+ 293 0036 0EFA0CFC 		lsl	ip, lr, ip
+ 294 003a 24EA0C04 		bic	r4, r4, ip
+ 295 003e 1460     		str	r4, [r2]
+ 296 0040 0EFA01F1 		lsl	r1, lr, r1
+ 297 0044 20EA0100 		bic	r0, r0, r1
+ 298 0048 1860     		str	r0, [r3]
+ 299 004a 10BD     		pop	{r4, pc}
+ 300              	.L33:
+ARM GAS  C:\Users\FASCIN~1\AppData\Local\Temp\ccVqdPIA.s 			page 6
+
+
+ 301 004c 00F00F00 		and	r0, r0, #15
+ 302 0050 024C     		ldr	r4, .L38
+ 303 0052 205C     		ldrb	r0, [r4, r0]	@ zero_extendqisi2
+ 304 0054 0009     		lsrs	r0, r0, #4
+ 305 0056 DDE7     		b	.L34
+ 306              	.L36:
+ 307 0058 0021     		movs	r1, #0
+ 308 005a E8E7     		b	.L35
+ 309              	.L39:
+ 310              		.align	2
+ 311              	.L38:
+ 312 005c 14ED00E0 		.word	-536810220
+ 314              		.section	.text.HAL_NVIC_SetPendingIRQ,"ax",%progbits
+ 315              		.align	1
+ 316              		.global	HAL_NVIC_SetPendingIRQ
+ 317              		.syntax unified
+ 318              		.thumb
+ 319              		.thumb_func
+ 320              		.fpu softvfp
+ 322              	HAL_NVIC_SetPendingIRQ:
+ 323              		@ args = 0, pretend = 0, frame = 0
+ 324              		@ frame_needed = 0, uses_anonymous_args = 0
+ 325              		@ link register save eliminated.
+ 326 0000 0028     		cmp	r0, #0
+ 327 0002 08DB     		blt	.L40
+ 328 0004 00F01F02 		and	r2, r0, #31
+ 329 0008 4009     		lsrs	r0, r0, #5
+ 330 000a 0123     		movs	r3, #1
+ 331 000c 9340     		lsls	r3, r3, r2
+ 332 000e 4030     		adds	r0, r0, #64
+ 333 0010 014A     		ldr	r2, .L42
+ 334 0012 42F82030 		str	r3, [r2, r0, lsl #2]
+ 335              	.L40:
+ 336 0016 7047     		bx	lr
+ 337              	.L43:
+ 338              		.align	2
+ 339              	.L42:
+ 340 0018 00E100E0 		.word	-536813312
+ 342              		.section	.text.HAL_NVIC_GetPendingIRQ,"ax",%progbits
+ 343              		.align	1
+ 344              		.global	HAL_NVIC_GetPendingIRQ
+ 345              		.syntax unified
+ 346              		.thumb
+ 347              		.thumb_func
+ 348              		.fpu softvfp
+ 350              	HAL_NVIC_GetPendingIRQ:
+ 351              		@ args = 0, pretend = 0, frame = 0
+ 352              		@ frame_needed = 0, uses_anonymous_args = 0
+ 353              		@ link register save eliminated.
+ 354 0000 0028     		cmp	r0, #0
+ 355 0002 0BDB     		blt	.L46
+ 356 0004 4309     		lsrs	r3, r0, #5
+ 357 0006 4033     		adds	r3, r3, #64
+ 358 0008 054A     		ldr	r2, .L47
+ 359 000a 52F82330 		ldr	r3, [r2, r3, lsl #2]
+ 360 000e 00F01F00 		and	r0, r0, #31
+ 361 0012 23FA00F0 		lsr	r0, r3, r0
+ARM GAS  C:\Users\FASCIN~1\AppData\Local\Temp\ccVqdPIA.s 			page 7
+
+
+ 362 0016 00F00100 		and	r0, r0, #1
+ 363 001a 7047     		bx	lr
+ 364              	.L46:
+ 365 001c 0020     		movs	r0, #0
+ 366 001e 7047     		bx	lr
+ 367              	.L48:
+ 368              		.align	2
+ 369              	.L47:
+ 370 0020 00E100E0 		.word	-536813312
+ 372              		.section	.text.HAL_NVIC_ClearPendingIRQ,"ax",%progbits
+ 373              		.align	1
+ 374              		.global	HAL_NVIC_ClearPendingIRQ
+ 375              		.syntax unified
+ 376              		.thumb
+ 377              		.thumb_func
+ 378              		.fpu softvfp
+ 380              	HAL_NVIC_ClearPendingIRQ:
+ 381              		@ args = 0, pretend = 0, frame = 0
+ 382              		@ frame_needed = 0, uses_anonymous_args = 0
+ 383              		@ link register save eliminated.
+ 384 0000 0028     		cmp	r0, #0
+ 385 0002 08DB     		blt	.L49
+ 386 0004 00F01F02 		and	r2, r0, #31
+ 387 0008 4009     		lsrs	r0, r0, #5
+ 388 000a 0123     		movs	r3, #1
+ 389 000c 9340     		lsls	r3, r3, r2
+ 390 000e 6030     		adds	r0, r0, #96
+ 391 0010 014A     		ldr	r2, .L51
+ 392 0012 42F82030 		str	r3, [r2, r0, lsl #2]
+ 393              	.L49:
+ 394 0016 7047     		bx	lr
+ 395              	.L52:
+ 396              		.align	2
+ 397              	.L51:
+ 398 0018 00E100E0 		.word	-536813312
+ 400              		.section	.text.HAL_NVIC_GetActive,"ax",%progbits
+ 401              		.align	1
+ 402              		.global	HAL_NVIC_GetActive
+ 403              		.syntax unified
+ 404              		.thumb
+ 405              		.thumb_func
+ 406              		.fpu softvfp
+ 408              	HAL_NVIC_GetActive:
+ 409              		@ args = 0, pretend = 0, frame = 0
+ 410              		@ frame_needed = 0, uses_anonymous_args = 0
+ 411              		@ link register save eliminated.
+ 412 0000 0028     		cmp	r0, #0
+ 413 0002 0BDB     		blt	.L55
+ 414 0004 4309     		lsrs	r3, r0, #5
+ 415 0006 8033     		adds	r3, r3, #128
+ 416 0008 054A     		ldr	r2, .L56
+ 417 000a 52F82330 		ldr	r3, [r2, r3, lsl #2]
+ 418 000e 00F01F00 		and	r0, r0, #31
+ 419 0012 23FA00F0 		lsr	r0, r3, r0
+ 420 0016 00F00100 		and	r0, r0, #1
+ 421 001a 7047     		bx	lr
+ 422              	.L55:
+ARM GAS  C:\Users\FASCIN~1\AppData\Local\Temp\ccVqdPIA.s 			page 8
+
+
+ 423 001c 0020     		movs	r0, #0
+ 424 001e 7047     		bx	lr
+ 425              	.L57:
+ 426              		.align	2
+ 427              	.L56:
+ 428 0020 00E100E0 		.word	-536813312
+ 430              		.section	.text.HAL_SYSTICK_CLKSourceConfig,"ax",%progbits
+ 431              		.align	1
+ 432              		.global	HAL_SYSTICK_CLKSourceConfig
+ 433              		.syntax unified
+ 434              		.thumb
+ 435              		.thumb_func
+ 436              		.fpu softvfp
+ 438              	HAL_SYSTICK_CLKSourceConfig:
+ 439              		@ args = 0, pretend = 0, frame = 0
+ 440              		@ frame_needed = 0, uses_anonymous_args = 0
+ 441              		@ link register save eliminated.
+ 442 0000 0428     		cmp	r0, #4
+ 443 0002 06D0     		beq	.L61
+ 444 0004 4FF0E022 		mov	r2, #-536813568
+ 445 0008 1369     		ldr	r3, [r2, #16]
+ 446 000a 23F00403 		bic	r3, r3, #4
+ 447 000e 1361     		str	r3, [r2, #16]
+ 448 0010 7047     		bx	lr
+ 449              	.L61:
+ 450 0012 4FF0E022 		mov	r2, #-536813568
+ 451 0016 1369     		ldr	r3, [r2, #16]
+ 452 0018 43F00403 		orr	r3, r3, #4
+ 453 001c 1361     		str	r3, [r2, #16]
+ 454 001e 7047     		bx	lr
+ 456              		.section	.text.HAL_SYSTICK_Callback,"ax",%progbits
+ 457              		.align	1
+ 458              		.weak	HAL_SYSTICK_Callback
+ 459              		.syntax unified
+ 460              		.thumb
+ 461              		.thumb_func
+ 462              		.fpu softvfp
+ 464              	HAL_SYSTICK_Callback:
+ 465              		@ args = 0, pretend = 0, frame = 0
+ 466              		@ frame_needed = 0, uses_anonymous_args = 0
+ 467              		@ link register save eliminated.
+ 468 0000 7047     		bx	lr
+ 470              		.section	.text.HAL_SYSTICK_IRQHandler,"ax",%progbits
+ 471              		.align	1
+ 472              		.global	HAL_SYSTICK_IRQHandler
+ 473              		.syntax unified
+ 474              		.thumb
+ 475              		.thumb_func
+ 476              		.fpu softvfp
+ 478              	HAL_SYSTICK_IRQHandler:
+ 479              		@ args = 0, pretend = 0, frame = 0
+ 480              		@ frame_needed = 0, uses_anonymous_args = 0
+ 481 0000 08B5     		push	{r3, lr}
+ 482 0002 FFF7FEFF 		bl	HAL_SYSTICK_Callback
+ 483 0006 08BD     		pop	{r3, pc}
+ 485              		.ident	"GCC: (GNU Arm Embedded Toolchain 10-2020-q4-major) 10.2.1 20201103 (release)"
+ARM GAS  C:\Users\FASCIN~1\AppData\Local\Temp\ccVqdPIA.s 			page 9
+
+
+DEFINED SYMBOLS
+                            *ABS*:00000000 stm32f1xx_hal_cortex.c
+C:\Users\FASCIN~1\AppData\Local\Temp\ccVqdPIA.s:14     .text.HAL_NVIC_SetPriorityGrouping:00000000 $t
+C:\Users\FASCIN~1\AppData\Local\Temp\ccVqdPIA.s:22     .text.HAL_NVIC_SetPriorityGrouping:00000000 HAL_NVIC_SetPriorityGrouping
+C:\Users\FASCIN~1\AppData\Local\Temp\ccVqdPIA.s:41     .text.HAL_NVIC_SetPriorityGrouping:00000020 $d
+C:\Users\FASCIN~1\AppData\Local\Temp\ccVqdPIA.s:44     .text.HAL_NVIC_SetPriority:00000000 $t
+C:\Users\FASCIN~1\AppData\Local\Temp\ccVqdPIA.s:51     .text.HAL_NVIC_SetPriority:00000000 HAL_NVIC_SetPriority
+C:\Users\FASCIN~1\AppData\Local\Temp\ccVqdPIA.s:96     .text.HAL_NVIC_SetPriority:00000068 $d
+C:\Users\FASCIN~1\AppData\Local\Temp\ccVqdPIA.s:100    .text.HAL_NVIC_EnableIRQ:00000000 $t
+C:\Users\FASCIN~1\AppData\Local\Temp\ccVqdPIA.s:107    .text.HAL_NVIC_EnableIRQ:00000000 HAL_NVIC_EnableIRQ
+C:\Users\FASCIN~1\AppData\Local\Temp\ccVqdPIA.s:124    .text.HAL_NVIC_EnableIRQ:00000018 $d
+C:\Users\FASCIN~1\AppData\Local\Temp\ccVqdPIA.s:127    .text.HAL_NVIC_DisableIRQ:00000000 $t
+C:\Users\FASCIN~1\AppData\Local\Temp\ccVqdPIA.s:134    .text.HAL_NVIC_DisableIRQ:00000000 HAL_NVIC_DisableIRQ
+C:\Users\FASCIN~1\AppData\Local\Temp\ccVqdPIA.s:161    .text.HAL_NVIC_DisableIRQ:00000020 $d
+C:\Users\FASCIN~1\AppData\Local\Temp\ccVqdPIA.s:164    .text.HAL_NVIC_SystemReset:00000000 $t
+C:\Users\FASCIN~1\AppData\Local\Temp\ccVqdPIA.s:171    .text.HAL_NVIC_SystemReset:00000000 HAL_NVIC_SystemReset
+C:\Users\FASCIN~1\AppData\Local\Temp\ccVqdPIA.s:205    .text.HAL_NVIC_SystemReset:0000001c $d
+C:\Users\FASCIN~1\AppData\Local\Temp\ccVqdPIA.s:209    .text.HAL_SYSTICK_Config:00000000 $t
+C:\Users\FASCIN~1\AppData\Local\Temp\ccVqdPIA.s:216    .text.HAL_SYSTICK_Config:00000000 HAL_SYSTICK_Config
+C:\Users\FASCIN~1\AppData\Local\Temp\ccVqdPIA.s:239    .text.HAL_SYSTICK_Config:00000024 $d
+C:\Users\FASCIN~1\AppData\Local\Temp\ccVqdPIA.s:242    .text.HAL_NVIC_GetPriorityGrouping:00000000 $t
+C:\Users\FASCIN~1\AppData\Local\Temp\ccVqdPIA.s:249    .text.HAL_NVIC_GetPriorityGrouping:00000000 HAL_NVIC_GetPriorityGrouping
+C:\Users\FASCIN~1\AppData\Local\Temp\ccVqdPIA.s:260    .text.HAL_NVIC_GetPriorityGrouping:0000000c $d
+C:\Users\FASCIN~1\AppData\Local\Temp\ccVqdPIA.s:263    .text.HAL_NVIC_GetPriority:00000000 $t
+C:\Users\FASCIN~1\AppData\Local\Temp\ccVqdPIA.s:270    .text.HAL_NVIC_GetPriority:00000000 HAL_NVIC_GetPriority
+C:\Users\FASCIN~1\AppData\Local\Temp\ccVqdPIA.s:312    .text.HAL_NVIC_GetPriority:0000005c $d
+C:\Users\FASCIN~1\AppData\Local\Temp\ccVqdPIA.s:315    .text.HAL_NVIC_SetPendingIRQ:00000000 $t
+C:\Users\FASCIN~1\AppData\Local\Temp\ccVqdPIA.s:322    .text.HAL_NVIC_SetPendingIRQ:00000000 HAL_NVIC_SetPendingIRQ
+C:\Users\FASCIN~1\AppData\Local\Temp\ccVqdPIA.s:340    .text.HAL_NVIC_SetPendingIRQ:00000018 $d
+C:\Users\FASCIN~1\AppData\Local\Temp\ccVqdPIA.s:343    .text.HAL_NVIC_GetPendingIRQ:00000000 $t
+C:\Users\FASCIN~1\AppData\Local\Temp\ccVqdPIA.s:350    .text.HAL_NVIC_GetPendingIRQ:00000000 HAL_NVIC_GetPendingIRQ
+C:\Users\FASCIN~1\AppData\Local\Temp\ccVqdPIA.s:370    .text.HAL_NVIC_GetPendingIRQ:00000020 $d
+C:\Users\FASCIN~1\AppData\Local\Temp\ccVqdPIA.s:373    .text.HAL_NVIC_ClearPendingIRQ:00000000 $t
+C:\Users\FASCIN~1\AppData\Local\Temp\ccVqdPIA.s:380    .text.HAL_NVIC_ClearPendingIRQ:00000000 HAL_NVIC_ClearPendingIRQ
+C:\Users\FASCIN~1\AppData\Local\Temp\ccVqdPIA.s:398    .text.HAL_NVIC_ClearPendingIRQ:00000018 $d
+C:\Users\FASCIN~1\AppData\Local\Temp\ccVqdPIA.s:401    .text.HAL_NVIC_GetActive:00000000 $t
+C:\Users\FASCIN~1\AppData\Local\Temp\ccVqdPIA.s:408    .text.HAL_NVIC_GetActive:00000000 HAL_NVIC_GetActive
+C:\Users\FASCIN~1\AppData\Local\Temp\ccVqdPIA.s:428    .text.HAL_NVIC_GetActive:00000020 $d
+C:\Users\FASCIN~1\AppData\Local\Temp\ccVqdPIA.s:431    .text.HAL_SYSTICK_CLKSourceConfig:00000000 $t
+C:\Users\FASCIN~1\AppData\Local\Temp\ccVqdPIA.s:438    .text.HAL_SYSTICK_CLKSourceConfig:00000000 HAL_SYSTICK_CLKSourceConfig
+C:\Users\FASCIN~1\AppData\Local\Temp\ccVqdPIA.s:457    .text.HAL_SYSTICK_Callback:00000000 $t
+C:\Users\FASCIN~1\AppData\Local\Temp\ccVqdPIA.s:464    .text.HAL_SYSTICK_Callback:00000000 HAL_SYSTICK_Callback
+C:\Users\FASCIN~1\AppData\Local\Temp\ccVqdPIA.s:471    .text.HAL_SYSTICK_IRQHandler:00000000 $t
+C:\Users\FASCIN~1\AppData\Local\Temp\ccVqdPIA.s:478    .text.HAL_SYSTICK_IRQHandler:00000000 HAL_SYSTICK_IRQHandler
+
+NO UNDEFINED SYMBOLS

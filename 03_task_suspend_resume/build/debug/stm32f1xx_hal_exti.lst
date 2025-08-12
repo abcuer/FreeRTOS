@@ -1,0 +1,1562 @@
+ARM GAS  C:\Users\FASCIN~1\AppData\Local\Temp\ccnsZduJ.s 			page 1
+
+
+   1              		.cpu cortex-m3
+   2              		.eabi_attribute 20, 1
+   3              		.eabi_attribute 21, 1
+   4              		.eabi_attribute 23, 3
+   5              		.eabi_attribute 24, 1
+   6              		.eabi_attribute 25, 1
+   7              		.eabi_attribute 26, 1
+   8              		.eabi_attribute 30, 1
+   9              		.eabi_attribute 34, 1
+  10              		.eabi_attribute 18, 4
+  11              		.file	"stm32f1xx_hal_exti.c"
+  12              		.text
+  13              	.Ltext0:
+  14              		.cfi_sections	.debug_frame
+  15              		.section	.text.HAL_EXTI_SetConfigLine,"ax",%progbits
+  16              		.align	1
+  17              		.global	HAL_EXTI_SetConfigLine
+  18              		.arch armv7-m
+  19              		.syntax unified
+  20              		.thumb
+  21              		.thumb_func
+  22              		.fpu softvfp
+  24              	HAL_EXTI_SetConfigLine:
+  25              	.LVL0:
+  26              	.LFB65:
+  27              		.file 1 "Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c"
+   1:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c **** /**
+   2:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   ******************************************************************************
+   3:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   * @file    stm32f1xx_hal_exti.c
+   4:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   * @author  MCD Application Team
+   5:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   * @brief   EXTI HAL module driver.
+   6:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   *          This file provides firmware functions to manage the following
+   7:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   *          functionalities of the Extended Interrupts and events controller (EXTI) peripheral:
+   8:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   *           + Initialization and de-initialization functions
+   9:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   *           + IO operation functions
+  10:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   *
+  11:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   ******************************************************************************
+  12:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   * @attention
+  13:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   *
+  14:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   * Copyright (c) 2019 STMicroelectronics.
+  15:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   * All rights reserved.
+  16:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   *
+  17:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   * This software is licensed under terms that can be found in the LICENSE file
+  18:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   * in the root directory of this software component.
+  19:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   * If no LICENSE file comes with this software, it is provided AS-IS.
+  20:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   *
+  21:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   ******************************************************************************
+  22:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   @verbatim
+  23:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   ==============================================================================
+  24:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****                     ##### EXTI Peripheral features #####
+  25:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   ==============================================================================
+  26:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   [..]
+  27:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****     (+) Each Exti line can be configured within this driver.
+  28:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c **** 
+  29:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****     (+) Exti line can be configured in 3 different modes
+  30:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****         (++) Interrupt
+  31:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****         (++) Event
+ARM GAS  C:\Users\FASCIN~1\AppData\Local\Temp\ccnsZduJ.s 			page 2
+
+
+  32:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****         (++) Both of them
+  33:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c **** 
+  34:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****     (+) Configurable Exti lines can be configured with 3 different triggers
+  35:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****         (++) Rising
+  36:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****         (++) Falling
+  37:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****         (++) Both of them
+  38:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c **** 
+  39:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****     (+) When set in interrupt mode, configurable Exti lines have two different
+  40:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****         interrupts pending registers which allow to distinguish which transition
+  41:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****         occurs:
+  42:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****         (++) Rising edge pending interrupt
+  43:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****         (++) Falling
+  44:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c **** 
+  45:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****     (+) Exti lines 0 to 15 are linked to gpio pin number 0 to 15. Gpio port can
+  46:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****         be selected through multiplexer.
+  47:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c **** 
+  48:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****                      ##### How to use this driver #####
+  49:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   ==============================================================================
+  50:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   [..]
+  51:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c **** 
+  52:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****     (#) Configure the EXTI line using HAL_EXTI_SetConfigLine().
+  53:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****         (++) Choose the interrupt line number by setting "Line" member from
+  54:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****              EXTI_ConfigTypeDef structure.
+  55:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****         (++) Configure the interrupt and/or event mode using "Mode" member from
+  56:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****              EXTI_ConfigTypeDef structure.
+  57:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****         (++) For configurable lines, configure rising and/or falling trigger
+  58:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****              "Trigger" member from EXTI_ConfigTypeDef structure.
+  59:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****         (++) For Exti lines linked to gpio, choose gpio port using "GPIOSel"
+  60:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****              member from GPIO_InitTypeDef structure.
+  61:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c **** 
+  62:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****     (#) Get current Exti configuration of a dedicated line using
+  63:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****         HAL_EXTI_GetConfigLine().
+  64:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****         (++) Provide exiting handle as parameter.
+  65:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****         (++) Provide pointer on EXTI_ConfigTypeDef structure as second parameter.
+  66:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c **** 
+  67:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****     (#) Clear Exti configuration of a dedicated line using HAL_EXTI_ClearConfigLine().
+  68:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****         (++) Provide exiting handle as parameter.
+  69:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c **** 
+  70:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****     (#) Register callback to treat Exti interrupts using HAL_EXTI_RegisterCallback().
+  71:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****         (++) Provide exiting handle as first parameter.
+  72:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****         (++) Provide which callback will be registered using one value from
+  73:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****              EXTI_CallbackIDTypeDef.
+  74:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****         (++) Provide callback function pointer.
+  75:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c **** 
+  76:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****     (#) Get interrupt pending bit using HAL_EXTI_GetPending().
+  77:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c **** 
+  78:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****     (#) Clear interrupt pending bit using HAL_EXTI_ClearPending().
+  79:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c **** 
+  80:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****     (#) Generate software interrupt using HAL_EXTI_GenerateSWI().
+  81:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c **** 
+  82:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   @endverbatim
+  83:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   */
+  84:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c **** 
+  85:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c **** /* Includes ------------------------------------------------------------------*/
+  86:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c **** #include "stm32f1xx_hal.h"
+  87:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c **** 
+  88:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c **** /** @addtogroup STM32F1xx_HAL_Driver
+ARM GAS  C:\Users\FASCIN~1\AppData\Local\Temp\ccnsZduJ.s 			page 3
+
+
+  89:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   * @{
+  90:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   */
+  91:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c **** 
+  92:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c **** /** @addtogroup EXTI
+  93:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   * @{
+  94:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   */
+  95:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c **** /** MISRA C:2012 deviation rule has been granted for following rule:
+  96:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   * Rule-18.1_b - Medium: Array `EXTICR' 1st subscript interval [0,7] may be out
+  97:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   * of bounds [0,3] in following API :
+  98:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   * HAL_EXTI_SetConfigLine
+  99:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   * HAL_EXTI_GetConfigLine
+ 100:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   * HAL_EXTI_ClearConfigLine
+ 101:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   */
+ 102:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c **** 
+ 103:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c **** #ifdef HAL_EXTI_MODULE_ENABLED
+ 104:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c **** 
+ 105:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c **** /* Private typedef -----------------------------------------------------------*/
+ 106:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c **** /* Private defines -----------------------------------------------------------*/
+ 107:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c **** /** @defgroup EXTI_Private_Constants EXTI Private Constants
+ 108:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   * @{
+ 109:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   */
+ 110:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c **** 
+ 111:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c **** /**
+ 112:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   * @}
+ 113:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   */
+ 114:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c **** 
+ 115:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c **** /* Private macros ------------------------------------------------------------*/
+ 116:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c **** /* Private variables ---------------------------------------------------------*/
+ 117:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c **** /* Private function prototypes -----------------------------------------------*/
+ 118:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c **** /* Exported functions --------------------------------------------------------*/
+ 119:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c **** 
+ 120:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c **** /** @addtogroup EXTI_Exported_Functions
+ 121:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   * @{
+ 122:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   */
+ 123:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c **** 
+ 124:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c **** /** @addtogroup EXTI_Exported_Functions_Group1
+ 125:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   *  @brief    Configuration functions
+ 126:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   *
+ 127:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c **** @verbatim
+ 128:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****  ===============================================================================
+ 129:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****               ##### Configuration functions #####
+ 130:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****  ===============================================================================
+ 131:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c **** 
+ 132:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c **** @endverbatim
+ 133:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   * @{
+ 134:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   */
+ 135:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c **** 
+ 136:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c **** /**
+ 137:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   * @brief  Set configuration of a dedicated Exti line.
+ 138:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   * @param  hexti Exti handle.
+ 139:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   * @param  pExtiConfig Pointer on EXTI configuration to be set.
+ 140:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   * @retval HAL Status.
+ 141:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   */
+ 142:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c **** HAL_StatusTypeDef HAL_EXTI_SetConfigLine(EXTI_HandleTypeDef *hexti, EXTI_ConfigTypeDef *pExtiConfig
+ 143:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c **** {
+  28              		.loc 1 143 1 view -0
+  29              		.cfi_startproc
+ARM GAS  C:\Users\FASCIN~1\AppData\Local\Temp\ccnsZduJ.s 			page 4
+
+
+  30              		@ args = 0, pretend = 0, frame = 0
+  31              		@ frame_needed = 0, uses_anonymous_args = 0
+  32              		@ link register save eliminated.
+ 144:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   uint32_t regval;
+  33              		.loc 1 144 3 view .LVU1
+ 145:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   uint32_t linepos;
+  34              		.loc 1 145 3 view .LVU2
+ 146:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   uint32_t maskline;
+  35              		.loc 1 146 3 view .LVU3
+ 147:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c **** 
+ 148:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   /* Check null pointer */
+ 149:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   if ((hexti == NULL) || (pExtiConfig == NULL))
+  36              		.loc 1 149 3 view .LVU4
+  37              		.loc 1 149 6 is_stmt 0 view .LVU5
+  38 0000 0028     		cmp	r0, #0
+  39 0002 60D0     		beq	.L11
+  40              		.loc 1 149 23 discriminator 1 view .LVU6
+  41 0004 0029     		cmp	r1, #0
+  42 0006 60D0     		beq	.L12
+ 143:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   uint32_t regval;
+  43              		.loc 1 143 1 view .LVU7
+  44 0008 70B4     		push	{r4, r5, r6}
+  45              		.cfi_def_cfa_offset 12
+  46              		.cfi_offset 4, -12
+  47              		.cfi_offset 5, -8
+  48              		.cfi_offset 6, -4
+ 150:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   {
+ 151:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****     return HAL_ERROR;
+ 152:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   }
+ 153:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c **** 
+ 154:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   /* Check parameters */
+ 155:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   assert_param(IS_EXTI_LINE(pExtiConfig->Line));
+  49              		.loc 1 155 3 is_stmt 1 view .LVU8
+ 156:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   assert_param(IS_EXTI_MODE(pExtiConfig->Mode));
+  50              		.loc 1 156 3 view .LVU9
+ 157:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c **** 
+ 158:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   /* Assign line number to handle */
+ 159:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   hexti->Line = pExtiConfig->Line;
+  51              		.loc 1 159 3 view .LVU10
+  52              		.loc 1 159 28 is_stmt 0 view .LVU11
+  53 000a 0B68     		ldr	r3, [r1]
+  54              		.loc 1 159 15 view .LVU12
+  55 000c 0360     		str	r3, [r0]
+ 160:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c **** 
+ 161:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   /* Compute line mask */
+ 162:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   linepos = (pExtiConfig->Line & EXTI_PIN_MASK);
+  56              		.loc 1 162 3 is_stmt 1 view .LVU13
+  57              		.loc 1 162 11 is_stmt 0 view .LVU14
+  58 000e 03F01F02 		and	r2, r3, #31
+  59              	.LVL1:
+ 163:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   maskline = (1uL << linepos);
+  60              		.loc 1 163 3 is_stmt 1 view .LVU15
+  61              		.loc 1 163 12 is_stmt 0 view .LVU16
+  62 0012 0120     		movs	r0, #1
+  63              	.LVL2:
+  64              		.loc 1 163 12 view .LVU17
+  65 0014 9040     		lsls	r0, r0, r2
+ARM GAS  C:\Users\FASCIN~1\AppData\Local\Temp\ccnsZduJ.s 			page 5
+
+
+  66              	.LVL3:
+ 164:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c **** 
+ 165:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   /* Configure triggers for configurable lines */
+ 166:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   if ((pExtiConfig->Line & EXTI_CONFIG) != 0x00u)
+  67              		.loc 1 166 3 is_stmt 1 view .LVU18
+  68              		.loc 1 166 6 is_stmt 0 view .LVU19
+  69 0016 13F0007F 		tst	r3, #33554432
+  70 001a 15D0     		beq	.L3
+ 167:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   {
+ 168:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****     assert_param(IS_EXTI_TRIGGER(pExtiConfig->Trigger));
+  71              		.loc 1 168 5 is_stmt 1 view .LVU20
+ 169:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c **** 
+ 170:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****     /* Configure rising trigger */
+ 171:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****     /* Mask or set line */
+ 172:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****     if ((pExtiConfig->Trigger & EXTI_TRIGGER_RISING) != 0x00u)
+  72              		.loc 1 172 5 view .LVU21
+  73              		.loc 1 172 8 is_stmt 0 view .LVU22
+  74 001c 8C68     		ldr	r4, [r1, #8]
+  75 001e 14F0010F 		tst	r4, #1
+  76 0022 24D0     		beq	.L4
+ 173:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****     {
+ 174:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****       EXTI->RTSR |= maskline;
+  77              		.loc 1 174 7 is_stmt 1 view .LVU23
+  78              		.loc 1 174 18 is_stmt 0 view .LVU24
+  79 0024 2A4D     		ldr	r5, .L18
+  80 0026 AC68     		ldr	r4, [r5, #8]
+  81 0028 0443     		orrs	r4, r4, r0
+  82 002a AC60     		str	r4, [r5, #8]
+  83              	.L5:
+ 175:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****     }
+ 176:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****     else
+ 177:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****     {
+ 178:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****       EXTI->RTSR &= ~maskline;
+ 179:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****     }
+ 180:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c **** 
+ 181:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****     /* Configure falling trigger */
+ 182:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****     /* Mask or set line */
+ 183:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****     if ((pExtiConfig->Trigger & EXTI_TRIGGER_FALLING) != 0x00u)
+  84              		.loc 1 183 5 is_stmt 1 view .LVU25
+  85              		.loc 1 183 8 is_stmt 0 view .LVU26
+  86 002c 8C68     		ldr	r4, [r1, #8]
+  87 002e 14F0020F 		tst	r4, #2
+  88 0032 22D0     		beq	.L6
+ 184:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****     {
+ 185:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****       EXTI->FTSR |= maskline;
+  89              		.loc 1 185 7 is_stmt 1 view .LVU27
+  90              		.loc 1 185 18 is_stmt 0 view .LVU28
+  91 0034 264D     		ldr	r5, .L18
+  92 0036 EC68     		ldr	r4, [r5, #12]
+  93 0038 0443     		orrs	r4, r4, r0
+  94 003a EC60     		str	r4, [r5, #12]
+  95              	.L7:
+ 186:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****     }
+ 187:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****     else
+ 188:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****     {
+ 189:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****       EXTI->FTSR &= ~maskline;
+ 190:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****     }
+ARM GAS  C:\Users\FASCIN~1\AppData\Local\Temp\ccnsZduJ.s 			page 6
+
+
+ 191:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c **** 
+ 192:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c **** 
+ 193:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****     /* Configure gpio port selection in case of gpio exti line */
+ 194:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****     if ((pExtiConfig->Line & EXTI_GPIO) == EXTI_GPIO)
+  96              		.loc 1 194 5 is_stmt 1 view .LVU29
+  97              		.loc 1 194 28 is_stmt 0 view .LVU30
+  98 003c 0C68     		ldr	r4, [r1]
+  99 003e 04F0C06C 		and	ip, r4, #100663296
+ 100              		.loc 1 194 8 view .LVU31
+ 101 0042 BCF1C06F 		cmp	ip, #100663296
+ 102 0046 1ED0     		beq	.L17
+ 103              	.LVL4:
+ 104              	.L3:
+ 195:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****     {
+ 196:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****       assert_param(IS_EXTI_GPIO_PORT(pExtiConfig->GPIOSel));
+ 197:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****       assert_param(IS_EXTI_GPIO_PIN(linepos));
+ 198:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****       
+ 199:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****       regval = AFIO->EXTICR[linepos >> 2u];
+ 200:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****       regval &= ~(AFIO_EXTICR1_EXTI0 << (AFIO_EXTICR1_EXTI1_Pos * (linepos & 0x03u)));
+ 201:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****       regval |= (pExtiConfig->GPIOSel << (AFIO_EXTICR1_EXTI1_Pos * (linepos & 0x03u)));
+ 202:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****       AFIO->EXTICR[linepos >> 2u] = regval;
+ 203:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****     }
+ 204:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   }
+ 205:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c **** 
+ 206:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   /* Configure interrupt mode : read current mode */
+ 207:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   /* Mask or set line */
+ 208:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   if ((pExtiConfig->Mode & EXTI_MODE_INTERRUPT) != 0x00u)
+ 105              		.loc 1 208 3 is_stmt 1 view .LVU32
+ 106              		.loc 1 208 19 is_stmt 0 view .LVU33
+ 107 0048 4B68     		ldr	r3, [r1, #4]
+ 108              		.loc 1 208 6 view .LVU34
+ 109 004a 13F0010F 		tst	r3, #1
+ 110 004e 2DD0     		beq	.L8
+ 209:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   {
+ 210:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****     EXTI->IMR |= maskline;
+ 111              		.loc 1 210 5 is_stmt 1 view .LVU35
+ 112              		.loc 1 210 15 is_stmt 0 view .LVU36
+ 113 0050 1F4A     		ldr	r2, .L18
+ 114 0052 1368     		ldr	r3, [r2]
+ 115 0054 0343     		orrs	r3, r3, r0
+ 116 0056 1360     		str	r3, [r2]
+ 117              	.L9:
+ 211:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   }
+ 212:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   else
+ 213:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   {
+ 214:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****     EXTI->IMR &= ~maskline;
+ 215:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   }
+ 216:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c **** 
+ 217:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   /* Configure event mode : read current mode */
+ 218:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   /* Mask or set line */
+ 219:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   if ((pExtiConfig->Mode & EXTI_MODE_EVENT) != 0x00u)
+ 118              		.loc 1 219 3 is_stmt 1 view .LVU37
+ 119              		.loc 1 219 19 is_stmt 0 view .LVU38
+ 120 0058 4B68     		ldr	r3, [r1, #4]
+ 121              		.loc 1 219 6 view .LVU39
+ 122 005a 13F0020F 		tst	r3, #2
+ 123 005e 2BD0     		beq	.L10
+ARM GAS  C:\Users\FASCIN~1\AppData\Local\Temp\ccnsZduJ.s 			page 7
+
+
+ 220:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   {
+ 221:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****     EXTI->EMR |= maskline;
+ 124              		.loc 1 221 5 is_stmt 1 view .LVU40
+ 125              		.loc 1 221 15 is_stmt 0 view .LVU41
+ 126 0060 1B4A     		ldr	r2, .L18
+ 127 0062 5368     		ldr	r3, [r2, #4]
+ 128 0064 1843     		orrs	r0, r0, r3
+ 129              	.LVL5:
+ 130              		.loc 1 221 15 view .LVU42
+ 131 0066 5060     		str	r0, [r2, #4]
+ 222:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   }
+ 223:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   else
+ 224:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   {
+ 225:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****     EXTI->EMR &= ~maskline;
+ 226:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   }
+ 227:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c **** 
+ 228:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   return HAL_OK;
+ 132              		.loc 1 228 10 view .LVU43
+ 133 0068 0020     		movs	r0, #0
+ 134              	.L2:
+ 229:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c **** }
+ 135              		.loc 1 229 1 view .LVU44
+ 136 006a 70BC     		pop	{r4, r5, r6}
+ 137              		.cfi_remember_state
+ 138              		.cfi_restore 6
+ 139              		.cfi_restore 5
+ 140              		.cfi_restore 4
+ 141              		.cfi_def_cfa_offset 0
+ 142 006c 7047     		bx	lr
+ 143              	.LVL6:
+ 144              	.L4:
+ 145              		.cfi_restore_state
+ 178:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****     }
+ 146              		.loc 1 178 7 is_stmt 1 view .LVU45
+ 178:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****     }
+ 147              		.loc 1 178 18 is_stmt 0 view .LVU46
+ 148 006e 184D     		ldr	r5, .L18
+ 149 0070 AC68     		ldr	r4, [r5, #8]
+ 150 0072 24EA0004 		bic	r4, r4, r0
+ 151 0076 AC60     		str	r4, [r5, #8]
+ 152 0078 D8E7     		b	.L5
+ 153              	.L6:
+ 189:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****     }
+ 154              		.loc 1 189 7 is_stmt 1 view .LVU47
+ 189:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****     }
+ 155              		.loc 1 189 18 is_stmt 0 view .LVU48
+ 156 007a 154D     		ldr	r5, .L18
+ 157 007c EC68     		ldr	r4, [r5, #12]
+ 158 007e 24EA0004 		bic	r4, r4, r0
+ 159 0082 EC60     		str	r4, [r5, #12]
+ 160 0084 DAE7     		b	.L7
+ 161              	.L17:
+ 196:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****       assert_param(IS_EXTI_GPIO_PIN(linepos));
+ 162              		.loc 1 196 7 is_stmt 1 view .LVU49
+ 197:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****       
+ 163              		.loc 1 197 7 view .LVU50
+ 199:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****       regval &= ~(AFIO_EXTICR1_EXTI0 << (AFIO_EXTICR1_EXTI1_Pos * (linepos & 0x03u)));
+ARM GAS  C:\Users\FASCIN~1\AppData\Local\Temp\ccnsZduJ.s 			page 8
+
+
+ 164              		.loc 1 199 7 view .LVU51
+ 199:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****       regval &= ~(AFIO_EXTICR1_EXTI0 << (AFIO_EXTICR1_EXTI1_Pos * (linepos & 0x03u)));
+ 165              		.loc 1 199 37 is_stmt 0 view .LVU52
+ 166 0086 9208     		lsrs	r2, r2, #2
+ 167              	.LVL7:
+ 199:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****       regval &= ~(AFIO_EXTICR1_EXTI0 << (AFIO_EXTICR1_EXTI1_Pos * (linepos & 0x03u)));
+ 168              		.loc 1 199 14 view .LVU53
+ 169 0088 124E     		ldr	r6, .L18+4
+ 170 008a 0232     		adds	r2, r2, #2
+ 171 008c 56F82240 		ldr	r4, [r6, r2, lsl #2]
+ 172              	.LVL8:
+ 200:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****       regval |= (pExtiConfig->GPIOSel << (AFIO_EXTICR1_EXTI1_Pos * (linepos & 0x03u)));
+ 173              		.loc 1 200 7 is_stmt 1 view .LVU54
+ 200:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****       regval |= (pExtiConfig->GPIOSel << (AFIO_EXTICR1_EXTI1_Pos * (linepos & 0x03u)));
+ 174              		.loc 1 200 76 is_stmt 0 view .LVU55
+ 175 0090 03F00303 		and	r3, r3, #3
+ 176              	.LVL9:
+ 200:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****       regval |= (pExtiConfig->GPIOSel << (AFIO_EXTICR1_EXTI1_Pos * (linepos & 0x03u)));
+ 177              		.loc 1 200 65 view .LVU56
+ 178 0094 9B00     		lsls	r3, r3, #2
+ 200:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****       regval |= (pExtiConfig->GPIOSel << (AFIO_EXTICR1_EXTI1_Pos * (linepos & 0x03u)));
+ 179              		.loc 1 200 38 view .LVU57
+ 180 0096 0F25     		movs	r5, #15
+ 181 0098 9D40     		lsls	r5, r5, r3
+ 200:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****       regval |= (pExtiConfig->GPIOSel << (AFIO_EXTICR1_EXTI1_Pos * (linepos & 0x03u)));
+ 182              		.loc 1 200 14 view .LVU58
+ 183 009a 24EA0504 		bic	r4, r4, r5
+ 184              	.LVL10:
+ 201:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****       AFIO->EXTICR[linepos >> 2u] = regval;
+ 185              		.loc 1 201 7 is_stmt 1 view .LVU59
+ 201:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****       AFIO->EXTICR[linepos >> 2u] = regval;
+ 186              		.loc 1 201 39 is_stmt 0 view .LVU60
+ 187 009e CD68     		ldr	r5, [r1, #12]
+ 188 00a0 05FA03F3 		lsl	r3, r5, r3
+ 201:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****       AFIO->EXTICR[linepos >> 2u] = regval;
+ 189              		.loc 1 201 14 view .LVU61
+ 190 00a4 2343     		orrs	r3, r3, r4
+ 191              	.LVL11:
+ 202:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****     }
+ 192              		.loc 1 202 7 is_stmt 1 view .LVU62
+ 202:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****     }
+ 193              		.loc 1 202 35 is_stmt 0 view .LVU63
+ 194 00a6 46F82230 		str	r3, [r6, r2, lsl #2]
+ 195 00aa CDE7     		b	.L3
+ 196              	.LVL12:
+ 197              	.L8:
+ 214:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   }
+ 198              		.loc 1 214 5 is_stmt 1 view .LVU64
+ 214:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   }
+ 199              		.loc 1 214 15 is_stmt 0 view .LVU65
+ 200 00ac 084A     		ldr	r2, .L18
+ 201 00ae 1368     		ldr	r3, [r2]
+ 202 00b0 23EA0003 		bic	r3, r3, r0
+ 203 00b4 1360     		str	r3, [r2]
+ 204 00b6 CFE7     		b	.L9
+ 205              	.L10:
+ 225:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   }
+ARM GAS  C:\Users\FASCIN~1\AppData\Local\Temp\ccnsZduJ.s 			page 9
+
+
+ 206              		.loc 1 225 5 is_stmt 1 view .LVU66
+ 225:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   }
+ 207              		.loc 1 225 15 is_stmt 0 view .LVU67
+ 208 00b8 054A     		ldr	r2, .L18
+ 209 00ba 5368     		ldr	r3, [r2, #4]
+ 210 00bc 23EA0000 		bic	r0, r3, r0
+ 211              	.LVL13:
+ 225:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   }
+ 212              		.loc 1 225 15 view .LVU68
+ 213 00c0 5060     		str	r0, [r2, #4]
+ 228:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c **** }
+ 214              		.loc 1 228 10 view .LVU69
+ 215 00c2 0020     		movs	r0, #0
+ 216 00c4 D1E7     		b	.L2
+ 217              	.LVL14:
+ 218              	.L11:
+ 219              		.cfi_def_cfa_offset 0
+ 220              		.cfi_restore 4
+ 221              		.cfi_restore 5
+ 222              		.cfi_restore 6
+ 151:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   }
+ 223              		.loc 1 151 12 view .LVU70
+ 224 00c6 0120     		movs	r0, #1
+ 225              	.LVL15:
+ 151:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   }
+ 226              		.loc 1 151 12 view .LVU71
+ 227 00c8 7047     		bx	lr
+ 228              	.LVL16:
+ 229              	.L12:
+ 151:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   }
+ 230              		.loc 1 151 12 view .LVU72
+ 231 00ca 0120     		movs	r0, #1
+ 232              	.LVL17:
+ 233              		.loc 1 229 1 view .LVU73
+ 234 00cc 7047     		bx	lr
+ 235              	.L19:
+ 236 00ce 00BF     		.align	2
+ 237              	.L18:
+ 238 00d0 00040140 		.word	1073808384
+ 239 00d4 00000140 		.word	1073807360
+ 240              		.cfi_endproc
+ 241              	.LFE65:
+ 243              		.section	.text.HAL_EXTI_GetConfigLine,"ax",%progbits
+ 244              		.align	1
+ 245              		.global	HAL_EXTI_GetConfigLine
+ 246              		.syntax unified
+ 247              		.thumb
+ 248              		.thumb_func
+ 249              		.fpu softvfp
+ 251              	HAL_EXTI_GetConfigLine:
+ 252              	.LVL18:
+ 253              	.LFB66:
+ 230:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c **** 
+ 231:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c **** /**
+ 232:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   * @brief  Get configuration of a dedicated Exti line.
+ 233:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   * @param  hexti Exti handle.
+ 234:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   * @param  pExtiConfig Pointer on structure to store Exti configuration.
+ARM GAS  C:\Users\FASCIN~1\AppData\Local\Temp\ccnsZduJ.s 			page 10
+
+
+ 235:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   * @retval HAL Status.
+ 236:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   */
+ 237:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c **** HAL_StatusTypeDef HAL_EXTI_GetConfigLine(EXTI_HandleTypeDef *hexti, EXTI_ConfigTypeDef *pExtiConfig
+ 238:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c **** {
+ 254              		.loc 1 238 1 is_stmt 1 view -0
+ 255              		.cfi_startproc
+ 256              		@ args = 0, pretend = 0, frame = 0
+ 257              		@ frame_needed = 0, uses_anonymous_args = 0
+ 258              		@ link register save eliminated.
+ 239:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   uint32_t regval;
+ 259              		.loc 1 239 3 view .LVU75
+ 240:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   uint32_t linepos;
+ 260              		.loc 1 240 3 view .LVU76
+ 241:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   uint32_t maskline;
+ 261              		.loc 1 241 3 view .LVU77
+ 242:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c **** 
+ 243:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   /* Check null pointer */
+ 244:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   if ((hexti == NULL) || (pExtiConfig == NULL))
+ 262              		.loc 1 244 3 view .LVU78
+ 263              		.loc 1 244 6 is_stmt 0 view .LVU79
+ 264 0000 0028     		cmp	r0, #0
+ 265 0002 48D0     		beq	.L27
+ 266              		.loc 1 244 23 discriminator 1 view .LVU80
+ 267 0004 0029     		cmp	r1, #0
+ 268 0006 48D0     		beq	.L28
+ 238:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   uint32_t regval;
+ 269              		.loc 1 238 1 view .LVU81
+ 270 0008 10B4     		push	{r4}
+ 271              		.cfi_def_cfa_offset 4
+ 272              		.cfi_offset 4, -4
+ 245:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   {
+ 246:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****     return HAL_ERROR;
+ 247:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   }
+ 248:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c **** 
+ 249:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   /* Check the parameter */
+ 250:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   assert_param(IS_EXTI_LINE(hexti->Line));
+ 273              		.loc 1 250 3 is_stmt 1 view .LVU82
+ 251:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c **** 
+ 252:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   /* Store handle line number to configuration structure */
+ 253:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   pExtiConfig->Line = hexti->Line;
+ 274              		.loc 1 253 3 view .LVU83
+ 275              		.loc 1 253 28 is_stmt 0 view .LVU84
+ 276 000a 0468     		ldr	r4, [r0]
+ 277              		.loc 1 253 21 view .LVU85
+ 278 000c 0C60     		str	r4, [r1]
+ 254:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c **** 
+ 255:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   /* Compute line mask */
+ 256:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   linepos = (pExtiConfig->Line & EXTI_PIN_MASK);
+ 279              		.loc 1 256 3 is_stmt 1 view .LVU86
+ 280              		.loc 1 256 11 is_stmt 0 view .LVU87
+ 281 000e 04F01F0C 		and	ip, r4, #31
+ 282              	.LVL19:
+ 257:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   maskline = (1uL << linepos);
+ 283              		.loc 1 257 3 is_stmt 1 view .LVU88
+ 284              		.loc 1 257 12 is_stmt 0 view .LVU89
+ 285 0012 0123     		movs	r3, #1
+ 286 0014 03FA0CF3 		lsl	r3, r3, ip
+ARM GAS  C:\Users\FASCIN~1\AppData\Local\Temp\ccnsZduJ.s 			page 11
+
+
+ 287              	.LVL20:
+ 258:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c **** 
+ 259:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   /* 1] Get core mode : interrupt */
+ 260:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c **** 
+ 261:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   /* Check if selected line is enable */
+ 262:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   if ((EXTI->IMR & maskline) != 0x00u)
+ 288              		.loc 1 262 3 is_stmt 1 view .LVU90
+ 289              		.loc 1 262 12 is_stmt 0 view .LVU91
+ 290 0018 2248     		ldr	r0, .L36
+ 291              	.LVL21:
+ 292              		.loc 1 262 12 view .LVU92
+ 293 001a 0068     		ldr	r0, [r0]
+ 294              		.loc 1 262 6 view .LVU93
+ 295 001c 1842     		tst	r0, r3
+ 296 001e 27D0     		beq	.L22
+ 263:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   {
+ 264:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****     pExtiConfig->Mode = EXTI_MODE_INTERRUPT;
+ 297              		.loc 1 264 5 is_stmt 1 view .LVU94
+ 298              		.loc 1 264 23 is_stmt 0 view .LVU95
+ 299 0020 0122     		movs	r2, #1
+ 300 0022 4A60     		str	r2, [r1, #4]
+ 301              	.L23:
+ 265:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   }
+ 266:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   else
+ 267:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   {
+ 268:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****     pExtiConfig->Mode = EXTI_MODE_NONE;
+ 269:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   }
+ 270:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c **** 
+ 271:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   /* Get event mode */
+ 272:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   /* Check if selected line is enable */
+ 273:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   if ((EXTI->EMR & maskline) != 0x00u)
+ 302              		.loc 1 273 3 is_stmt 1 view .LVU96
+ 303              		.loc 1 273 12 is_stmt 0 view .LVU97
+ 304 0024 1F48     		ldr	r0, .L36
+ 305 0026 4068     		ldr	r0, [r0, #4]
+ 306              		.loc 1 273 6 view .LVU98
+ 307 0028 1842     		tst	r0, r3
+ 308 002a 03D0     		beq	.L24
+ 274:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   {
+ 275:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****     pExtiConfig->Mode |= EXTI_MODE_EVENT;
+ 309              		.loc 1 275 5 is_stmt 1 view .LVU99
+ 310              		.loc 1 275 23 is_stmt 0 view .LVU100
+ 311 002c 4868     		ldr	r0, [r1, #4]
+ 312 002e 40F00200 		orr	r0, r0, #2
+ 313 0032 4860     		str	r0, [r1, #4]
+ 314              	.L24:
+ 276:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   }
+ 277:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c **** 
+ 278:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   /* Get default Trigger and GPIOSel configuration */
+ 279:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   pExtiConfig->Trigger = EXTI_TRIGGER_NONE;
+ 315              		.loc 1 279 3 is_stmt 1 view .LVU101
+ 316              		.loc 1 279 24 is_stmt 0 view .LVU102
+ 317 0034 0022     		movs	r2, #0
+ 318 0036 8A60     		str	r2, [r1, #8]
+ 280:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   pExtiConfig->GPIOSel = 0x00u;
+ 319              		.loc 1 280 3 is_stmt 1 view .LVU103
+ 320              		.loc 1 280 24 is_stmt 0 view .LVU104
+ARM GAS  C:\Users\FASCIN~1\AppData\Local\Temp\ccnsZduJ.s 			page 12
+
+
+ 321 0038 CA60     		str	r2, [r1, #12]
+ 281:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c **** 
+ 282:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   /* 2] Get trigger for configurable lines : rising */
+ 283:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   if ((pExtiConfig->Line & EXTI_CONFIG) != 0x00u)
+ 322              		.loc 1 283 3 is_stmt 1 view .LVU105
+ 323              		.loc 1 283 6 is_stmt 0 view .LVU106
+ 324 003a 14F0007F 		tst	r4, #33554432
+ 325 003e 2ED0     		beq	.L29
+ 284:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   {
+ 285:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****     /* Check if configuration of selected line is enable */
+ 286:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****     if ((EXTI->RTSR & maskline) != 0x00u)
+ 326              		.loc 1 286 5 is_stmt 1 view .LVU107
+ 327              		.loc 1 286 14 is_stmt 0 view .LVU108
+ 328 0040 02F18042 		add	r2, r2, #1073741824
+ 329 0044 02F58232 		add	r2, r2, #66560
+ 330 0048 9268     		ldr	r2, [r2, #8]
+ 331              		.loc 1 286 8 view .LVU109
+ 332 004a 1A42     		tst	r2, r3
+ 333 004c 01D0     		beq	.L25
+ 287:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****     {
+ 288:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****       pExtiConfig->Trigger = EXTI_TRIGGER_RISING;
+ 334              		.loc 1 288 7 is_stmt 1 view .LVU110
+ 335              		.loc 1 288 28 is_stmt 0 view .LVU111
+ 336 004e 0122     		movs	r2, #1
+ 337 0050 8A60     		str	r2, [r1, #8]
+ 338              	.L25:
+ 289:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****     }
+ 290:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c **** 
+ 291:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****     /* Get falling configuration */
+ 292:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****     /* Check if configuration of selected line is enable */
+ 293:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****     if ((EXTI->FTSR & maskline) != 0x00u)
+ 339              		.loc 1 293 5 is_stmt 1 view .LVU112
+ 340              		.loc 1 293 14 is_stmt 0 view .LVU113
+ 341 0052 144A     		ldr	r2, .L36
+ 342 0054 D268     		ldr	r2, [r2, #12]
+ 343              		.loc 1 293 8 view .LVU114
+ 344 0056 1A42     		tst	r2, r3
+ 345 0058 03D0     		beq	.L26
+ 294:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****     {
+ 295:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****       pExtiConfig->Trigger |= EXTI_TRIGGER_FALLING;
+ 346              		.loc 1 295 7 is_stmt 1 view .LVU115
+ 347              		.loc 1 295 28 is_stmt 0 view .LVU116
+ 348 005a 8B68     		ldr	r3, [r1, #8]
+ 349              	.LVL22:
+ 350              		.loc 1 295 28 view .LVU117
+ 351 005c 43F00203 		orr	r3, r3, #2
+ 352 0060 8B60     		str	r3, [r1, #8]
+ 353              	.L26:
+ 296:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****     }
+ 297:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c **** 
+ 298:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****     /* Get Gpio port selection for gpio lines */
+ 299:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****     if ((pExtiConfig->Line & EXTI_GPIO) == EXTI_GPIO)
+ 354              		.loc 1 299 5 is_stmt 1 view .LVU118
+ 355              		.loc 1 299 28 is_stmt 0 view .LVU119
+ 356 0062 04F0C063 		and	r3, r4, #100663296
+ 357              		.loc 1 299 8 view .LVU120
+ 358 0066 B3F1C06F 		cmp	r3, #100663296
+ARM GAS  C:\Users\FASCIN~1\AppData\Local\Temp\ccnsZduJ.s 			page 13
+
+
+ 359 006a 04D0     		beq	.L35
+ 300:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****     {
+ 301:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****       assert_param(IS_EXTI_GPIO_PIN(linepos));
+ 302:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c **** 
+ 303:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****       regval = AFIO->EXTICR[linepos >> 2u];
+ 304:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****       pExtiConfig->GPIOSel = (regval >> (AFIO_EXTICR1_EXTI1_Pos * (linepos & 0x03u))) & AFIO_EXTICR
+ 305:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****     }
+ 306:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   }
+ 307:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c **** 
+ 308:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   return HAL_OK;
+ 360              		.loc 1 308 10 view .LVU121
+ 361 006c 0020     		movs	r0, #0
+ 362 006e 17E0     		b	.L21
+ 363              	.LVL23:
+ 364              	.L22:
+ 268:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   }
+ 365              		.loc 1 268 5 is_stmt 1 view .LVU122
+ 268:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   }
+ 366              		.loc 1 268 23 is_stmt 0 view .LVU123
+ 367 0070 0022     		movs	r2, #0
+ 368 0072 4A60     		str	r2, [r1, #4]
+ 369 0074 D6E7     		b	.L23
+ 370              	.LVL24:
+ 371              	.L35:
+ 301:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c **** 
+ 372              		.loc 1 301 7 is_stmt 1 view .LVU124
+ 303:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****       pExtiConfig->GPIOSel = (regval >> (AFIO_EXTICR1_EXTI1_Pos * (linepos & 0x03u))) & AFIO_EXTICR
+ 373              		.loc 1 303 7 view .LVU125
+ 303:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****       pExtiConfig->GPIOSel = (regval >> (AFIO_EXTICR1_EXTI1_Pos * (linepos & 0x03u))) & AFIO_EXTICR
+ 374              		.loc 1 303 37 is_stmt 0 view .LVU126
+ 375 0076 4FEA9C02 		lsr	r2, ip, #2
+ 303:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****       pExtiConfig->GPIOSel = (regval >> (AFIO_EXTICR1_EXTI1_Pos * (linepos & 0x03u))) & AFIO_EXTICR
+ 376              		.loc 1 303 14 view .LVU127
+ 377 007a 0232     		adds	r2, r2, #2
+ 378 007c 0A4B     		ldr	r3, .L36+4
+ 379 007e 53F82220 		ldr	r2, [r3, r2, lsl #2]
+ 380              	.LVL25:
+ 304:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****     }
+ 381              		.loc 1 304 7 is_stmt 1 view .LVU128
+ 304:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****     }
+ 382              		.loc 1 304 76 is_stmt 0 view .LVU129
+ 383 0082 04F00303 		and	r3, r4, #3
+ 304:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****     }
+ 384              		.loc 1 304 65 view .LVU130
+ 385 0086 9B00     		lsls	r3, r3, #2
+ 304:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****     }
+ 386              		.loc 1 304 38 view .LVU131
+ 387 0088 22FA03F3 		lsr	r3, r2, r3
+ 304:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****     }
+ 388              		.loc 1 304 87 view .LVU132
+ 389 008c 03F00F03 		and	r3, r3, #15
+ 304:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****     }
+ 390              		.loc 1 304 28 view .LVU133
+ 391 0090 CB60     		str	r3, [r1, #12]
+ 392              		.loc 1 308 10 view .LVU134
+ 393 0092 0020     		movs	r0, #0
+ 394 0094 04E0     		b	.L21
+ARM GAS  C:\Users\FASCIN~1\AppData\Local\Temp\ccnsZduJ.s 			page 14
+
+
+ 395              	.LVL26:
+ 396              	.L27:
+ 397              		.cfi_def_cfa_offset 0
+ 398              		.cfi_restore 4
+ 246:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   }
+ 399              		.loc 1 246 12 view .LVU135
+ 400 0096 0120     		movs	r0, #1
+ 401              	.LVL27:
+ 246:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   }
+ 402              		.loc 1 246 12 view .LVU136
+ 403 0098 7047     		bx	lr
+ 404              	.LVL28:
+ 405              	.L28:
+ 246:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   }
+ 406              		.loc 1 246 12 view .LVU137
+ 407 009a 0120     		movs	r0, #1
+ 408              	.LVL29:
+ 309:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c **** }
+ 409              		.loc 1 309 1 view .LVU138
+ 410 009c 7047     		bx	lr
+ 411              	.LVL30:
+ 412              	.L29:
+ 413              		.cfi_def_cfa_offset 4
+ 414              		.cfi_offset 4, -4
+ 308:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c **** }
+ 415              		.loc 1 308 10 view .LVU139
+ 416 009e 0020     		movs	r0, #0
+ 417              	.LVL31:
+ 418              	.L21:
+ 419              		.loc 1 309 1 view .LVU140
+ 420 00a0 10BC     		pop	{r4}
+ 421              		.cfi_restore 4
+ 422              		.cfi_def_cfa_offset 0
+ 423 00a2 7047     		bx	lr
+ 424              	.L37:
+ 425              		.align	2
+ 426              	.L36:
+ 427 00a4 00040140 		.word	1073808384
+ 428 00a8 00000140 		.word	1073807360
+ 429              		.cfi_endproc
+ 430              	.LFE66:
+ 432              		.section	.text.HAL_EXTI_ClearConfigLine,"ax",%progbits
+ 433              		.align	1
+ 434              		.global	HAL_EXTI_ClearConfigLine
+ 435              		.syntax unified
+ 436              		.thumb
+ 437              		.thumb_func
+ 438              		.fpu softvfp
+ 440              	HAL_EXTI_ClearConfigLine:
+ 441              	.LVL32:
+ 442              	.LFB67:
+ 310:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c **** 
+ 311:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c **** /**
+ 312:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   * @brief  Clear whole configuration of a dedicated Exti line.
+ 313:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   * @param  hexti Exti handle.
+ 314:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   * @retval HAL Status.
+ 315:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   */
+ARM GAS  C:\Users\FASCIN~1\AppData\Local\Temp\ccnsZduJ.s 			page 15
+
+
+ 316:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c **** HAL_StatusTypeDef HAL_EXTI_ClearConfigLine(EXTI_HandleTypeDef *hexti)
+ 317:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c **** {
+ 443              		.loc 1 317 1 is_stmt 1 view -0
+ 444              		.cfi_startproc
+ 445              		@ args = 0, pretend = 0, frame = 0
+ 446              		@ frame_needed = 0, uses_anonymous_args = 0
+ 318:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   uint32_t regval;
+ 447              		.loc 1 318 3 view .LVU142
+ 319:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   uint32_t linepos;
+ 448              		.loc 1 319 3 view .LVU143
+ 320:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   uint32_t maskline;
+ 449              		.loc 1 320 3 view .LVU144
+ 321:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c **** 
+ 322:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   /* Check null pointer */
+ 323:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   if (hexti == NULL)
+ 450              		.loc 1 323 3 view .LVU145
+ 451              		.loc 1 323 6 is_stmt 0 view .LVU146
+ 452 0000 0028     		cmp	r0, #0
+ 453 0002 38D0     		beq	.L40
+ 317:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   uint32_t regval;
+ 454              		.loc 1 317 1 view .LVU147
+ 455 0004 10B5     		push	{r4, lr}
+ 456              		.cfi_def_cfa_offset 8
+ 457              		.cfi_offset 4, -8
+ 458              		.cfi_offset 14, -4
+ 459 0006 8446     		mov	ip, r0
+ 324:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   {
+ 325:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****     return HAL_ERROR;
+ 326:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   }
+ 327:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c **** 
+ 328:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   /* Check the parameter */
+ 329:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   assert_param(IS_EXTI_LINE(hexti->Line));
+ 460              		.loc 1 329 3 is_stmt 1 view .LVU148
+ 330:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c **** 
+ 331:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   /* compute line mask */
+ 332:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   linepos = (hexti->Line & EXTI_PIN_MASK);
+ 461              		.loc 1 332 3 view .LVU149
+ 462              		.loc 1 332 19 is_stmt 0 view .LVU150
+ 463 0008 0468     		ldr	r4, [r0]
+ 464              		.loc 1 332 11 view .LVU151
+ 465 000a 04F01F00 		and	r0, r4, #31
+ 466              	.LVL33:
+ 333:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   maskline = (1uL << linepos);
+ 467              		.loc 1 333 3 is_stmt 1 view .LVU152
+ 468              		.loc 1 333 12 is_stmt 0 view .LVU153
+ 469 000e 0123     		movs	r3, #1
+ 470 0010 8340     		lsls	r3, r3, r0
+ 471              	.LVL34:
+ 334:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c **** 
+ 335:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   /* 1] Clear interrupt mode */
+ 336:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   EXTI->IMR = (EXTI->IMR & ~maskline);
+ 472              		.loc 1 336 3 is_stmt 1 view .LVU154
+ 473              		.loc 1 336 20 is_stmt 0 view .LVU155
+ 474 0012 1B4A     		ldr	r2, .L48
+ 475 0014 1168     		ldr	r1, [r2]
+ 476              		.loc 1 336 28 view .LVU156
+ 477 0016 6FEA030E 		mvn	lr, r3
+ARM GAS  C:\Users\FASCIN~1\AppData\Local\Temp\ccnsZduJ.s 			page 16
+
+
+ 478              		.loc 1 336 26 view .LVU157
+ 479 001a 21EA0301 		bic	r1, r1, r3
+ 480              		.loc 1 336 13 view .LVU158
+ 481 001e 1160     		str	r1, [r2]
+ 337:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c **** 
+ 338:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   /* 2] Clear event mode */
+ 339:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   EXTI->EMR = (EXTI->EMR & ~maskline);
+ 482              		.loc 1 339 3 is_stmt 1 view .LVU159
+ 483              		.loc 1 339 20 is_stmt 0 view .LVU160
+ 484 0020 5168     		ldr	r1, [r2, #4]
+ 485              		.loc 1 339 26 view .LVU161
+ 486 0022 21EA0303 		bic	r3, r1, r3
+ 487              	.LVL35:
+ 488              		.loc 1 339 13 view .LVU162
+ 489 0026 5360     		str	r3, [r2, #4]
+ 340:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c **** 
+ 341:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   /* 3] Clear triggers in case of configurable lines */
+ 342:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   if ((hexti->Line & EXTI_CONFIG) != 0x00u)
+ 490              		.loc 1 342 3 is_stmt 1 view .LVU163
+ 491              		.loc 1 342 13 is_stmt 0 view .LVU164
+ 492 0028 DCF80030 		ldr	r3, [ip]
+ 493              		.loc 1 342 6 view .LVU165
+ 494 002c 13F0007F 		tst	r3, #33554432
+ 495 0030 23D0     		beq	.L41
+ 343:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   {
+ 344:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****     EXTI->RTSR = (EXTI->RTSR & ~maskline);
+ 496              		.loc 1 344 5 is_stmt 1 view .LVU166
+ 497              		.loc 1 344 23 is_stmt 0 view .LVU167
+ 498 0032 9368     		ldr	r3, [r2, #8]
+ 499              		.loc 1 344 30 view .LVU168
+ 500 0034 0EEA0303 		and	r3, lr, r3
+ 501              		.loc 1 344 16 view .LVU169
+ 502 0038 9360     		str	r3, [r2, #8]
+ 345:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****     EXTI->FTSR = (EXTI->FTSR & ~maskline);
+ 503              		.loc 1 345 5 is_stmt 1 view .LVU170
+ 504              		.loc 1 345 23 is_stmt 0 view .LVU171
+ 505 003a D368     		ldr	r3, [r2, #12]
+ 506              		.loc 1 345 30 view .LVU172
+ 507 003c 0EEA0303 		and	r3, lr, r3
+ 508              		.loc 1 345 16 view .LVU173
+ 509 0040 D360     		str	r3, [r2, #12]
+ 346:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c **** 
+ 347:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****     /* Get Gpio port selection for gpio lines */
+ 348:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****     if ((hexti->Line & EXTI_GPIO) == EXTI_GPIO)
+ 510              		.loc 1 348 5 is_stmt 1 view .LVU174
+ 511              		.loc 1 348 15 is_stmt 0 view .LVU175
+ 512 0042 DCF80030 		ldr	r3, [ip]
+ 513              		.loc 1 348 22 view .LVU176
+ 514 0046 03F0C063 		and	r3, r3, #100663296
+ 515              		.loc 1 348 8 view .LVU177
+ 516 004a B3F1C06F 		cmp	r3, #100663296
+ 517 004e 01D0     		beq	.L47
+ 349:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****     {
+ 350:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****       assert_param(IS_EXTI_GPIO_PIN(linepos));
+ 351:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c **** 
+ 352:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****       regval = AFIO->EXTICR[linepos >> 2u];
+ 353:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****       regval &= ~(AFIO_EXTICR1_EXTI0 << (AFIO_EXTICR1_EXTI1_Pos * (linepos & 0x03u)));
+ARM GAS  C:\Users\FASCIN~1\AppData\Local\Temp\ccnsZduJ.s 			page 17
+
+
+ 354:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****       AFIO->EXTICR[linepos >> 2u] = regval;
+ 355:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****     }
+ 356:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   }
+ 357:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c **** 
+ 358:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   return HAL_OK;
+ 518              		.loc 1 358 10 view .LVU178
+ 519 0050 0020     		movs	r0, #0
+ 520              	.LVL36:
+ 521              		.loc 1 358 10 view .LVU179
+ 522 0052 13E0     		b	.L39
+ 523              	.LVL37:
+ 524              	.L47:
+ 350:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c **** 
+ 525              		.loc 1 350 7 is_stmt 1 view .LVU180
+ 352:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****       regval &= ~(AFIO_EXTICR1_EXTI0 << (AFIO_EXTICR1_EXTI1_Pos * (linepos & 0x03u)));
+ 526              		.loc 1 352 7 view .LVU181
+ 352:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****       regval &= ~(AFIO_EXTICR1_EXTI0 << (AFIO_EXTICR1_EXTI1_Pos * (linepos & 0x03u)));
+ 527              		.loc 1 352 37 is_stmt 0 view .LVU182
+ 528 0054 8008     		lsrs	r0, r0, #2
+ 529              	.LVL38:
+ 352:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****       regval &= ~(AFIO_EXTICR1_EXTI0 << (AFIO_EXTICR1_EXTI1_Pos * (linepos & 0x03u)));
+ 530              		.loc 1 352 14 view .LVU183
+ 531 0056 0B49     		ldr	r1, .L48+4
+ 532 0058 0230     		adds	r0, r0, #2
+ 533 005a 51F82030 		ldr	r3, [r1, r0, lsl #2]
+ 534              	.LVL39:
+ 353:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****       AFIO->EXTICR[linepos >> 2u] = regval;
+ 535              		.loc 1 353 7 is_stmt 1 view .LVU184
+ 353:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****       AFIO->EXTICR[linepos >> 2u] = regval;
+ 536              		.loc 1 353 76 is_stmt 0 view .LVU185
+ 537 005e 04F00304 		and	r4, r4, #3
+ 538              	.LVL40:
+ 353:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****       AFIO->EXTICR[linepos >> 2u] = regval;
+ 539              		.loc 1 353 65 view .LVU186
+ 540 0062 A400     		lsls	r4, r4, #2
+ 353:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****       AFIO->EXTICR[linepos >> 2u] = regval;
+ 541              		.loc 1 353 38 view .LVU187
+ 542 0064 0F22     		movs	r2, #15
+ 543 0066 02FA04F4 		lsl	r4, r2, r4
+ 353:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****       AFIO->EXTICR[linepos >> 2u] = regval;
+ 544              		.loc 1 353 14 view .LVU188
+ 545 006a 23EA0404 		bic	r4, r3, r4
+ 546              	.LVL41:
+ 354:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****     }
+ 547              		.loc 1 354 7 is_stmt 1 view .LVU189
+ 354:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****     }
+ 548              		.loc 1 354 35 is_stmt 0 view .LVU190
+ 549 006e 41F82040 		str	r4, [r1, r0, lsl #2]
+ 550              		.loc 1 358 10 view .LVU191
+ 551 0072 0020     		movs	r0, #0
+ 552 0074 02E0     		b	.L39
+ 553              	.LVL42:
+ 554              	.L40:
+ 555              		.cfi_def_cfa_offset 0
+ 556              		.cfi_restore 4
+ 557              		.cfi_restore 14
+ 325:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   }
+ARM GAS  C:\Users\FASCIN~1\AppData\Local\Temp\ccnsZduJ.s 			page 18
+
+
+ 558              		.loc 1 325 12 view .LVU192
+ 559 0076 0120     		movs	r0, #1
+ 560              	.LVL43:
+ 359:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c **** }
+ 561              		.loc 1 359 1 view .LVU193
+ 562 0078 7047     		bx	lr
+ 563              	.LVL44:
+ 564              	.L41:
+ 565              		.cfi_def_cfa_offset 8
+ 566              		.cfi_offset 4, -8
+ 567              		.cfi_offset 14, -4
+ 358:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c **** }
+ 568              		.loc 1 358 10 view .LVU194
+ 569 007a 0020     		movs	r0, #0
+ 570              	.LVL45:
+ 571              	.L39:
+ 572              		.loc 1 359 1 view .LVU195
+ 573 007c 10BD     		pop	{r4, pc}
+ 574              	.L49:
+ 575 007e 00BF     		.align	2
+ 576              	.L48:
+ 577 0080 00040140 		.word	1073808384
+ 578 0084 00000140 		.word	1073807360
+ 579              		.cfi_endproc
+ 580              	.LFE67:
+ 582              		.section	.text.HAL_EXTI_RegisterCallback,"ax",%progbits
+ 583              		.align	1
+ 584              		.global	HAL_EXTI_RegisterCallback
+ 585              		.syntax unified
+ 586              		.thumb
+ 587              		.thumb_func
+ 588              		.fpu softvfp
+ 590              	HAL_EXTI_RegisterCallback:
+ 591              	.LVL46:
+ 592              	.LFB68:
+ 360:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c **** 
+ 361:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c **** /**
+ 362:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   * @brief  Register callback for a dedicated Exti line.
+ 363:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   * @param  hexti Exti handle.
+ 364:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   * @param  CallbackID User callback identifier.
+ 365:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   *         This parameter can be one of @arg @ref EXTI_CallbackIDTypeDef values.
+ 366:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   * @param  pPendingCbfn function pointer to be stored as callback.
+ 367:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   * @retval HAL Status.
+ 368:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   */
+ 369:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c **** HAL_StatusTypeDef HAL_EXTI_RegisterCallback(EXTI_HandleTypeDef *hexti, EXTI_CallbackIDTypeDef Callb
+ 370:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c **** {
+ 593              		.loc 1 370 1 is_stmt 1 view -0
+ 594              		.cfi_startproc
+ 595              		@ args = 0, pretend = 0, frame = 0
+ 596              		@ frame_needed = 0, uses_anonymous_args = 0
+ 597              		@ link register save eliminated.
+ 598              		.loc 1 370 1 is_stmt 0 view .LVU197
+ 599 0000 0346     		mov	r3, r0
+ 371:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   HAL_StatusTypeDef status = HAL_OK;
+ 600              		.loc 1 371 3 is_stmt 1 view .LVU198
+ 601              	.LVL47:
+ 372:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c **** 
+ARM GAS  C:\Users\FASCIN~1\AppData\Local\Temp\ccnsZduJ.s 			page 19
+
+
+ 373:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   switch (CallbackID)
+ 602              		.loc 1 373 3 view .LVU199
+ 603 0002 0846     		mov	r0, r1
+ 604              	.LVL48:
+ 605              		.loc 1 373 3 is_stmt 0 view .LVU200
+ 606 0004 09B9     		cbnz	r1, .L52
+ 374:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   {
+ 375:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****     case  HAL_EXTI_COMMON_CB_ID:
+ 376:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****       hexti->PendingCallback = pPendingCbfn;
+ 607              		.loc 1 376 7 is_stmt 1 view .LVU201
+ 608              		.loc 1 376 30 is_stmt 0 view .LVU202
+ 609 0006 5A60     		str	r2, [r3, #4]
+ 377:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****       break;
+ 610              		.loc 1 377 7 is_stmt 1 view .LVU203
+ 611 0008 7047     		bx	lr
+ 612              	.L52:
+ 378:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c **** 
+ 379:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****     default:
+ 380:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****       status = HAL_ERROR;
+ 613              		.loc 1 380 14 is_stmt 0 view .LVU204
+ 614 000a 0120     		movs	r0, #1
+ 615              	.LVL49:
+ 381:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****       break;
+ 382:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   }
+ 383:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c **** 
+ 384:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   return status;
+ 616              		.loc 1 384 3 is_stmt 1 view .LVU205
+ 385:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c **** }
+ 617              		.loc 1 385 1 is_stmt 0 view .LVU206
+ 618 000c 7047     		bx	lr
+ 619              		.cfi_endproc
+ 620              	.LFE68:
+ 622              		.section	.text.HAL_EXTI_GetHandle,"ax",%progbits
+ 623              		.align	1
+ 624              		.global	HAL_EXTI_GetHandle
+ 625              		.syntax unified
+ 626              		.thumb
+ 627              		.thumb_func
+ 628              		.fpu softvfp
+ 630              	HAL_EXTI_GetHandle:
+ 631              	.LVL50:
+ 632              	.LFB69:
+ 386:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c **** 
+ 387:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c **** /**
+ 388:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   * @brief  Store line number as handle private field.
+ 389:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   * @param  hexti Exti handle.
+ 390:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   * @param  ExtiLine Exti line number.
+ 391:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   *         This parameter can be from 0 to @ref EXTI_LINE_NB.
+ 392:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   * @retval HAL Status.
+ 393:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   */
+ 394:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c **** HAL_StatusTypeDef HAL_EXTI_GetHandle(EXTI_HandleTypeDef *hexti, uint32_t ExtiLine)
+ 395:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c **** {
+ 633              		.loc 1 395 1 is_stmt 1 view -0
+ 634              		.cfi_startproc
+ 635              		@ args = 0, pretend = 0, frame = 0
+ 636              		@ frame_needed = 0, uses_anonymous_args = 0
+ 637              		@ link register save eliminated.
+ARM GAS  C:\Users\FASCIN~1\AppData\Local\Temp\ccnsZduJ.s 			page 20
+
+
+ 396:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   /* Check the parameters */
+ 397:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   assert_param(IS_EXTI_LINE(ExtiLine));
+ 638              		.loc 1 397 3 view .LVU208
+ 398:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c **** 
+ 399:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   /* Check null pointer */
+ 400:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   if (hexti == NULL)
+ 639              		.loc 1 400 3 view .LVU209
+ 640              		.loc 1 400 6 is_stmt 0 view .LVU210
+ 641 0000 10B1     		cbz	r0, .L55
+ 401:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   {
+ 402:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****     return HAL_ERROR;
+ 403:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   }
+ 404:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   else
+ 405:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   {
+ 406:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****     /* Store line number as handle private field */
+ 407:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****     hexti->Line = ExtiLine;
+ 642              		.loc 1 407 5 is_stmt 1 view .LVU211
+ 643              		.loc 1 407 17 is_stmt 0 view .LVU212
+ 644 0002 0160     		str	r1, [r0]
+ 408:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c **** 
+ 409:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****     return HAL_OK;
+ 645              		.loc 1 409 5 is_stmt 1 view .LVU213
+ 646              		.loc 1 409 12 is_stmt 0 view .LVU214
+ 647 0004 0020     		movs	r0, #0
+ 648              	.LVL51:
+ 649              		.loc 1 409 12 view .LVU215
+ 650 0006 7047     		bx	lr
+ 651              	.LVL52:
+ 652              	.L55:
+ 402:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   }
+ 653              		.loc 1 402 12 view .LVU216
+ 654 0008 0120     		movs	r0, #1
+ 655              	.LVL53:
+ 410:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   }
+ 411:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c **** }
+ 656              		.loc 1 411 1 view .LVU217
+ 657 000a 7047     		bx	lr
+ 658              		.cfi_endproc
+ 659              	.LFE69:
+ 661              		.section	.text.HAL_EXTI_IRQHandler,"ax",%progbits
+ 662              		.align	1
+ 663              		.global	HAL_EXTI_IRQHandler
+ 664              		.syntax unified
+ 665              		.thumb
+ 666              		.thumb_func
+ 667              		.fpu softvfp
+ 669              	HAL_EXTI_IRQHandler:
+ 670              	.LVL54:
+ 671              	.LFB70:
+ 412:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c **** 
+ 413:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c **** /**
+ 414:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   * @}
+ 415:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   */
+ 416:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c **** 
+ 417:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c **** /** @addtogroup EXTI_Exported_Functions_Group2
+ 418:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   *  @brief EXTI IO functions.
+ 419:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   *
+ARM GAS  C:\Users\FASCIN~1\AppData\Local\Temp\ccnsZduJ.s 			page 21
+
+
+ 420:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c **** @verbatim
+ 421:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****  ===============================================================================
+ 422:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****                        ##### IO operation functions #####
+ 423:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****  ===============================================================================
+ 424:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c **** 
+ 425:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c **** @endverbatim
+ 426:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   * @{
+ 427:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   */
+ 428:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c **** 
+ 429:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c **** /**
+ 430:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   * @brief  Handle EXTI interrupt request.
+ 431:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   * @param  hexti Exti handle.
+ 432:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   * @retval none.
+ 433:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   */
+ 434:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c **** void HAL_EXTI_IRQHandler(EXTI_HandleTypeDef *hexti)
+ 435:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c **** {
+ 672              		.loc 1 435 1 is_stmt 1 view -0
+ 673              		.cfi_startproc
+ 674              		@ args = 0, pretend = 0, frame = 0
+ 675              		@ frame_needed = 0, uses_anonymous_args = 0
+ 676              		.loc 1 435 1 is_stmt 0 view .LVU219
+ 677 0000 08B5     		push	{r3, lr}
+ 678              		.cfi_def_cfa_offset 8
+ 679              		.cfi_offset 3, -8
+ 680              		.cfi_offset 14, -4
+ 436:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   uint32_t regval;
+ 681              		.loc 1 436 3 is_stmt 1 view .LVU220
+ 437:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   uint32_t maskline;
+ 682              		.loc 1 437 3 view .LVU221
+ 438:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c **** 
+ 439:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   /* Compute line mask */
+ 440:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   maskline = (1uL << (hexti->Line & EXTI_PIN_MASK));
+ 683              		.loc 1 440 3 view .LVU222
+ 684              		.loc 1 440 28 is_stmt 0 view .LVU223
+ 685 0002 0368     		ldr	r3, [r0]
+ 686              		.loc 1 440 35 view .LVU224
+ 687 0004 03F01F02 		and	r2, r3, #31
+ 688              		.loc 1 440 12 view .LVU225
+ 689 0008 0123     		movs	r3, #1
+ 690 000a 9340     		lsls	r3, r3, r2
+ 691              	.LVL55:
+ 441:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c **** 
+ 442:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   /* Get pending bit  */
+ 443:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   regval = (EXTI->PR & maskline);
+ 692              		.loc 1 443 3 is_stmt 1 view .LVU226
+ 693              		.loc 1 443 17 is_stmt 0 view .LVU227
+ 694 000c 044A     		ldr	r2, .L59
+ 695 000e 5269     		ldr	r2, [r2, #20]
+ 696              	.LVL56:
+ 444:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   if (regval != 0x00u)
+ 697              		.loc 1 444 3 is_stmt 1 view .LVU228
+ 698              		.loc 1 444 6 is_stmt 0 view .LVU229
+ 699 0010 1A42     		tst	r2, r3
+ 700 0012 04D0     		beq	.L56
+ 445:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   {
+ 446:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****     /* Clear pending bit */
+ 447:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****     EXTI->PR = maskline;
+ARM GAS  C:\Users\FASCIN~1\AppData\Local\Temp\ccnsZduJ.s 			page 22
+
+
+ 701              		.loc 1 447 5 is_stmt 1 view .LVU230
+ 702              		.loc 1 447 14 is_stmt 0 view .LVU231
+ 703 0014 024A     		ldr	r2, .L59
+ 704              	.LVL57:
+ 705              		.loc 1 447 14 view .LVU232
+ 706 0016 5361     		str	r3, [r2, #20]
+ 448:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c **** 
+ 449:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****     /* Call callback */
+ 450:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****     if (hexti->PendingCallback != NULL)
+ 707              		.loc 1 450 5 is_stmt 1 view .LVU233
+ 708              		.loc 1 450 14 is_stmt 0 view .LVU234
+ 709 0018 4368     		ldr	r3, [r0, #4]
+ 710              	.LVL58:
+ 711              		.loc 1 450 8 view .LVU235
+ 712 001a 03B1     		cbz	r3, .L56
+ 451:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****     {
+ 452:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****       hexti->PendingCallback();
+ 713              		.loc 1 452 7 is_stmt 1 view .LVU236
+ 714 001c 9847     		blx	r3
+ 715              	.LVL59:
+ 716              	.L56:
+ 453:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****     }
+ 454:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   }
+ 455:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c **** }
+ 717              		.loc 1 455 1 is_stmt 0 view .LVU237
+ 718 001e 08BD     		pop	{r3, pc}
+ 719              	.L60:
+ 720              		.align	2
+ 721              	.L59:
+ 722 0020 00040140 		.word	1073808384
+ 723              		.cfi_endproc
+ 724              	.LFE70:
+ 726              		.section	.text.HAL_EXTI_GetPending,"ax",%progbits
+ 727              		.align	1
+ 728              		.global	HAL_EXTI_GetPending
+ 729              		.syntax unified
+ 730              		.thumb
+ 731              		.thumb_func
+ 732              		.fpu softvfp
+ 734              	HAL_EXTI_GetPending:
+ 735              	.LVL60:
+ 736              	.LFB71:
+ 456:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c **** 
+ 457:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c **** /**
+ 458:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   * @brief  Get interrupt pending bit of a dedicated line.
+ 459:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   * @param  hexti Exti handle.
+ 460:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   * @param  Edge Specify which pending edge as to be checked.
+ 461:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   *         This parameter can be one of the following values:
+ 462:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   *           @arg @ref EXTI_TRIGGER_RISING_FALLING
+ 463:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   *         This parameter is kept for compatibility with other series.
+ 464:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   * @retval 1 if interrupt is pending else 0.
+ 465:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   */
+ 466:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c **** uint32_t HAL_EXTI_GetPending(EXTI_HandleTypeDef *hexti, uint32_t Edge)
+ 467:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c **** {
+ 737              		.loc 1 467 1 is_stmt 1 view -0
+ 738              		.cfi_startproc
+ 739              		@ args = 0, pretend = 0, frame = 0
+ARM GAS  C:\Users\FASCIN~1\AppData\Local\Temp\ccnsZduJ.s 			page 23
+
+
+ 740              		@ frame_needed = 0, uses_anonymous_args = 0
+ 741              		@ link register save eliminated.
+ 468:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   uint32_t regval;
+ 742              		.loc 1 468 3 view .LVU239
+ 469:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   uint32_t maskline;
+ 743              		.loc 1 469 3 view .LVU240
+ 470:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   uint32_t linepos;
+ 744              		.loc 1 470 3 view .LVU241
+ 471:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c **** 
+ 472:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   /* Check parameters */
+ 473:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   assert_param(IS_EXTI_LINE(hexti->Line));
+ 745              		.loc 1 473 3 view .LVU242
+ 474:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   assert_param(IS_EXTI_CONFIG_LINE(hexti->Line));
+ 746              		.loc 1 474 3 view .LVU243
+ 475:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   assert_param(IS_EXTI_PENDING_EDGE(Edge));
+ 747              		.loc 1 475 3 view .LVU244
+ 476:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c **** 
+ 477:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   /* Prevent unused argument compilation warning */
+ 478:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   UNUSED(Edge);
+ 748              		.loc 1 478 3 view .LVU245
+ 479:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c **** 
+ 480:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   /* Compute line mask */
+ 481:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   linepos = (hexti->Line & EXTI_PIN_MASK);
+ 749              		.loc 1 481 3 view .LVU246
+ 750              		.loc 1 481 19 is_stmt 0 view .LVU247
+ 751 0000 0368     		ldr	r3, [r0]
+ 752              		.loc 1 481 11 view .LVU248
+ 753 0002 03F01F03 		and	r3, r3, #31
+ 754              	.LVL61:
+ 482:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   maskline = (1uL << linepos);
+ 755              		.loc 1 482 3 is_stmt 1 view .LVU249
+ 756              		.loc 1 482 12 is_stmt 0 view .LVU250
+ 757 0006 0120     		movs	r0, #1
+ 758              	.LVL62:
+ 759              		.loc 1 482 12 view .LVU251
+ 760 0008 00FA03F2 		lsl	r2, r0, r3
+ 761              	.LVL63:
+ 483:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c **** 
+ 484:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   /* return 1 if bit is set else 0 */
+ 485:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   regval = ((EXTI->PR & maskline) >> linepos);
+ 762              		.loc 1 485 3 is_stmt 1 view .LVU252
+ 763              		.loc 1 485 18 is_stmt 0 view .LVU253
+ 764 000c 0249     		ldr	r1, .L62
+ 765              	.LVL64:
+ 766              		.loc 1 485 18 view .LVU254
+ 767 000e 4869     		ldr	r0, [r1, #20]
+ 768              		.loc 1 485 23 view .LVU255
+ 769 0010 1040     		ands	r0, r0, r2
+ 770              	.LVL65:
+ 486:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   return regval;
+ 771              		.loc 1 486 3 is_stmt 1 view .LVU256
+ 487:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c **** }
+ 772              		.loc 1 487 1 is_stmt 0 view .LVU257
+ 773 0012 D840     		lsrs	r0, r0, r3
+ 774              	.LVL66:
+ 775              		.loc 1 487 1 view .LVU258
+ 776 0014 7047     		bx	lr
+ARM GAS  C:\Users\FASCIN~1\AppData\Local\Temp\ccnsZduJ.s 			page 24
+
+
+ 777              	.L63:
+ 778 0016 00BF     		.align	2
+ 779              	.L62:
+ 780 0018 00040140 		.word	1073808384
+ 781              		.cfi_endproc
+ 782              	.LFE71:
+ 784              		.section	.text.HAL_EXTI_ClearPending,"ax",%progbits
+ 785              		.align	1
+ 786              		.global	HAL_EXTI_ClearPending
+ 787              		.syntax unified
+ 788              		.thumb
+ 789              		.thumb_func
+ 790              		.fpu softvfp
+ 792              	HAL_EXTI_ClearPending:
+ 793              	.LVL67:
+ 794              	.LFB72:
+ 488:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c **** 
+ 489:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c **** /**
+ 490:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   * @brief  Clear interrupt pending bit of a dedicated line.
+ 491:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   * @param  hexti Exti handle.
+ 492:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   * @param  Edge Specify which pending edge as to be clear.
+ 493:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   *         This parameter can be one of the following values:
+ 494:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   *           @arg @ref EXTI_TRIGGER_RISING_FALLING
+ 495:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   *         This parameter is kept for compatibility with other series.
+ 496:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   * @retval None.
+ 497:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   */
+ 498:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c **** void HAL_EXTI_ClearPending(EXTI_HandleTypeDef *hexti, uint32_t Edge)
+ 499:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c **** {
+ 795              		.loc 1 499 1 is_stmt 1 view -0
+ 796              		.cfi_startproc
+ 797              		@ args = 0, pretend = 0, frame = 0
+ 798              		@ frame_needed = 0, uses_anonymous_args = 0
+ 799              		@ link register save eliminated.
+ 500:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   uint32_t maskline;
+ 800              		.loc 1 500 3 view .LVU260
+ 501:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c **** 
+ 502:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   /* Check parameters */
+ 503:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   assert_param(IS_EXTI_LINE(hexti->Line));
+ 801              		.loc 1 503 3 view .LVU261
+ 504:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   assert_param(IS_EXTI_CONFIG_LINE(hexti->Line));
+ 802              		.loc 1 504 3 view .LVU262
+ 505:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   assert_param(IS_EXTI_PENDING_EDGE(Edge));
+ 803              		.loc 1 505 3 view .LVU263
+ 506:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c **** 
+ 507:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   /* Prevent unused argument compilation warning */
+ 508:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   UNUSED(Edge);
+ 804              		.loc 1 508 3 view .LVU264
+ 509:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c **** 
+ 510:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   /* Compute line mask */
+ 511:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   maskline = (1uL << (hexti->Line & EXTI_PIN_MASK));
+ 805              		.loc 1 511 3 view .LVU265
+ 806              		.loc 1 511 28 is_stmt 0 view .LVU266
+ 807 0000 0268     		ldr	r2, [r0]
+ 808              		.loc 1 511 35 view .LVU267
+ 809 0002 02F01F02 		and	r2, r2, #31
+ 810              		.loc 1 511 12 view .LVU268
+ 811 0006 0123     		movs	r3, #1
+ARM GAS  C:\Users\FASCIN~1\AppData\Local\Temp\ccnsZduJ.s 			page 25
+
+
+ 812 0008 9340     		lsls	r3, r3, r2
+ 813              	.LVL68:
+ 512:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c **** 
+ 513:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   /* Clear Pending bit */
+ 514:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   EXTI->PR =  maskline;
+ 814              		.loc 1 514 3 is_stmt 1 view .LVU269
+ 815              		.loc 1 514 12 is_stmt 0 view .LVU270
+ 816 000a 014A     		ldr	r2, .L65
+ 817 000c 5361     		str	r3, [r2, #20]
+ 515:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c **** }
+ 818              		.loc 1 515 1 view .LVU271
+ 819 000e 7047     		bx	lr
+ 820              	.L66:
+ 821              		.align	2
+ 822              	.L65:
+ 823 0010 00040140 		.word	1073808384
+ 824              		.cfi_endproc
+ 825              	.LFE72:
+ 827              		.section	.text.HAL_EXTI_GenerateSWI,"ax",%progbits
+ 828              		.align	1
+ 829              		.global	HAL_EXTI_GenerateSWI
+ 830              		.syntax unified
+ 831              		.thumb
+ 832              		.thumb_func
+ 833              		.fpu softvfp
+ 835              	HAL_EXTI_GenerateSWI:
+ 836              	.LVL69:
+ 837              	.LFB73:
+ 516:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c **** 
+ 517:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c **** /**
+ 518:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   * @brief  Generate a software interrupt for a dedicated line.
+ 519:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   * @param  hexti Exti handle.
+ 520:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   * @retval None.
+ 521:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   */
+ 522:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c **** void HAL_EXTI_GenerateSWI(EXTI_HandleTypeDef *hexti)
+ 523:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c **** {
+ 838              		.loc 1 523 1 is_stmt 1 view -0
+ 839              		.cfi_startproc
+ 840              		@ args = 0, pretend = 0, frame = 0
+ 841              		@ frame_needed = 0, uses_anonymous_args = 0
+ 842              		@ link register save eliminated.
+ 524:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   uint32_t maskline;
+ 843              		.loc 1 524 3 view .LVU273
+ 525:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c **** 
+ 526:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   /* Check parameters */
+ 527:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   assert_param(IS_EXTI_LINE(hexti->Line));
+ 844              		.loc 1 527 3 view .LVU274
+ 528:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   assert_param(IS_EXTI_CONFIG_LINE(hexti->Line));
+ 845              		.loc 1 528 3 view .LVU275
+ 529:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c **** 
+ 530:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   /* Compute line mask */
+ 531:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   maskline = (1uL << (hexti->Line & EXTI_PIN_MASK));
+ 846              		.loc 1 531 3 view .LVU276
+ 847              		.loc 1 531 28 is_stmt 0 view .LVU277
+ 848 0000 0268     		ldr	r2, [r0]
+ 849              		.loc 1 531 35 view .LVU278
+ 850 0002 02F01F02 		and	r2, r2, #31
+ARM GAS  C:\Users\FASCIN~1\AppData\Local\Temp\ccnsZduJ.s 			page 26
+
+
+ 851              		.loc 1 531 12 view .LVU279
+ 852 0006 0123     		movs	r3, #1
+ 853 0008 9340     		lsls	r3, r3, r2
+ 854              	.LVL70:
+ 532:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c **** 
+ 533:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   /* Generate Software interrupt */
+ 534:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c ****   EXTI->SWIER = maskline;
+ 855              		.loc 1 534 3 is_stmt 1 view .LVU280
+ 856              		.loc 1 534 15 is_stmt 0 view .LVU281
+ 857 000a 014A     		ldr	r2, .L68
+ 858 000c 1361     		str	r3, [r2, #16]
+ 535:Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c **** }
+ 859              		.loc 1 535 1 view .LVU282
+ 860 000e 7047     		bx	lr
+ 861              	.L69:
+ 862              		.align	2
+ 863              	.L68:
+ 864 0010 00040140 		.word	1073808384
+ 865              		.cfi_endproc
+ 866              	.LFE73:
+ 868              		.text
+ 869              	.Letext0:
+ 870              		.file 2 "c:\\users\\fascinating_sea\\.eide\\tools\\gcc_arm\\arm-none-eabi\\include\\machine\\_defa
+ 871              		.file 3 "c:\\users\\fascinating_sea\\.eide\\tools\\gcc_arm\\arm-none-eabi\\include\\sys\\_stdint.h
+ 872              		.file 4 "Drivers/CMSIS/Device/ST/STM32F1xx/Include/stm32f103xb.h"
+ 873              		.file 5 "Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_def.h"
+ 874              		.file 6 "Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_exti.h"
+ARM GAS  C:\Users\FASCIN~1\AppData\Local\Temp\ccnsZduJ.s 			page 27
+
+
+DEFINED SYMBOLS
+                            *ABS*:00000000 stm32f1xx_hal_exti.c
+C:\Users\FASCIN~1\AppData\Local\Temp\ccnsZduJ.s:16     .text.HAL_EXTI_SetConfigLine:00000000 $t
+C:\Users\FASCIN~1\AppData\Local\Temp\ccnsZduJ.s:24     .text.HAL_EXTI_SetConfigLine:00000000 HAL_EXTI_SetConfigLine
+C:\Users\FASCIN~1\AppData\Local\Temp\ccnsZduJ.s:238    .text.HAL_EXTI_SetConfigLine:000000d0 $d
+C:\Users\FASCIN~1\AppData\Local\Temp\ccnsZduJ.s:244    .text.HAL_EXTI_GetConfigLine:00000000 $t
+C:\Users\FASCIN~1\AppData\Local\Temp\ccnsZduJ.s:251    .text.HAL_EXTI_GetConfigLine:00000000 HAL_EXTI_GetConfigLine
+C:\Users\FASCIN~1\AppData\Local\Temp\ccnsZduJ.s:427    .text.HAL_EXTI_GetConfigLine:000000a4 $d
+C:\Users\FASCIN~1\AppData\Local\Temp\ccnsZduJ.s:433    .text.HAL_EXTI_ClearConfigLine:00000000 $t
+C:\Users\FASCIN~1\AppData\Local\Temp\ccnsZduJ.s:440    .text.HAL_EXTI_ClearConfigLine:00000000 HAL_EXTI_ClearConfigLine
+C:\Users\FASCIN~1\AppData\Local\Temp\ccnsZduJ.s:577    .text.HAL_EXTI_ClearConfigLine:00000080 $d
+C:\Users\FASCIN~1\AppData\Local\Temp\ccnsZduJ.s:583    .text.HAL_EXTI_RegisterCallback:00000000 $t
+C:\Users\FASCIN~1\AppData\Local\Temp\ccnsZduJ.s:590    .text.HAL_EXTI_RegisterCallback:00000000 HAL_EXTI_RegisterCallback
+C:\Users\FASCIN~1\AppData\Local\Temp\ccnsZduJ.s:623    .text.HAL_EXTI_GetHandle:00000000 $t
+C:\Users\FASCIN~1\AppData\Local\Temp\ccnsZduJ.s:630    .text.HAL_EXTI_GetHandle:00000000 HAL_EXTI_GetHandle
+C:\Users\FASCIN~1\AppData\Local\Temp\ccnsZduJ.s:662    .text.HAL_EXTI_IRQHandler:00000000 $t
+C:\Users\FASCIN~1\AppData\Local\Temp\ccnsZduJ.s:669    .text.HAL_EXTI_IRQHandler:00000000 HAL_EXTI_IRQHandler
+C:\Users\FASCIN~1\AppData\Local\Temp\ccnsZduJ.s:722    .text.HAL_EXTI_IRQHandler:00000020 $d
+C:\Users\FASCIN~1\AppData\Local\Temp\ccnsZduJ.s:727    .text.HAL_EXTI_GetPending:00000000 $t
+C:\Users\FASCIN~1\AppData\Local\Temp\ccnsZduJ.s:734    .text.HAL_EXTI_GetPending:00000000 HAL_EXTI_GetPending
+C:\Users\FASCIN~1\AppData\Local\Temp\ccnsZduJ.s:780    .text.HAL_EXTI_GetPending:00000018 $d
+C:\Users\FASCIN~1\AppData\Local\Temp\ccnsZduJ.s:785    .text.HAL_EXTI_ClearPending:00000000 $t
+C:\Users\FASCIN~1\AppData\Local\Temp\ccnsZduJ.s:792    .text.HAL_EXTI_ClearPending:00000000 HAL_EXTI_ClearPending
+C:\Users\FASCIN~1\AppData\Local\Temp\ccnsZduJ.s:823    .text.HAL_EXTI_ClearPending:00000010 $d
+C:\Users\FASCIN~1\AppData\Local\Temp\ccnsZduJ.s:828    .text.HAL_EXTI_GenerateSWI:00000000 $t
+C:\Users\FASCIN~1\AppData\Local\Temp\ccnsZduJ.s:835    .text.HAL_EXTI_GenerateSWI:00000000 HAL_EXTI_GenerateSWI
+C:\Users\FASCIN~1\AppData\Local\Temp\ccnsZduJ.s:864    .text.HAL_EXTI_GenerateSWI:00000010 $d
+
+NO UNDEFINED SYMBOLS

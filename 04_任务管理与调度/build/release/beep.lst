@@ -1,0 +1,139 @@
+ARM GAS  C:\Users\FASCIN~1\AppData\Local\Temp\cc7je8de.s 			page 1
+
+
+   1              		.cpu cortex-m3
+   2              		.eabi_attribute 20, 1
+   3              		.eabi_attribute 21, 1
+   4              		.eabi_attribute 23, 3
+   5              		.eabi_attribute 24, 1
+   6              		.eabi_attribute 25, 1
+   7              		.eabi_attribute 26, 1
+   8              		.eabi_attribute 30, 1
+   9              		.eabi_attribute 34, 1
+  10              		.eabi_attribute 18, 4
+  11              		.file	"beep.c"
+  12              		.section	.rodata.str1.4,"aMS",%progbits,1
+  13              		.align	2
+  14              	.LC0:
+  15 0000 62656570 		.ascii	"beep\000"
+  15      00
+  16              		.text
+  17              		.section	.text.beep,"ax",%progbits
+  18              		.align	1
+  19              		.global	beep
+  20              		.arch armv7-m
+  21              		.syntax unified
+  22              		.thumb
+  23              		.thumb_func
+  24              		.fpu softvfp
+  26              	beep:
+  27              		@ args = 0, pretend = 0, frame = 0
+  28              		@ frame_needed = 0, uses_anonymous_args = 0
+  29 0000 08B5     		push	{r3, lr}
+  30 0002 28B1     		cbz	r0, .L2
+  31 0004 0022     		movs	r2, #0
+  32 0006 0221     		movs	r1, #2
+  33 0008 0448     		ldr	r0, .L5
+  34 000a FFF7FEFF 		bl	HAL_GPIO_WritePin
+  35              	.L1:
+  36 000e 08BD     		pop	{r3, pc}
+  37              	.L2:
+  38 0010 0122     		movs	r2, #1
+  39 0012 0221     		movs	r1, #2
+  40 0014 0148     		ldr	r0, .L5
+  41 0016 FFF7FEFF 		bl	HAL_GPIO_WritePin
+  42 001a F8E7     		b	.L1
+  43              	.L6:
+  44              		.align	2
+  45              	.L5:
+  46 001c 000C0140 		.word	1073810432
+  48              		.section	.text.beep_task,"ax",%progbits
+  49              		.align	1
+  50              		.global	beep_task
+  51              		.syntax unified
+  52              		.thumb
+  53              		.thumb_func
+  54              		.fpu softvfp
+  56              	beep_task:
+  57              		@ Volatile: function does not return.
+  58              		@ args = 0, pretend = 0, frame = 0
+  59              		@ frame_needed = 0, uses_anonymous_args = 0
+ARM GAS  C:\Users\FASCIN~1\AppData\Local\Temp\cc7je8de.s 			page 2
+
+
+  60 0000 08B5     		push	{r3, lr}
+  61              	.L8:
+  62 0002 0120     		movs	r0, #1
+  63 0004 FFF7FEFF 		bl	beep
+  64 0008 6420     		movs	r0, #100
+  65 000a FFF7FEFF 		bl	vTaskDelay
+  66 000e 0020     		movs	r0, #0
+  67 0010 FFF7FEFF 		bl	beep
+  68 0014 6420     		movs	r0, #100
+  69 0016 FFF7FEFF 		bl	vTaskDelay
+  70 001a F2E7     		b	.L8
+  72              		.section	.text.create_beep_task,"ax",%progbits
+  73              		.align	1
+  74              		.global	create_beep_task
+  75              		.syntax unified
+  76              		.thumb
+  77              		.thumb_func
+  78              		.fpu softvfp
+  80              	create_beep_task:
+  81              		@ args = 0, pretend = 0, frame = 32
+  82              		@ frame_needed = 0, uses_anonymous_args = 0
+  83 0000 10B5     		push	{r4, lr}
+  84 0002 88B0     		sub	sp, sp, #32
+  85 0004 0DF1040C 		add	ip, sp, #4
+  86 0008 074C     		ldr	r4, .L12
+  87 000a 0FCC     		ldmia	r4!, {r0, r1, r2, r3}
+  88 000c ACE80F00 		stmia	ip!, {r0, r1, r2, r3}
+  89 0010 94E80700 		ldm	r4, {r0, r1, r2}
+  90 0014 8CE80700 		stm	ip, {r0, r1, r2}
+  91 0018 0021     		movs	r1, #0
+  92 001a 01A8     		add	r0, sp, #4
+  93 001c FFF7FEFF 		bl	osThreadCreate
+  94 0020 024B     		ldr	r3, .L12+4
+  95 0022 1860     		str	r0, [r3]
+  96 0024 08B0     		add	sp, sp, #32
+  97              		@ sp needed
+  98 0026 10BD     		pop	{r4, pc}
+  99              	.L13:
+ 100              		.align	2
+ 101              	.L12:
+ 102 0028 00000000 		.word	.LANCHOR0
+ 103 002c 00000000 		.word	beepHandle
+ 105              		.section	.rodata
+ 106              		.align	2
+ 107              		.set	.LANCHOR0,. + 0
+ 108              	.LC2:
+ 109 0000 00000000 		.word	.LC0
+ 110 0004 00000000 		.word	beep_task
+ 111 0008 FEFF     		.short	-2
+ 112 000a 0000     		.space	2
+ 113 000c 00000000 		.word	0
+ 114 0010 80000000 		.word	128
+ 115 0014 00000000 		.word	0
+ 116 0018 00000000 		.word	0
+ 117              		.ident	"GCC: (GNU Arm Embedded Toolchain 10-2020-q4-major) 10.2.1 20201103 (release)"
+ARM GAS  C:\Users\FASCIN~1\AppData\Local\Temp\cc7je8de.s 			page 3
+
+
+DEFINED SYMBOLS
+                            *ABS*:00000000 beep.c
+C:\Users\FASCIN~1\AppData\Local\Temp\cc7je8de.s:13     .rodata.str1.4:00000000 $d
+C:\Users\FASCIN~1\AppData\Local\Temp\cc7je8de.s:18     .text.beep:00000000 $t
+C:\Users\FASCIN~1\AppData\Local\Temp\cc7je8de.s:26     .text.beep:00000000 beep
+C:\Users\FASCIN~1\AppData\Local\Temp\cc7je8de.s:46     .text.beep:0000001c $d
+C:\Users\FASCIN~1\AppData\Local\Temp\cc7je8de.s:49     .text.beep_task:00000000 $t
+C:\Users\FASCIN~1\AppData\Local\Temp\cc7je8de.s:56     .text.beep_task:00000000 beep_task
+C:\Users\FASCIN~1\AppData\Local\Temp\cc7je8de.s:73     .text.create_beep_task:00000000 $t
+C:\Users\FASCIN~1\AppData\Local\Temp\cc7je8de.s:80     .text.create_beep_task:00000000 create_beep_task
+C:\Users\FASCIN~1\AppData\Local\Temp\cc7je8de.s:102    .text.create_beep_task:00000028 $d
+C:\Users\FASCIN~1\AppData\Local\Temp\cc7je8de.s:106    .rodata:00000000 $d
+
+UNDEFINED SYMBOLS
+HAL_GPIO_WritePin
+vTaskDelay
+osThreadCreate
+beepHandle

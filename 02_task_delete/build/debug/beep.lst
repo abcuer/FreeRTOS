@@ -1,0 +1,105 @@
+ARM GAS  C:\Users\FASCIN~1\AppData\Local\Temp\ccNKEKwW.s 			page 1
+
+
+   1              		.cpu cortex-m3
+   2              		.eabi_attribute 20, 1
+   3              		.eabi_attribute 21, 1
+   4              		.eabi_attribute 23, 3
+   5              		.eabi_attribute 24, 1
+   6              		.eabi_attribute 25, 1
+   7              		.eabi_attribute 26, 1
+   8              		.eabi_attribute 30, 1
+   9              		.eabi_attribute 34, 1
+  10              		.eabi_attribute 18, 4
+  11              		.file	"beep.c"
+  12              		.text
+  13              	.Ltext0:
+  14              		.cfi_sections	.debug_frame
+  15              		.section	.text.beep,"ax",%progbits
+  16              		.align	1
+  17              		.global	beep
+  18              		.arch armv7-m
+  19              		.syntax unified
+  20              		.thumb
+  21              		.thumb_func
+  22              		.fpu softvfp
+  24              	beep:
+  25              	.LVL0:
+  26              	.LFB73:
+  27              		.file 1 "Hardware/beep.c"
+   1:Hardware/beep.c **** #include "headfile.h"
+   2:Hardware/beep.c **** 
+   3:Hardware/beep.c **** void beep(uint8_t on)
+   4:Hardware/beep.c **** {
+  28              		.loc 1 4 1 view -0
+  29              		.cfi_startproc
+  30              		@ args = 0, pretend = 0, frame = 0
+  31              		@ frame_needed = 0, uses_anonymous_args = 0
+  32              		.loc 1 4 1 is_stmt 0 view .LVU1
+  33 0000 08B5     		push	{r3, lr}
+  34              		.cfi_def_cfa_offset 8
+  35              		.cfi_offset 3, -8
+  36              		.cfi_offset 14, -4
+   5:Hardware/beep.c ****     if(on)
+  37              		.loc 1 5 5 is_stmt 1 view .LVU2
+  38              		.loc 1 5 7 is_stmt 0 view .LVU3
+  39 0002 28B1     		cbz	r0, .L2
+   6:Hardware/beep.c ****     {
+   7:Hardware/beep.c ****         HAL_GPIO_WritePin(GPIOB, GPIO_PIN_1, GPIO_PIN_SET); // Assuming beep is connected to PB1
+  40              		.loc 1 7 9 is_stmt 1 view .LVU4
+  41 0004 0122     		movs	r2, #1
+  42 0006 0221     		movs	r1, #2
+  43 0008 0448     		ldr	r0, .L5
+  44              	.LVL1:
+  45              		.loc 1 7 9 is_stmt 0 view .LVU5
+  46 000a FFF7FEFF 		bl	HAL_GPIO_WritePin
+  47              	.LVL2:
+  48              	.L1:
+   8:Hardware/beep.c ****     }
+   9:Hardware/beep.c ****     else
+  10:Hardware/beep.c ****     {
+ARM GAS  C:\Users\FASCIN~1\AppData\Local\Temp\ccNKEKwW.s 			page 2
+
+
+  11:Hardware/beep.c ****         HAL_GPIO_WritePin(GPIOB, GPIO_PIN_1, GPIO_PIN_RESET);
+  12:Hardware/beep.c ****     }
+  13:Hardware/beep.c **** }...
+  49              		.loc 1 13 1 view .LVU6
+  50 000e 08BD     		pop	{r3, pc}
+  51              	.LVL3:
+  52              	.L2:
+  11:Hardware/beep.c ****         HAL_GPIO_WritePin(GPIOB, GPIO_PIN_1, GPIO_PIN_RESET);
+  53              		.loc 1 11 9 is_stmt 1 view .LVU7
+  54 0010 0022     		movs	r2, #0
+  55 0012 0221     		movs	r1, #2
+  56 0014 0148     		ldr	r0, .L5
+  57              	.LVL4:
+  11:Hardware/beep.c ****         HAL_GPIO_WritePin(GPIOB, GPIO_PIN_1, GPIO_PIN_RESET);
+  58              		.loc 1 11 9 is_stmt 0 view .LVU8
+  59 0016 FFF7FEFF 		bl	HAL_GPIO_WritePin
+  60              	.LVL5:
+  61              		.loc 1 13 1 view .LVU9
+  62 001a F8E7     		b	.L1
+  63              	.L6:
+  64              		.align	2
+  65              	.L5:
+  66 001c 000C0140 		.word	1073810432
+  67              		.cfi_endproc
+  68              	.LFE73:
+  70              		.text
+  71              	.Letext0:
+  72              		.file 2 "c:\\users\\fascinating_sea\\.eide\\tools\\gcc_arm\\arm-none-eabi\\include\\machine\\_defa
+  73              		.file 3 "c:\\users\\fascinating_sea\\.eide\\tools\\gcc_arm\\arm-none-eabi\\include\\sys\\_stdint.h
+  74              		.file 4 "Drivers/CMSIS/Device/ST/STM32F1xx/Include/stm32f103xb.h"
+  75              		.file 5 "Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_gpio.h"
+ARM GAS  C:\Users\FASCIN~1\AppData\Local\Temp\ccNKEKwW.s 			page 3
+
+
+DEFINED SYMBOLS
+                            *ABS*:00000000 beep.c
+C:\Users\FASCIN~1\AppData\Local\Temp\ccNKEKwW.s:16     .text.beep:00000000 $t
+C:\Users\FASCIN~1\AppData\Local\Temp\ccNKEKwW.s:24     .text.beep:00000000 beep
+C:\Users\FASCIN~1\AppData\Local\Temp\ccNKEKwW.s:66     .text.beep:0000001c $d
+
+UNDEFINED SYMBOLS
+HAL_GPIO_WritePin

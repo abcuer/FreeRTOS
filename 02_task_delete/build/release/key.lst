@@ -1,0 +1,182 @@
+ARM GAS  C:\Users\FASCIN~1\AppData\Local\Temp\cc6KTHZc.s 			page 1
+
+
+   1              		.cpu cortex-m3
+   2              		.eabi_attribute 20, 1
+   3              		.eabi_attribute 21, 1
+   4              		.eabi_attribute 23, 3
+   5              		.eabi_attribute 24, 1
+   6              		.eabi_attribute 25, 1
+   7              		.eabi_attribute 26, 1
+   8              		.eabi_attribute 30, 1
+   9              		.eabi_attribute 34, 1
+  10              		.eabi_attribute 18, 4
+  11              		.file	"key.c"
+  12              		.section	.rodata.str1.4,"aMS",%progbits,1
+  13              		.align	2
+  14              	.LC0:
+  15 0000 6C65645F 		.ascii	"led_green\000"
+  15      67726565 
+  15      6E00
+  16              		.text
+  17              		.section	.text.key_scan,"ax",%progbits
+  18              		.align	1
+  19              		.global	key_scan
+  20              		.arch armv7-m
+  21              		.syntax unified
+  22              		.thumb
+  23              		.thumb_func
+  24              		.fpu softvfp
+  26              	key_scan:
+  27              		@ args = 0, pretend = 0, frame = 0
+  28              		@ frame_needed = 0, uses_anonymous_args = 0
+  29 0000 08B5     		push	{r3, lr}
+  30 0002 2021     		movs	r1, #32
+  31 0004 1348     		ldr	r0, .L10
+  32 0006 FFF7FEFF 		bl	HAL_GPIO_ReadPin
+  33 000a 30B1     		cbz	r0, .L8
+  34 000c 8021     		movs	r1, #128
+  35 000e 1148     		ldr	r0, .L10
+  36 0010 FFF7FEFF 		bl	HAL_GPIO_ReadPin
+  37 0014 78B1     		cbz	r0, .L9
+  38 0016 0020     		movs	r0, #0
+  39              	.L4:
+  40 0018 08BD     		pop	{r3, pc}
+  41              	.L8:
+  42 001a 2820     		movs	r0, #40
+  43 001c FFF7FEFF 		bl	HAL_Delay
+  44              	.L3:
+  45 0020 2021     		movs	r1, #32
+  46 0022 0C48     		ldr	r0, .L10
+  47 0024 FFF7FEFF 		bl	HAL_GPIO_ReadPin
+  48 0028 0028     		cmp	r0, #0
+  49 002a F9D0     		beq	.L3
+  50 002c 2820     		movs	r0, #40
+  51 002e FFF7FEFF 		bl	HAL_Delay
+  52 0032 0120     		movs	r0, #1
+  53 0034 F0E7     		b	.L4
+  54              	.L9:
+  55 0036 2820     		movs	r0, #40
+  56 0038 FFF7FEFF 		bl	HAL_Delay
+ARM GAS  C:\Users\FASCIN~1\AppData\Local\Temp\cc6KTHZc.s 			page 2
+
+
+  57              	.L5:
+  58 003c 8021     		movs	r1, #128
+  59 003e 0548     		ldr	r0, .L10
+  60 0040 FFF7FEFF 		bl	HAL_GPIO_ReadPin
+  61 0044 0028     		cmp	r0, #0
+  62 0046 F9D0     		beq	.L5
+  63 0048 2820     		movs	r0, #40
+  64 004a FFF7FEFF 		bl	HAL_Delay
+  65 004e 0220     		movs	r0, #2
+  66 0050 E2E7     		b	.L4
+  67              	.L11:
+  68 0052 00BF     		.align	2
+  69              	.L10:
+  70 0054 00080140 		.word	1073809408
+  72              		.section	.text.key_scan_task,"ax",%progbits
+  73              		.align	1
+  74              		.global	key_scan_task
+  75              		.syntax unified
+  76              		.thumb
+  77              		.thumb_func
+  78              		.fpu softvfp
+  80              	key_scan_task:
+  81              		@ args = 0, pretend = 0, frame = 32
+  82              		@ frame_needed = 0, uses_anonymous_args = 0
+  83 0000 10B5     		push	{r4, lr}
+  84 0002 88B0     		sub	sp, sp, #32
+  85 0004 10E0     		b	.L17
+  86              	.L19:
+  87 0006 1A4B     		ldr	r3, .L21
+  88 0008 1868     		ldr	r0, [r3]
+  89 000a 20B1     		cbz	r0, .L14
+  90 000c FFF7FEFF 		bl	vTaskDelete
+  91 0010 174B     		ldr	r3, .L21
+  92 0012 0022     		movs	r2, #0
+  93 0014 1A60     		str	r2, [r3]
+  94              	.L14:
+  95 0016 0020     		movs	r0, #0
+  96 0018 FFF7FEFF 		bl	led_red
+  97 001c 0020     		movs	r0, #0
+  98 001e FFF7FEFF 		bl	beep
+  99              	.L15:
+ 100 0022 3220     		movs	r0, #50
+ 101 0024 FFF7FEFF 		bl	vTaskDelay
+ 102              	.L17:
+ 103 0028 FFF7FEFF 		bl	key_scan
+ 104 002c 0128     		cmp	r0, #1
+ 105 002e EAD0     		beq	.L19
+ 106 0030 0228     		cmp	r0, #2
+ 107 0032 F6D1     		bne	.L15
+ 108 0034 0E4B     		ldr	r3, .L21
+ 109 0036 1B68     		ldr	r3, [r3]
+ 110 0038 4BB1     		cbz	r3, .L20
+ 111              	.L16:
+ 112 003a 0120     		movs	r0, #1
+ 113 003c FFF7FEFF 		bl	led_red
+ 114 0040 0020     		movs	r0, #0
+ 115 0042 FFF7FEFF 		bl	led_green
+ARM GAS  C:\Users\FASCIN~1\AppData\Local\Temp\cc6KTHZc.s 			page 3
+
+
+ 116 0046 0120     		movs	r0, #1
+ 117 0048 FFF7FEFF 		bl	beep
+ 118 004c E9E7     		b	.L15
+ 119              	.L20:
+ 120 004e 0DF1040C 		add	ip, sp, #4
+ 121 0052 084C     		ldr	r4, .L21+4
+ 122 0054 0FCC     		ldmia	r4!, {r0, r1, r2, r3}
+ 123 0056 ACE80F00 		stmia	ip!, {r0, r1, r2, r3}
+ 124 005a 94E80700 		ldm	r4, {r0, r1, r2}
+ 125 005e 8CE80700 		stm	ip, {r0, r1, r2}
+ 126 0062 0021     		movs	r1, #0
+ 127 0064 01A8     		add	r0, sp, #4
+ 128 0066 FFF7FEFF 		bl	osThreadCreate
+ 129 006a 014B     		ldr	r3, .L21
+ 130 006c 1860     		str	r0, [r3]
+ 131 006e E4E7     		b	.L16
+ 132              	.L22:
+ 133              		.align	2
+ 134              	.L21:
+ 135 0070 00000000 		.word	led_greenHandle
+ 136 0074 00000000 		.word	.LANCHOR0
+ 138              		.section	.rodata
+ 139              		.align	2
+ 140              		.set	.LANCHOR0,. + 0
+ 141              	.LC2:
+ 142 0000 00000000 		.word	.LC0
+ 143 0004 00000000 		.word	led_green_task
+ 144 0008 FEFF     		.short	-2
+ 145 000a 0000     		.space	2
+ 146 000c 00000000 		.word	0
+ 147 0010 80000000 		.word	128
+ 148 0014 00000000 		.word	0
+ 149 0018 00000000 		.word	0
+ 150              		.ident	"GCC: (GNU Arm Embedded Toolchain 10-2020-q4-major) 10.2.1 20201103 (release)"
+ARM GAS  C:\Users\FASCIN~1\AppData\Local\Temp\cc6KTHZc.s 			page 4
+
+
+DEFINED SYMBOLS
+                            *ABS*:00000000 key.c
+C:\Users\FASCIN~1\AppData\Local\Temp\cc6KTHZc.s:13     .rodata.str1.4:00000000 $d
+C:\Users\FASCIN~1\AppData\Local\Temp\cc6KTHZc.s:18     .text.key_scan:00000000 $t
+C:\Users\FASCIN~1\AppData\Local\Temp\cc6KTHZc.s:26     .text.key_scan:00000000 key_scan
+C:\Users\FASCIN~1\AppData\Local\Temp\cc6KTHZc.s:70     .text.key_scan:00000054 $d
+C:\Users\FASCIN~1\AppData\Local\Temp\cc6KTHZc.s:73     .text.key_scan_task:00000000 $t
+C:\Users\FASCIN~1\AppData\Local\Temp\cc6KTHZc.s:80     .text.key_scan_task:00000000 key_scan_task
+C:\Users\FASCIN~1\AppData\Local\Temp\cc6KTHZc.s:135    .text.key_scan_task:00000070 $d
+C:\Users\FASCIN~1\AppData\Local\Temp\cc6KTHZc.s:139    .rodata:00000000 $d
+
+UNDEFINED SYMBOLS
+HAL_GPIO_ReadPin
+HAL_Delay
+vTaskDelete
+led_red
+beep
+vTaskDelay
+led_green
+osThreadCreate
+led_greenHandle
+led_green_task
